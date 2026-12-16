@@ -78,7 +78,7 @@ V3.1-FP hiển thị riêng điểm Isolation Forest và bằng chứng từ lu�
 
 Nghiên cứu dùng JPEG VISION của Shullani, Fontani, Iuliani, Al Shaya và Piva. Tập kiểm thử độc lập của V3.1-FP gồm **60 JPEG từ 20 họ mới**. Mỗi họ có một ảnh nguồn, một bản can thiệp và một bản xử lý hợp pháp. Bốn thao tác hợp pháp là thêm chú thích, ghi lại thông tin phần mềm, xuất lại JPEG và xóa GPS vì quyền riêng tư.
 
-Ảnh cùng nguồn và ảnh dẫn xuất đi cùng một phân vùng. SHA-256, mã nguồn ảnh, quan hệ cha–con và pHash được dùng để kiểm tra chồng lấn. pHash chỉ phục vụ kiểm toán dataset. Điều khoản VISION là CC BY-SA 4.0, ghi công nhóm tác giả và CSP Lab., Đại học Florence. Khi chia sẻ ảnh hoặc bản chuyển thể cần ghi công, nêu thay đổi và tuân thủ điều khoản giấy phép. Dataset, metadata GPS và dự đoán từng ảnh lưu tại kho nghiên cứu cục bộ. [Nguồn và điều khoản VISION](https://lesc.dinfo.unifi.it/VISION/README.txt) · [Bài báo VISION](https://link.springer.com/article/10.1186/s13635-017-0067-2)
+Ảnh cùng nguồn và ảnh dẫn xuất đi cùng một phân vùng. SHA-256, mã nguồn ảnh, quan hệ cha–con và pHash được dùng để kiểm tra chồng lấn. pHash chỉ phục vụ kiểm toán dataset. 
 
 ## Kết quả thực nghiệm
 
