@@ -2,7 +2,7 @@
 
 ## Giới thiệu
 
-Forensic_LTKB hỗ trợ điều tra số trên ảnh JPEG. Ứng dụng đọc metadata gốc, kiểm chứng tính toàn vẹn của tệp trong lượt phân tích và sàng lọc các dấu hiệu khác thường. Demo sử dụng V3.1-FP, kết hợp điểm Isolation Forest với luật metadata trong một quy trình thống nhất.
+Forensic_LTKB hỗ trợ điều tra số trên ảnh JPEG. Ứng dụng đọc metadata hiện có, đối chiếu SHA-256 của tệp trước và sau phân tích, và sàng lọc dấu hiệu bất thường. Demo sử dụng V3.1-FP, kết hợp điểm Isolation Forest với luật metadata trong một quy trình thống nhất.
 
 ## Chức năng chính
 
@@ -41,13 +41,13 @@ Ba module nghiệp vụ là `core/sha256.py`, `core/exiftool.py` và `core/isola
 
 ## Quy trình hoạt động
 
-Chọn JPEG → kiểm tra định dạng → SHA-256 trước → ExifTool → xử lý đặc trưng → đánh giá bằng Isolation Forest và luật → tổng hợp → SHA-256 sau → hiển thị hoặc xuất báo cáo. Kết quả của từng ảnh ghi trạng thái lỗi riêng. Bước băm sau vẫn được thực hiện nếu bước đọc metadata hoặc chấm điểm gặp lỗi.
+Chọn ảnh → kiểm tra định dạng JPEG → SHA-256 trước phân tích → ExifTool đọc metadata → trích xuất và tiền xử lý đặc trưng → chấm điểm Isolation Forest và áp dụng luật metadata → SHA-256 sau phân tích → kết luận và xuất JSON/PDF. Chương trình ghi lỗi theo từng ảnh và vẫn thử đọc SHA-256 lần cuối khi bước trích xuất hoặc chấm điểm gặp lỗi.
 
 ## Phương pháp nghiên cứu
 
-Isolation Forest dựng các cây chia ngẫu nhiên trên dữ liệu Train. Điểm của chương trình là âm của `score_samples`. Điểm cao hơn thể hiện ảnh khác biệt hơn trong không gian đặc trưng. Hồ sơ tham chiếu V3.1-FP dùng cặp hãng–mẫu đủ số họ ảnh, đối chiếu với hồ sơ toàn cục khi cần và tiếp tục ghi nhận mâu thuẫn thiết bị.
+Isolation Forest được huấn luyện trên ảnh gốc thuộc tập Train. Điểm bất thường bằng `-score_samples`, với giá trị lớn hơn biểu thị metadata khác biệt hơn trong không gian đặc trưng. Độ lệch theo hồ sơ tham chiếu dùng thống kê của cặp hãng–mẫu nếu trường tương ứng đủ dữ liệu. Hệ thống dùng hồ sơ toàn cục khi thiếu dữ liệu phù hợp hoặc khi danh tính thiết bị khai báo mâu thuẫn.
 
-V3.1-FP giữ riêng kết quả IF và bằng chứng từ luật. Cấu hình phân cấp chọn trên Validation phát cảnh báo khi gặp lỗi cấu trúc, dấu hiệu có đủ căn cứ rà soát hoặc điểm IF vượt ngưỡng. Dữ liệu thiếu, giá trị hiếm và dấu hiệu xử lý có thể được ghi để đối chiếu. Ngưỡng V3.1-FP là **0,5460054696191579**. [Danh sách cột thực nhận](docs/FEATURES.md) · [Cấu hình V3.1-FP](config/fp_policy.json)
+V3.1-FP hiển thị riêng điểm Isolation Forest và bằng chứng từ luật. Chính sách phân cấp được chọn trên Validation phát cảnh báo khi có lỗi cấu trúc metadata, dấu hiệu được củng cố bởi luật hoặc điểm Isolation Forest **lớn hơn hoặc bằng 0,5460054696191579**. Dữ liệu thiếu, giá trị hiếm và dấu vết xử lý được phân loại để người dùng đối chiếu theo ngữ cảnh. [Danh sách cột thực nhận](docs/FEATURES.md) · [Cấu hình V3.1-FP](config/fp_policy.json)
 
 ### 22 cột đưa vào mô hình
 
@@ -107,8 +107,10 @@ TP = 10, TN = 38, FP = 2, FN = 10.
 | F1-score | 46,15% |
 | Accuracy | 93,00% |
 | FPR | 7,22% |
+| Balanced Accuracy | 96,39% |
+| ROC-AUC | 1,0000 |
 
-TP = 3, TN = 90, FP = 7, FN = 0. Ba ca hồi quy dùng để kiểm tra hành vi đã biết. [Phương pháp thực nghiệm](docs/EXPERIMENTS.md) · [Bảng số liệu](config/experiments.json)
+TP = 3, TN = 90, FP = 7, FN = 0. Recall 100% ở đây tương ứng với 3/3 ngoại lệ đã biết. ROC-AUC của cả hai bảng dựa trên thứ hạng kết hợp quyết định của luật với điểm Isolation Forest. [Phương pháp thực nghiệm](docs/EXPERIMENTS.md) · [Bảng số liệu](config/experiments.json)
 
 ## Cấu trúc thư mục
 
@@ -119,12 +121,13 @@ Forensic_LTKB/
 ├── gui/                  Giao diện PySide6
 ├── forensic_support/     Adapter và các hàm hỗ trợ dùng lại
 ├── config/               Chính sách đã khóa và bảng số liệu tổng hợp
-├── scripts/ và tests/    Phát lại kết quả và kiểm thử vận hành
+├── scripts/              Phát lại kết quả đã niêm phong
+├── tests/                Kiểm thử và JPEG mẫu
 ├── docs/                 Tài liệu trình diễn, kiến trúc và nghiệm thu
 ├── tools/exiftool/       ExifTool và tài liệu cài
 ├── models/               Mô hình cục bộ, cấp qua gói chạy riêng
 ├── demo_samples/         Ảnh trình diễn cục bộ
-├── outputs/              Minh chứng và bộ hồ sơ nghiên cứu cục bộ
+├── outputs/              Báo cáo và minh chứng cục bộ
 └── requirements.txt, pytest.ini, setup.bat, run.bat, .gitignore
 ~~~
 
@@ -138,9 +141,19 @@ Forensic_LTKB/
    cd Forensic_LTKB
    ~~~
 
-3. Lấy `Forensic_LTKB-V3.1-FP-model.zip` cùng tệp `.sha256` từ `outputs/final_demo/` của bản bàn giao. Đối chiếu SHA-256 `4c3db1d1443c20dc4c346a8dd6ff30b1ec5a03ee6b9cd6e8939eb7d1a70e18c4`, rồi giải nén vào thư mục gốc của bản clone. Gói chứa mô hình V3.1 đã huấn luyện và biên nhận. Kho GitHub cung cấp mã nguồn.
-4. Đặt ExifTool Windows x64 13.68 vào `tools/exiftool/`, gồm `exiftool.exe` và thư mục `exiftool_files` ở cạnh nhau. Có thể dùng ExifTool trên PATH. [Hướng dẫn và SHA-256 của ExifTool](tools/exiftool/README.md)
-5. Chạy `setup.bat` để tạo `.venv`, cài phụ thuộc và kiểm tra mô hình V3.1-FP. Chạy `run.bat` để mở giao diện. Một JPEG có sẵn hoặc fixture `tests/fixtures/minimal.jpg` đủ để thử luồng phân tích. Ảnh trong `demo_samples/` thuộc bộ hồ sơ trình diễn cục bộ.
+3. Lấy `Forensic_LTKB-V3.1-FP-model.zip` từ bộ bàn giao cục bộ trong `outputs/final_demo/`. Bản clone cung cấp mã nguồn và ảnh kiểm thử nhỏ. Gói mô hình, bộ ảnh trình diễn và dữ liệu nghiên cứu được cung cấp riêng. Chép ZIP vào thư mục gốc của bản clone và chạy lệnh sau. Sau khi giải nén, Joblib nằm tại `models/v3_1/IF-V3.1.joblib`.
+
+   ~~~powershell
+   $modelZip = '.\Forensic_LTKB-V3.1-FP-model.zip'
+   $expected = '4c3db1d1443c20dc4c346a8dd6ff30b1ec5a03ee6b9cd6e8939eb7d1a70e18c4'
+   if ((Get-FileHash -LiteralPath $modelZip -Algorithm SHA256).Hash -ne $expected) {
+       throw 'SHA-256 của gói mô hình không khớp.'
+   }
+   Expand-Archive -LiteralPath $modelZip -DestinationPath .
+   ~~~
+
+4. Đặt ExifTool Windows x64 13.68 vào `tools/exiftool/`, gồm `exiftool.exe` và thư mục `exiftool_files/` ở cạnh nhau. Chương trình ưu tiên bản trong dự án rồi mới tìm ExifTool trên `PATH`. [Hướng dẫn tải, giải nén và kiểm tra SHA-256 của ExifTool](tools/exiftool/README.md)
+5. Chạy `setup.bat` để tạo `.venv`, cài phụ thuộc và kiểm tra mô hình. Lệnh `run.bat --check` của cấu hình nghiệm thu in `ExifTool 13.68 · V3.1-FP`. Chạy `run.bat` để mở giao diện.
 
 ~~~powershell
 .\setup.bat
@@ -157,7 +170,7 @@ Forensic_LTKB/
 5. Dùng **Xuất JSON** hoặc **Xuất PDF**. Báo cáo xuất từ ảnh có GPS có thể chứa tọa độ.
 
 ~~~powershell
-.\run.bat .\tests\fixtures\minimal.jpg --json .\outputs\demo.json
+.\run.bat .\tests\fixtures\minimal.jpg --json .\outputs\demo.json --pdf .\outputs\demo.pdf
 ~~~
 
 ![Tab Thực nghiệm trong giao diện Forensic_LTKB](docs/demo.png)
@@ -170,11 +183,11 @@ Forensic_LTKB/
 .\.venv\Scripts\python.exe -m pytest -ra -p no:cacheprovider
 ~~~
 
-Bộ kiểm thử vận hành chạy bằng pytest. Kiểm tra tính toàn vẹn dùng SHA-256 ảnh trước và sau, kiểm tra mã băm của mô hình và luật, bắt lỗi khi xuất đè lên ảnh nguồn, và phát lại điểm cùng quyết định trên các manifest đã niêm phong. [Cách phát lại từ kho nghiên cứu](docs/REPRODUCIBILITY.md) [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
+Bộ kiểm thử vận hành đạt **37/37** trên bản nghiệm thu và bản cài sạch Windows x64 với Python 3.14.3. Lệnh phát lại thực nghiệm chạy riêng từ kho nghiên cứu. Phát lại đã đối chiếu từng nhãn, điểm, quyết định và SHA-256 trên 60 ảnh độc lập và 100 ảnh hồi quy. [Hướng dẫn phát lại](docs/REPRODUCIBILITY.md) · [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
 
 ## Hạn chế
 
-Metadata có thể bị sửa hoặc xóa. Nhiều can thiệp không tạo dấu hiệu có thể đọc được trong metadata. Isolation Forest có thể bỏ sót hoặc báo nhầm. Recall trên tập độc lập mới là 50%, còn ba ca hồi quy chỉ đo ba kịch bản cụ thể. SHA-256 kiểm tra các byte giữa hai lần đọc. Kết quả phục vụ sàng lọc và cần được đối chiếu với bằng chứng khác trước khi kết luận về nguồn gốc hoặc chỉnh sửa ảnh.
+Metadata có thể bị sửa hoặc xóa. Nhiều can thiệp không tạo dấu hiệu có thể đọc được trong metadata. Isolation Forest có thể bỏ sót hoặc báo nhầm. Tập độc lập có Recall 50% với 10/20 ảnh can thiệp bị bỏ sót. SHA-256 khớp xác nhận các byte được đọc trước và sau phân tích giống nhau. Để kết luận về nguồn gốc hoặc việc chỉnh sửa ảnh, cần đối chiếu cảnh báo metadata với bằng chứng khác.
 
 ## Tài liệu tham khảo
 
