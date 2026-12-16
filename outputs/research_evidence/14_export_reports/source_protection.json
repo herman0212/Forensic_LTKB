@@ -1,0 +1,5 @@
+{
+  "result": "PASS",
+  "sha256": "c902ec8689cb7371dc975f25fa5b2b8e9bd8e157becf6b7c00ed737091a899ed",
+  "description": "Hai đích JSON/PDF là hard link của bản sao JPEG tạm. Cả hai hàm từ chối và SHA-256 giữ nguyên."
+}

@@ -2,3 +2,6 @@
 forensic_support/v3_1_fp.py -text
 config/fp_policy.json -text
 forensic_support/v3_1.py -text
+
+# Keep the published evidence byte-identical to its SHA-256 manifest.
+/outputs/research_evidence/** -text

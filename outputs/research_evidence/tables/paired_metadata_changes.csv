@@ -1,0 +1,11 @@
+﻿sample,source_id,tag,source
+2015:09:01 14:44:34.354,D34_I_nat_0007,Composite:SubSecDateTimeOriginal,2015:08:02 14:44:34.354
+2015:09:01 14:44:34,D34_I_nat_0007,EXIF:ExifIFD:DateTimeOriginal,2015:08:02 14:44:34
+25000,D09_I_nat_0086,Composite:GPSAltitude,204.1869919
+25000,D09_I_nat_0086,EXIF:GPS:Copy1:GPSAltitude,204.1869919
+Canon,D07_I_nat_0031,EXIF:IFD0:Make,LENOVO
+934,D07_I_nat_0031,EXIF:IFD1:ThumbnailOffset,1280
+VISION study reference caption,D04_I_nat_0021,EXIF:IFD0:ImageDescription,
+1198,D04_I_nat_0021,EXIF:IFD1:ThumbnailOffset,1153
+2017:04:20 16:29:37,D04_I_nat_0021,EXIF:ExifIFD:DateTimeOriginal,2017:03:21 16:29:37
+1154,D04_I_nat_0021,EXIF:IFD1:ThumbnailOffset,1153

@@ -1,0 +1,868 @@
+{
+  "sample": {
+    "image_id": "D09_I_nat_0086__V31FP_GPS",
+    "family_id": "D09_I_nat_0086",
+    "example": "D09_I_nat_0086__V31FP_GPS",
+    "ground_truth": "manipulated",
+    "scenario": "GPS",
+    "label": 1,
+    "score": 0.5792673731467544,
+    "threshold": 0.5460054696191579,
+    "if_alert": true,
+    "rules_alert": true,
+    "combined_alert": true,
+    "combined_rank": 1.0,
+    "predicted_label": 1,
+    "confusion": "TP",
+    "level": "corroborated_review",
+    "structural": false,
+    "corroborated": true,
+    "rule_codes": "gps_altitude_review",
+    "conclusion": "Phát hiện dấu hiệu bất thường",
+    "profile": "global",
+    "profile_families": 155,
+    "sha256_before": "ff27b49bfa378215478fb895789c76a6fc6ac43be506634156042d1d57701314",
+    "sha256_after": "ff27b49bfa378215478fb895789c76a6fc6ac43be506634156042d1d57701314",
+    "checked_at": "2026-12-16T22:24:26.558810+07:00",
+    "seconds_attributed": 0.09613603131219861
+  },
+  "source": {
+    "image_id": "D09_I_nat_0086",
+    "family_id": "D09_I_nat_0086",
+    "example": "D09_I_nat_0086",
+    "ground_truth": "original",
+    "scenario": null,
+    "label": 0,
+    "score": 0.5372886140293694,
+    "threshold": 0.5460054696191579,
+    "if_alert": false,
+    "rules_alert": false,
+    "combined_alert": false,
+    "combined_rank": 0.5372886140293694,
+    "predicted_label": 0,
+    "confusion": "TN",
+    "level": "none",
+    "structural": false,
+    "corroborated": false,
+    "rule_codes": "",
+    "conclusion": "Không phát hiện dấu hiệu bất thường",
+    "profile": "global",
+    "profile_families": 155,
+    "sha256_before": "857f389ce173c3886aefa2412d6baedea04af036fe20037b40b5e65ea6a06dff",
+    "sha256_after": "857f389ce173c3886aefa2412d6baedea04af036fe20037b40b5e65ea6a06dff",
+    "checked_at": "2026-12-16T22:24:26.558806+07:00",
+    "seconds_attributed": 0.08906363130154205
+  },
+  "tag_groups": {
+    "DateTimeOriginal": {
+      "source": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:03:02 17:53:02"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:03:02 17:53:02"
+        ]
+      ]
+    },
+    "CreateDate": {
+      "source": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:03:02 17:53:02"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:03:02 17:53:02"
+        ]
+      ]
+    },
+    "ModifyDate": {
+      "source": [
+        [
+          "EXIF:IFD0:ModifyDate",
+          "2017:03:02 17:53:02"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:ModifyDate",
+          "2017:03:02 17:53:02"
+        ]
+      ]
+    },
+    "OffsetTimeOriginal": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLatitude": {
+      "source": [
+        [
+          "EXIF:GPS:Copy1:GPSLatitude",
+          43.7932583333333
+        ],
+        [
+          "Composite:GPSLatitude",
+          43.7932583333333
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:GPS:Copy1:GPSLatitude",
+          43.7932583333333
+        ],
+        [
+          "Composite:GPSLatitude",
+          43.7932583333333
+        ]
+      ]
+    },
+    "GPSLongitude": {
+      "source": [
+        [
+          "EXIF:GPS:Copy1:GPSLongitude",
+          11.2285694444444
+        ],
+        [
+          "Composite:GPSLongitude",
+          11.2285694444444
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:GPS:Copy1:GPSLongitude",
+          11.2285694444444
+        ],
+        [
+          "Composite:GPSLongitude",
+          11.2285694444444
+        ]
+      ]
+    },
+    "GPSAltitude": {
+      "source": [
+        [
+          "EXIF:GPS:Copy1:GPSAltitude",
+          204.1869919
+        ],
+        [
+          "Composite:GPSAltitude",
+          204.1869919
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:GPS:Copy1:GPSAltitude",
+          25000
+        ],
+        [
+          "Composite:GPSAltitude",
+          25000
+        ]
+      ]
+    },
+    "GPSAltitudeRef": {
+      "source": [
+        [
+          "EXIF:GPS:GPSAltitudeRef",
+          0
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:GPS:GPSAltitudeRef",
+          0
+        ]
+      ]
+    },
+    "Make": {
+      "source": [
+        [
+          "EXIF:IFD0:Make",
+          "Apple"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Make",
+          "Apple"
+        ]
+      ]
+    },
+    "Model": {
+      "source": [
+        [
+          "EXIF:IFD0:Model",
+          "iPhone 4"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Model",
+          "iPhone 4"
+        ]
+      ]
+    },
+    "LensModel": {
+      "source": [
+        [
+          "EXIF:ExifIFD:LensModel",
+          "iPhone 4 back camera 3.85mm f/2.8"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:LensModel",
+          "iPhone 4 back camera 3.85mm f/2.8"
+        ]
+      ]
+    },
+    "Comment": {
+      "source": [],
+      "sample": []
+    },
+    "UserComment": {
+      "source": [],
+      "sample": []
+    },
+    "ImageDescription": {
+      "source": [],
+      "sample": []
+    },
+    "Software": {
+      "source": [
+        [
+          "EXIF:IFD0:Software",
+          "7.1.2"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Software",
+          "7.1.2"
+        ]
+      ]
+    }
+  },
+  "metadata_changes": [
+    {
+      "tag": "Composite:GPSAltitude",
+      "source": 204.1869919,
+      "sample": 25000
+    },
+    {
+      "tag": "EXIF:GPS:Copy1:GPSAltitude",
+      "source": 204.1869919,
+      "sample": 25000
+    }
+  ],
+  "features": [
+    {
+      "feature": "gps_altitude_valid",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "has_coordinates",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "exposure_iso_normalized",
+      "source": 6.8777442498768675,
+      "sample": 6.8777442498768675,
+      "source_vector": 6.8777442498768675,
+      "sample_vector": 6.8777442498768675
+    },
+    {
+      "feature": "exposure_value",
+      "source": 6.8777442498768675,
+      "sample": 6.8777442498768675,
+      "source_vector": 6.8777442498768675,
+      "sample_vector": 6.8777442498768675
+    },
+    {
+      "feature": "orientation_valid",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "time_capture_create",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_capture_modify",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_create_modify",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_invalid_count",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_coordinates_invalid",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_incomplete",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_altitude_invalid",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_signed_altitude_log",
+      "source": 5.323921718987043,
+      "sample": 10.12667110305036,
+      "source_vector": 5.323921718987043,
+      "sample_vector": 10.12667110305036
+    },
+    {
+      "feature": "device_model_make_conflict",
+      "source": null,
+      "sample": null,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "device_profile_backoff",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "v31_profile_aspect_ratio",
+      "source": 0.012560551608014952,
+      "sample": 0.012560551608014952,
+      "source_vector": 0.012560551608014952,
+      "sample_vector": 0.012560551608014952
+    },
+    {
+      "feature": "v31_profile_iso",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_exposure_time",
+      "source": 1.097660813848493,
+      "sample": 1.097660813848493,
+      "source_vector": 1.097660813848493,
+      "sample_vector": 1.097660813848493
+    },
+    {
+      "feature": "v31_profile_f_number",
+      "source": 0.9162907318741548,
+      "sample": 0.9162907318741548,
+      "source_vector": 0.9162907318741548,
+      "sample_vector": 0.9162907318741548
+    },
+    {
+      "feature": "v31_profile_focal_length",
+      "source": 0.28601591936021764,
+      "sample": 0.28601591936021764,
+      "source_vector": 0.28601591936021764,
+      "sample_vector": 0.28601591936021764
+    },
+    {
+      "feature": "v31_profile_gps_altitude",
+      "source": 0.3263188828253302,
+      "sample": 4.462094654306515,
+      "source_vector": 0.3263188828253302,
+      "sample_vector": 4.462094654306515
+    },
+    {
+      "feature": "v31_profile_exposure_iso_normalized",
+      "source": 0.45653698474214144,
+      "sample": 0.45653698474214144,
+      "source_vector": 0.45653698474214144,
+      "sample_vector": 0.45653698474214144
+    }
+  ],
+  "sample_evidence": {
+    "engineered": {
+      "file_size": 1568410,
+      "image_width": 2592,
+      "image_height": 1936,
+      "orientation": 1,
+      "color_space": 1,
+      "aspect_ratio": 1.3388429752066116,
+      "megapixels": 5.018112,
+      "bytes_per_pixel": 0.3125498195337211,
+      "lens_make": "Apple",
+      "lens_model": "iPhone 4 back camera 3.85mm f/2.8",
+      "focal_length": 3.85,
+      "focal_length_35mm": 35,
+      "iso": 100,
+      "exposure_time": 0.06666666667,
+      "f_number": 2.8,
+      "exposure_compensation": null,
+      "flash": 24,
+      "white_balance": 0,
+      "metering_mode": 5,
+      "exposure_program": 2,
+      "exposure_value": 6.8777442498768675,
+      "device_model_frequency": [
+        "apple",
+        "iphone 4"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": 0.0,
+      "has_subseconds": 1,
+      "gps_capture_diff": null,
+      "gps_valid": 1,
+      "gps_altitude": 25000,
+      "gps_direction": 283.0225989,
+      "gps_position_error": null,
+      "has_gps": 1,
+      "has_software": 1,
+      "software_frequency": "7.1.2",
+      "has_xmp_history": 0,
+      "metadata_count": 61,
+      "exif_tag_count": 53,
+      "gps_tag_count": 9,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 8,
+      "missing_metadata_ratio": 0.3170731707317073,
+      "has_makernotes": 1,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 1,
+      "timestamp_valid": 1,
+      "has_coordinates": 1,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 6.8777442498768675,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": 0.0,
+      "gps_capture_abs_log": null,
+      "_make": "apple",
+      "_model": "iphone 4",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": 0,
+      "gps_pair_complete": 1,
+      "gps_altitude_valid": 1,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 1,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": 0.0,
+      "time_create_modify": 0.0,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": 10.12667110305036,
+      "_lens": "iphone 4 back camera 3.85mm f/2.8",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": null,
+      "device_profile_backoff": 1,
+      "v31_profile_aspect_ratio": 0.012560551608014952,
+      "v31_profile_iso": 0.0,
+      "v31_profile_exposure_time": 1.097660813848493,
+      "v31_profile_f_number": 0.9162907318741548,
+      "v31_profile_focal_length": 0.28601591936021764,
+      "v31_profile_gps_altitude": 4.462094654306515,
+      "v31_profile_exposure_iso_normalized": 0.45653698474214144,
+      "absent_gps_altitude_valid": 0,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 0,
+      "absent_time_create_modify": 0,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 0,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 1,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 0,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      1.0,
+      6.8777442498768675,
+      6.8777442498768675,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      10.12667110305036,
+      0.0,
+      1.0,
+      0.012560551608014952,
+      0.0,
+      1.097660813848493,
+      0.9162907318741548,
+      0.28601591936021764,
+      4.462094654306515,
+      0.45653698474214144
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [
+          "gps_altitude_review"
+        ],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": true,
+      "review": true,
+      "anchors": {
+        "time": false,
+        "device": false,
+        "altitude": true
+      },
+      "altitude_observations": {
+        "EXIF:GPS:Copy1:GPSAltitude": 25000
+      },
+      "altitude_reference_observations": {
+        "EXIF:GPS:GPSAltitudeRef": 0
+      }
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [
+        "gps_altitude_review"
+      ],
+      "timestamp_deltas_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": 25000.0,
+      "exif_identity": {
+        "Make": "apple",
+        "Model": "iphone 4",
+        "LensMake": "apple",
+        "LensModel": "iphone 4 back camera 3.85mm f/2.8"
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "global",
+      "per_field_profile": {
+        "aspect_ratio": "global",
+        "iso": "global",
+        "exposure_time": "global",
+        "f_number": "global",
+        "focal_length": "global",
+        "gps_altitude": "global",
+        "exposure_iso_normalized": "global"
+      },
+      "profile_families": 155,
+      "observed_makes_for_model": {},
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.012560551608014952,
+        "iso": 0.0,
+        "exposure_time": 1.097660813848493,
+        "f_number": 0.9162907318741548,
+        "focal_length": 0.28601591936021764,
+        "gps_altitude": 4.462094654306515,
+        "exposure_iso_normalized": 0.45653698474214144
+      }
+    }
+  },
+  "source_evidence": {
+    "engineered": {
+      "file_size": 1571762,
+      "image_width": 2592,
+      "image_height": 1936,
+      "orientation": 1,
+      "color_space": 1,
+      "aspect_ratio": 1.3388429752066116,
+      "megapixels": 5.018112,
+      "bytes_per_pixel": 0.3132177998418529,
+      "lens_make": "Apple",
+      "lens_model": "iPhone 4 back camera 3.85mm f/2.8",
+      "focal_length": 3.85,
+      "focal_length_35mm": 35,
+      "iso": 100,
+      "exposure_time": 0.06666666667,
+      "f_number": 2.8,
+      "exposure_compensation": null,
+      "flash": 24,
+      "white_balance": 0,
+      "metering_mode": 5,
+      "exposure_program": 2,
+      "exposure_value": 6.8777442498768675,
+      "device_model_frequency": [
+        "apple",
+        "iphone 4"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": 0.0,
+      "has_subseconds": 1,
+      "gps_capture_diff": null,
+      "gps_valid": 1,
+      "gps_altitude": 204.1869919,
+      "gps_direction": 283.0225989,
+      "gps_position_error": null,
+      "has_gps": 1,
+      "has_software": 1,
+      "software_frequency": "7.1.2",
+      "has_xmp_history": 0,
+      "metadata_count": 61,
+      "exif_tag_count": 53,
+      "gps_tag_count": 9,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 8,
+      "missing_metadata_ratio": 0.3170731707317073,
+      "has_makernotes": 1,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 1,
+      "timestamp_valid": 1,
+      "has_coordinates": 1,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 6.8777442498768675,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": 0.0,
+      "gps_capture_abs_log": null,
+      "_make": "apple",
+      "_model": "iphone 4",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": 0,
+      "gps_pair_complete": 1,
+      "gps_altitude_valid": 1,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 1,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": 0.0,
+      "time_create_modify": 0.0,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": 5.323921718987043,
+      "_lens": "iphone 4 back camera 3.85mm f/2.8",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": null,
+      "device_profile_backoff": 1,
+      "v31_profile_aspect_ratio": 0.012560551608014952,
+      "v31_profile_iso": 0.0,
+      "v31_profile_exposure_time": 1.097660813848493,
+      "v31_profile_f_number": 0.9162907318741548,
+      "v31_profile_focal_length": 0.28601591936021764,
+      "v31_profile_gps_altitude": 0.3263188828253302,
+      "v31_profile_exposure_iso_normalized": 0.45653698474214144,
+      "absent_gps_altitude_valid": 0,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 0,
+      "absent_time_create_modify": 0,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 0,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 1,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 0,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      1.0,
+      6.8777442498768675,
+      6.8777442498768675,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.323921718987043,
+      0.0,
+      1.0,
+      0.012560551608014952,
+      0.0,
+      1.097660813848493,
+      0.9162907318741548,
+      0.28601591936021764,
+      0.3263188828253302,
+      0.45653698474214144
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": false,
+      "review": false,
+      "anchors": {
+        "time": false,
+        "device": false,
+        "altitude": false
+      },
+      "altitude_observations": {
+        "EXIF:GPS:Copy1:GPSAltitude": 204.1869919
+      },
+      "altitude_reference_observations": {
+        "EXIF:GPS:GPSAltitudeRef": 0
+      }
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [],
+      "timestamp_deltas_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": 204.1869919,
+      "exif_identity": {
+        "Make": "apple",
+        "Model": "iphone 4",
+        "LensMake": "apple",
+        "LensModel": "iphone 4 back camera 3.85mm f/2.8"
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "global",
+      "per_field_profile": {
+        "aspect_ratio": "global",
+        "iso": "global",
+        "exposure_time": "global",
+        "f_number": "global",
+        "focal_length": "global",
+        "gps_altitude": "global",
+        "exposure_iso_normalized": "global"
+      },
+      "profile_families": 155,
+      "observed_makes_for_model": {},
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.012560551608014952,
+        "iso": 0.0,
+        "exposure_time": 1.097660813848493,
+        "f_number": 0.9162907318741548,
+        "focal_length": 0.28601591936021764,
+        "gps_altitude": 0.3263188828253302,
+        "exposure_iso_normalized": 0.45653698474214144
+      }
+    }
+  }
+}

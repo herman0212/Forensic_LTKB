@@ -1,0 +1,15 @@
+{
+  "manifest_archive": "outputs/v3/dataset/manifest.json",
+  "manifest_sha256": "5007970a093d09accbc2f9e5b675b676e8ee5927dc7186ff84a2d75cc79af81c",
+  "development_counts": {
+    "train": 155,
+    "validation": 137
+  },
+  "exact_overlaps": {
+    "hash": [],
+    "family": [],
+    "identity": []
+  },
+  "archived_pHash_screen": "Xem eligibility_audit trong dataset_audit.json; lượt này đối chiếu định danh và SHA-256, không tính lại pHash cho toàn bộ kho.",
+  "training_reference_receipt": "5007970a093d09accbc2f9e5b675b676e8ee5927dc7186ff84a2d75cc79af81c"
+}

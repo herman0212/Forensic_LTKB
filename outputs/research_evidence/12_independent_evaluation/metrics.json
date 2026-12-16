@@ -1,0 +1,188 @@
+{
+  "metrics": {
+    "Isolation Forest": {
+      "tp": 3,
+      "tn": 38,
+      "fp": 2,
+      "fn": 17,
+      "precision": 0.6,
+      "recall": 0.15,
+      "f1": 0.24,
+      "accuracy": 0.6833333333333333,
+      "fpr": 0.05,
+      "balanced_accuracy": 0.5499999999999999,
+      "roc_auc": 0.77
+    },
+    "Luật metadata": {
+      "tp": 8,
+      "tn": 40,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714285714285714,
+      "accuracy": 0.8,
+      "fpr": 0.0,
+      "balanced_accuracy": 0.7,
+      "roc_auc": 0.7
+    },
+    "V3.1-FP": {
+      "tp": 10,
+      "tn": 38,
+      "fp": 2,
+      "fn": 10,
+      "precision": 0.8333333333333334,
+      "recall": 0.5,
+      "f1": 0.625,
+      "accuracy": 0.8,
+      "fpr": 0.05,
+      "balanced_accuracy": 0.725,
+      "roc_auc": 0.8856250000000001
+    }
+  },
+  "by_scenario": [
+    {
+      "label": "benign_processed",
+      "scenario": "CAPTION",
+      "n": 5,
+      "alerts": 1,
+      "TP": 0,
+      "TN": 4,
+      "FP": 1,
+      "FN": 0
+    },
+    {
+      "label": "benign_processed",
+      "scenario": "REWRITE",
+      "n": 5,
+      "alerts": 0,
+      "TP": 0,
+      "TN": 5,
+      "FP": 0,
+      "FN": 0
+    },
+    {
+      "label": "benign_processed",
+      "scenario": "editor_export",
+      "n": 5,
+      "alerts": 0,
+      "TP": 0,
+      "TN": 5,
+      "FP": 0,
+      "FN": 0
+    },
+    {
+      "label": "benign_processed",
+      "scenario": "privacy_gps",
+      "n": 5,
+      "alerts": 0,
+      "TP": 0,
+      "TN": 5,
+      "FP": 0,
+      "FN": 0
+    },
+    {
+      "label": "manipulated",
+      "scenario": "DEVICE",
+      "n": 2,
+      "alerts": 2,
+      "TP": 2,
+      "TN": 0,
+      "FP": 0,
+      "FN": 0
+    },
+    {
+      "label": "manipulated",
+      "scenario": "GPS",
+      "n": 3,
+      "alerts": 3,
+      "TP": 3,
+      "TN": 0,
+      "FP": 0,
+      "FN": 0
+    },
+    {
+      "label": "manipulated",
+      "scenario": "M01",
+      "n": 2,
+      "alerts": 2,
+      "TP": 2,
+      "TN": 0,
+      "FP": 0,
+      "FN": 0
+    },
+    {
+      "label": "manipulated",
+      "scenario": "M02",
+      "n": 2,
+      "alerts": 0,
+      "TP": 0,
+      "TN": 0,
+      "FP": 0,
+      "FN": 2
+    },
+    {
+      "label": "manipulated",
+      "scenario": "M03",
+      "n": 2,
+      "alerts": 1,
+      "TP": 1,
+      "TN": 0,
+      "FP": 0,
+      "FN": 1
+    },
+    {
+      "label": "manipulated",
+      "scenario": "M04",
+      "n": 2,
+      "alerts": 0,
+      "TP": 0,
+      "TN": 0,
+      "FP": 0,
+      "FN": 2
+    },
+    {
+      "label": "manipulated",
+      "scenario": "M05",
+      "n": 2,
+      "alerts": 1,
+      "TP": 1,
+      "TN": 0,
+      "FP": 0,
+      "FN": 1
+    },
+    {
+      "label": "manipulated",
+      "scenario": "M06",
+      "n": 2,
+      "alerts": 0,
+      "TP": 0,
+      "TN": 0,
+      "FP": 0,
+      "FN": 2
+    },
+    {
+      "label": "manipulated",
+      "scenario": "TIME",
+      "n": 3,
+      "alerts": 1,
+      "TP": 1,
+      "TN": 0,
+      "FP": 0,
+      "FN": 2
+    },
+    {
+      "label": "original",
+      "scenario": "native",
+      "n": 20,
+      "alerts": 1,
+      "TP": 0,
+      "TN": 19,
+      "FP": 1,
+      "FN": 0
+    }
+  ],
+  "rule_auc_uses_binary_ranking": true,
+  "combined_rank": "fixed strong=1; fixed negative=-1; otherwise IF score",
+  "joint_true_positives": 1
+}

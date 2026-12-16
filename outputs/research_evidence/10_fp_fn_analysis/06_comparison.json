@@ -1,0 +1,503 @@
+{
+  "sample": {
+    "image_id": "D30_I_nat_0012",
+    "family_id": "D30_I_nat_0012",
+    "example": "D30_I_nat_0012",
+    "ground_truth": "original",
+    "scenario": null,
+    "label": 0,
+    "score": 0.5735019199264815,
+    "threshold": 0.5460054696191579,
+    "if_alert": true,
+    "rules_alert": false,
+    "combined_alert": true,
+    "combined_rank": 0.5735019199264815,
+    "predicted_label": 1,
+    "confusion": "FP",
+    "level": "statistical_review",
+    "structural": false,
+    "corroborated": false,
+    "rule_codes": "",
+    "conclusion": "Phát hiện dấu hiệu bất thường",
+    "profile": "global",
+    "profile_families": 155,
+    "sha256_before": "8d73db931f40906e6e9ac855922d8bc2a53101a65a7ecc09f82b418733361add",
+    "sha256_after": "8d73db931f40906e6e9ac855922d8bc2a53101a65a7ecc09f82b418733361add",
+    "checked_at": "2026-12-16T22:24:32.247142+07:00",
+    "seconds_attributed": 0.17126274167579444
+  },
+  "source": null,
+  "tag_groups": {
+    "DateTimeOriginal": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:02:13 14:39:29"
+        ]
+      ]
+    },
+    "CreateDate": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:02:13 14:39:29"
+        ]
+      ]
+    },
+    "ModifyDate": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:IFD0:ModifyDate",
+          "2017:02:13 14:39:29"
+        ]
+      ]
+    },
+    "OffsetTimeOriginal": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLatitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLongitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSAltitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSAltitudeRef": {
+      "source": [],
+      "sample": []
+    },
+    "Make": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:IFD0:Make",
+          "HUAWEI"
+        ]
+      ]
+    },
+    "Model": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:IFD0:Model",
+          "NEM-L51"
+        ]
+      ]
+    },
+    "LensModel": {
+      "source": [],
+      "sample": []
+    },
+    "Comment": {
+      "source": [],
+      "sample": []
+    },
+    "UserComment": {
+      "source": [],
+      "sample": []
+    },
+    "ImageDescription": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:IFD0:ImageDescription",
+          "dav"
+        ]
+      ]
+    },
+    "Software": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:IFD0:Software",
+          "NEM-L51C432B120"
+        ]
+      ]
+    }
+  },
+  "metadata_changes": [],
+  "features": [
+    {
+      "feature": "gps_altitude_valid",
+      "source": null,
+      "sample": null,
+      "source_vector": null,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "has_coordinates",
+      "source": null,
+      "sample": 0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "exposure_iso_normalized",
+      "source": null,
+      "sample": 4.643856189774724,
+      "source_vector": null,
+      "sample_vector": 4.643856189774724
+    },
+    {
+      "feature": "exposure_value",
+      "source": null,
+      "sample": 6.643856189774724,
+      "source_vector": null,
+      "sample_vector": 6.643856189774724
+    },
+    {
+      "feature": "orientation_valid",
+      "source": null,
+      "sample": 0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_capture_create",
+      "source": null,
+      "sample": 0.0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_capture_modify",
+      "source": null,
+      "sample": 0.0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_create_modify",
+      "source": null,
+      "sample": 0.0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_invalid_count",
+      "source": null,
+      "sample": 0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_coordinates_invalid",
+      "source": null,
+      "sample": 0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_incomplete",
+      "source": null,
+      "sample": 0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_altitude_invalid",
+      "source": null,
+      "sample": 0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_signed_altitude_log",
+      "source": null,
+      "sample": null,
+      "source_vector": null,
+      "sample_vector": 5.472270673671475
+    },
+    {
+      "feature": "device_model_make_conflict",
+      "source": null,
+      "sample": null,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "device_profile_backoff",
+      "source": null,
+      "sample": 1,
+      "source_vector": null,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "v31_profile_aspect_ratio",
+      "source": null,
+      "sample": 0.0,
+      "source_vector": null,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_iso",
+      "source": null,
+      "sample": 1.3123604079346753,
+      "source_vector": null,
+      "sample_vector": 1.3123604079346753
+    },
+    {
+      "feature": "v31_profile_exposure_time",
+      "source": null,
+      "sample": 0.7343685247186168,
+      "source_vector": null,
+      "sample_vector": 0.7343685247186168
+    },
+    {
+      "feature": "v31_profile_f_number",
+      "source": null,
+      "sample": 0.4054651081081647,
+      "source_vector": null,
+      "sample_vector": 0.4054651081081647
+    },
+    {
+      "feature": "v31_profile_focal_length",
+      "source": null,
+      "sample": 0.3398198098731761,
+      "source_vector": null,
+      "sample_vector": 0.3398198098731761
+    },
+    {
+      "feature": "v31_profile_gps_altitude",
+      "source": null,
+      "sample": null,
+      "source_vector": null,
+      "sample_vector": 0.40434617830612474
+    },
+    {
+      "feature": "v31_profile_exposure_iso_normalized",
+      "source": null,
+      "sample": 0.7069692252234177,
+      "source_vector": null,
+      "sample_vector": 0.7069692252234177
+    }
+  ],
+  "sample_evidence": {
+    "engineered": {
+      "file_size": 3254089,
+      "image_width": 4160,
+      "image_height": 3120,
+      "orientation": 0,
+      "color_space": 1,
+      "aspect_ratio": 1.3333333333333333,
+      "megapixels": 12.9792,
+      "bytes_per_pixel": 0.25071568355522683,
+      "lens_make": null,
+      "lens_model": null,
+      "focal_length": 3.79,
+      "focal_length_35mm": 27,
+      "iso": 400,
+      "exposure_time": 0.04,
+      "f_number": 2,
+      "exposure_compensation": 0,
+      "flash": 24,
+      "white_balance": 0,
+      "metering_mode": 5,
+      "exposure_program": 2,
+      "exposure_value": 6.643856189774724,
+      "device_model_frequency": [
+        "huawei",
+        "nem-l51"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": 0.0,
+      "has_subseconds": 1,
+      "gps_capture_diff": null,
+      "gps_valid": null,
+      "gps_altitude": null,
+      "gps_direction": null,
+      "gps_position_error": null,
+      "has_gps": 0,
+      "has_software": 1,
+      "software_frequency": "nem-l51c432b120",
+      "has_xmp_history": 0,
+      "metadata_count": 67,
+      "exif_tag_count": 63,
+      "gps_tag_count": 0,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 0,
+      "missing_metadata_ratio": 0.4634146341463415,
+      "has_makernotes": 0,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 1,
+      "timestamp_valid": 1,
+      "has_coordinates": 0,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 4.643856189774724,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": 0.0,
+      "gps_capture_abs_log": null,
+      "_make": "huawei",
+      "_model": "nem-l51",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": 0,
+      "gps_pair_complete": null,
+      "gps_altitude_valid": null,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 0,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": 0.0,
+      "time_create_modify": 0.0,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": null,
+      "_lens": "",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": null,
+      "device_profile_backoff": 1,
+      "v31_profile_aspect_ratio": 0.0,
+      "v31_profile_iso": 1.3123604079346753,
+      "v31_profile_exposure_time": 0.7343685247186168,
+      "v31_profile_f_number": 0.4054651081081647,
+      "v31_profile_focal_length": 0.3398198098731761,
+      "v31_profile_gps_altitude": null,
+      "v31_profile_exposure_iso_normalized": 0.7069692252234177,
+      "absent_gps_altitude_valid": 1,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 0,
+      "absent_time_create_modify": 0,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 1,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 1,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 1,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      0.0,
+      4.643856189774724,
+      6.643856189774724,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.472270673671475,
+      0.0,
+      1.0,
+      0.0,
+      1.3123604079346753,
+      0.7343685247186168,
+      0.4054651081081647,
+      0.3398198098731761,
+      0.40434617830612474,
+      0.7069692252234177
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": false,
+      "review": false,
+      "anchors": {
+        "time": false,
+        "device": false,
+        "altitude": false
+      },
+      "altitude_observations": {},
+      "altitude_reference_observations": {}
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [],
+      "timestamp_deltas_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": null,
+      "exif_identity": {
+        "Make": "huawei",
+        "Model": "nem-l51",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "global",
+      "per_field_profile": {
+        "aspect_ratio": "global",
+        "iso": "global",
+        "exposure_time": "global",
+        "f_number": "global",
+        "focal_length": "global",
+        "gps_altitude": "global",
+        "exposure_iso_normalized": "global"
+      },
+      "profile_families": 155,
+      "observed_makes_for_model": {},
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.0,
+        "iso": 1.3123604079346753,
+        "exposure_time": 0.7343685247186168,
+        "f_number": 0.4054651081081647,
+        "focal_length": 0.3398198098731761,
+        "gps_altitude": null,
+        "exposure_iso_normalized": 0.7069692252234177
+      }
+    }
+  },
+  "source_evidence": null
+}

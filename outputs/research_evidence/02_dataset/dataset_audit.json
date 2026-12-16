@@ -1,0 +1,2198 @@
+{
+  "original": 20,
+  "manipulated": 20,
+  "benign_processed": 20,
+  "families": 20,
+  "devices": 20,
+  "sha256_unique": 60,
+  "manifest_sha256": "ca7dd25c07e8b8177dada9318679ba38dd7427f024fa99b261ed93a3c1d889ad",
+  "frozen_at": "2026-12-16T01:47:34.027447+00:00",
+  "no_measurements_used_for_selection": true,
+  "eligibility": {
+    "recorded": "2026-12-16T08:46:35.391960+07:00",
+    "protocol_sha256": "cd24d8cd61e396400760bf38ada8117095a6b39e6d9117e6bd84b2e8856e5169",
+    "exiftool": "13.68",
+    "candidate_jpegs": 409,
+    "jpeg_sha256_verified": 394,
+    "archive_records": 1570,
+    "archive_distinct_sha256": 1103,
+    "post_exact_filter_candidates": 52,
+    "successfully_inspected": 52,
+    "eligible_rows": 20,
+    "eligible_families": 20,
+    "eligible_devices": 20,
+    "family_shortfall": 0,
+    "reasons": {
+      "archive_identity_parent_or_sha256": 342,
+      "archive_native_serial_gap": 29,
+      "archive_perceptual_hash": 3,
+      "missing_download_receipt": 15
+    },
+    "rejected": [
+      {
+        "image_id": "D01_I_nat_0008",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0031",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0033",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0060",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0077",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0104",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0112",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0130",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0137",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0161",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D01_I_nat_0172",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0008",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0025",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0029",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0037",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0055",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0065",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0091",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0094",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0045",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0069",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0095",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0108",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0114",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0119",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0122",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0140",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0159",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0172",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D03_I_nat_0197",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0009",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0038",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0064",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0071",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0089",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0104",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0140",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0162",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0163",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0215",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0220",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D04_I_nat_0225",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0026",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0032",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0046",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0060",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0082",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0087",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0099",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0100",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D06_I_nat_0115",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0019",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0047",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0052",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0105",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0121",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0149",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0184",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0186",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0187",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D07_I_nat_0194",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0010",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0032",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0044",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0055",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0058",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0063",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0076",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0079",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D08_I_nat_0091",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0016",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0043",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0058",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0062",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0070",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0074",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0090",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D10_I_nat_0096",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0003",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0006",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0011",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0020",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0029",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0033",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D11_I_nat_0094",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0008",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0045",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0046",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0079",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0105",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0124",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0127",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0134",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0179",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0185",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0191",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D12_I_nat_0195",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0005",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0026",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0033",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0036",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0056",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0073",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0076",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0082",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0090",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D13_I_nat_0097",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0004",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0029",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0032",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0045",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0047",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0058",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0061",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0062",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0068",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D15_I_nat_0089",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0007",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0013",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0020",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0031",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0054",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0066",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0080",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0093",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0094",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0133",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0143",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D17_I_nat_0148",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0009",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0021",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0026",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0031",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0035",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0044",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0053",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0069",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0082",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D21_I_nat_0097",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0005",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0025",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0044",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0085",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0090",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0098",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0105",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0125",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0128",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0131",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0143",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0147",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D23_I_nat_0207",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0002",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0022",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0041",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0067",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0070",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0098",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0126",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0159",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0229",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0235",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0286",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D24_I_nat_0298",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0004",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0043",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0052",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0098",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0120",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0127",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0158",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0172",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0216",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D25_I_nat_0259",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0005",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0012",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0027",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0028",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0052",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0068",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D26_I_nat_0093",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0003",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0022",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0025",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0038",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0045",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0050",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0057",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0065",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0074",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0083",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D29_I_nat_0100",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0033",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0041",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0053",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0066",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0069",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0080",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D34_I_nat_0084",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0015",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0020",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0024",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0030",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0043",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0056",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0071",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D35_I_nat_0092",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0010",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0016",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0024",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0032",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0038",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D05_I_nat_0068",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0084",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D05_I_nat_0100",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D14_I_nat_0010",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D14_I_nat_0019",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D14_I_nat_0032",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D14_I_nat_0049",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D14_I_nat_0058",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D14_I_nat_0077",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D14_I_nat_0099",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D18_I_nat_0018",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D18_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D18_I_nat_0058",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D18_I_nat_0070",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D18_I_nat_0082",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D18_I_nat_0083",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D19_I_nat_0005",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D19_I_nat_0015",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D19_I_nat_0036",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D19_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D19_I_nat_0048",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D19_I_nat_0072",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D27_I_nat_0004",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D27_I_nat_0027",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D27_I_nat_0037",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D27_I_nat_0056",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D27_I_nat_0074",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D28_I_nat_0003",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D28_I_nat_0032",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D28_I_nat_0036",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D28_I_nat_0043",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D28_I_nat_0060",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D28_I_nat_0072",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D28_I_nat_0092",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D31_I_nat_0010",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D31_I_nat_0023",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D31_I_nat_0029",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D31_I_nat_0049",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D31_I_nat_0063",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D31_I_nat_0074",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D31_I_nat_0096",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D33_I_nat_0015",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D33_I_nat_0023",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D33_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D33_I_nat_0075",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D33_I_nat_0087",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0003",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0007",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D09_I_nat_0018",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0022",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0039",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D09_I_nat_0043",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0048",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0057",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0064",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0070",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0081",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0093",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D09_I_nat_0100",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0005",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D16_I_nat_0009",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0023",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0034",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0039",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0059",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0060",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0066",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0069",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0087",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D16_I_nat_0094",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0004",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0015",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0018",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0027",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0034",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0041",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0048",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0058",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D20_I_nat_0060",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0064",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0069",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0079",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0084",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0089",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D20_I_nat_0094",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0014",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0025",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0030",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0036",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0045",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0047",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0049",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0054",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0063",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0073",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D22_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0080",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0091",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0094",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D22_I_nat_0095",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0001",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0020",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0026",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0030",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0034",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0040",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0042",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0047",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D30_I_nat_0051",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0053",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0061",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0071",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0083",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D30_I_nat_0089",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0011",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0018",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0027",
+        "reason": "missing_download_receipt"
+      },
+      {
+        "image_id": "D32_I_nat_0030",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0055",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0060",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0064",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0071",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0076",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0078",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0083",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0086",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0089",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D32_I_nat_0097",
+        "reason": "archive_identity_parent_or_sha256"
+      },
+      {
+        "image_id": "D02_I_nat_0036",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D02_I_nat_0037"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D02_I_nat_0095",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D02_I_nat_0094"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D08_I_nat_0081",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D08_I_nat_0079"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D10_I_nat_0015",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D10_I_nat_0016"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D10_I_nat_0072",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D10_I_nat_0070",
+          "D10_I_nat_0074"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D11_I_nat_0076",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D11_I_nat_0078"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D13_I_nat_0089",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D13_I_nat_0090"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D21_I_nat_0037",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D21_I_nat_0035"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D26_I_nat_0051",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D26_I_nat_0052"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D34_I_nat_0085",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D34_I_nat_0084"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D34_I_nat_0086",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D34_I_nat_0084"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D35_I_nat_0022",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D35_I_nat_0020",
+          "D35_I_nat_0024"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D05_I_nat_0011",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D05_I_nat_0010"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D05_I_nat_0051",
+        "reason": "archive_perceptual_hash",
+        "archive_serial_hits": [],
+        "archive_phash_hits": [
+          [
+            10,
+            "0d4f402d47db1f71beaa5ee6cc53e7aae1ab234f96a079b95641a1f223dcbca3"
+          ],
+          [
+            10,
+            "1463c8f2027b06987fbf5c44947fb73078fb8a357725bc699b8618b78be1d502"
+          ],
+          [
+            10,
+            "31a8a9ad745ec6bb31844b38382cdf9085fd0c5f34c5b22ff655a03efd9356b2"
+          ],
+          [
+            10,
+            "36b9a880376dc3d4da5e920a63e1e22eb0df9b3123f2fd2ad61263fbc9aec795"
+          ],
+          [
+            10,
+            "3f469ce3ee72e133d25db1001cd08d0c303516965d74e52984c43f1787134212"
+          ],
+          [
+            10,
+            "75af1c7508441af95587916a6331ffc7396530c9f608a8224751e5988d77bba0"
+          ],
+          [
+            10,
+            "7c613b92e1049a57479c6f070f5a74b71775022f6c34a4240ea56200cd7f3eda"
+          ],
+          [
+            10,
+            "829e8d605a778ae21fe26f810d1aae5c4daa30db1916c0ab97a492ae8270aac5"
+          ],
+          [
+            10,
+            "891ce64c7b66bca17b2a2772958152014d2d19b70b6ff0f1ddf9c5d9be9b6413"
+          ],
+          [
+            10,
+            "aa9d00fee80d48df1176d770e9492a5e6fe56859a9107f758801d858b8152a53"
+          ],
+          [
+            10,
+            "bf11dbd036e8a9e5446e7ffd29cddc64871c2bbc3005a814061526f77f05ad4a"
+          ],
+          [
+            10,
+            "c279d0c39aff236f0571550d155f99843770082b332ef034ad5e16fe27ae0f88"
+          ],
+          [
+            10,
+            "d8fbf76ec4a5276382fda88e42c0367bd91967280ad460b5d80ed948ce81fa62"
+          ],
+          [
+            10,
+            "f665f1db97306a17545b5dfec07fc302da11f9166a8a6d1c452196b5fe17d882"
+          ],
+          [
+            10,
+            "f745a7e4b19a4ab5b2375bfca5ecfa2ffbc9f957ac0a04192986c8ae5ca76b28"
+          ],
+          [
+            10,
+            "fcf1f574722e5f25ce9f6513b791748bcd4407255fba89400ab1ee90defa61b2"
+          ],
+          [
+            10,
+            "fdfd21235ae55d8aca368b6c727ff5f314f1ad898d0414efcba392ade02f42d6"
+          ]
+        ]
+      },
+      {
+        "image_id": "D14_I_nat_0047",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D14_I_nat_0049"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D27_I_nat_0086",
+        "reason": "archive_perceptual_hash",
+        "archive_serial_hits": [],
+        "archive_phash_hits": [
+          [
+            6,
+            "06a47b61352c6daab1622f94129a629e00fd4c6d969aa7a8b26871ec238b9dfe"
+          ],
+          [
+            6,
+            "0e02a45235f3be9fe170a1db61b8ab6e02a03e1023490c842c675c2a844360fb"
+          ],
+          [
+            6,
+            "20b8c614807bc48da0831edcafbafce40b4e836d1b2b106a7f323e507bb5de39"
+          ],
+          [
+            6,
+            "2a803847a1dc8e8e58a963ce76e95aa486ab5fa101b9cd7105972b6737facff3"
+          ],
+          [
+            6,
+            "589fa701cc376d1a4e4ff6356a67c53cdd8d027ff0a83bec4c9627f35c36324b"
+          ],
+          [
+            6,
+            "5954b0740e7e2158d7230e4561591737145a71fb9c2f6ca2dc2fd338dc3214f2"
+          ],
+          [
+            6,
+            "5f5e60c762897d42cf3903119e0cb6420072ac5379b486e13d185a0b92dce305"
+          ],
+          [
+            6,
+            "65fe07b79c9b55ef1e253d2d6f29ad8eb381da140473a7814a69aa7cbdaebd2d"
+          ],
+          [
+            6,
+            "6d68cc3bc7dafad2b70eb0cf3a26ddc4f60e7e65d3b27dbcaec451b709f44537"
+          ],
+          [
+            6,
+            "838ff5a0f1fa9affc8140d565be933824825d31a4b07b2d3beca51f3778a8fcc"
+          ],
+          [
+            6,
+            "8a2bdc0e6e0ddf9d4421b6221b1b31fa69566678c25fd62bb237b010cb8966eb"
+          ],
+          [
+            6,
+            "a16e55831e660336573db2de05005ee0a175c2aff4a0d44e5dc1fd0078367245"
+          ],
+          [
+            6,
+            "a7a26103305df074a979feca710dad21d73a49dce561ab15113495dbbac6e281"
+          ],
+          [
+            6,
+            "c76bcc033ce28a4de59b0ef7d62ed392a1cc0f54de2de60b5a31f8625652000f"
+          ],
+          [
+            6,
+            "d04b830045690e9cc5eb5dc8f52c77662b193f91e4e636e4a6f2766532164228"
+          ],
+          [
+            6,
+            "e822c06242ffa740f47cbcf263706f2b1d1de829ed66ca3efbda384bff822641"
+          ]
+        ]
+      },
+      {
+        "image_id": "D09_I_nat_0021",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D09_I_nat_0022"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D09_I_nat_0023",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D09_I_nat_0022"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D09_I_nat_0092",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D09_I_nat_0093"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D09_I_nat_0094",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D09_I_nat_0093"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D16_I_nat_0006",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D16_I_nat_0005"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D16_I_nat_0035",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D16_I_nat_0034"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D16_I_nat_0037",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D16_I_nat_0039"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D16_I_nat_0038",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D16_I_nat_0039"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D16_I_nat_0040",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D16_I_nat_0039",
+          "D16_I_nat_0042"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D20_I_nat_0046",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D20_I_nat_0048"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D20_I_nat_0047",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D20_I_nat_0048"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D20_I_nat_0065",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D20_I_nat_0064"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D22_I_nat_0027",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D22_I_nat_0025"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D22_I_nat_0032",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D22_I_nat_0030"
+        ],
+        "archive_phash_hits": []
+      },
+      {
+        "image_id": "D30_I_nat_0006",
+        "reason": "archive_perceptual_hash",
+        "archive_serial_hits": [],
+        "archive_phash_hits": [
+          [
+            10,
+            "59de70cd6b1de9f8b686d32d12a4a216800b0970db006e272f1fbe3294638603"
+          ],
+          [
+            10,
+            "6620b938ae171f60973415e8df427b7f17a401876cf28affea2ee9dd0e291aa5"
+          ],
+          [
+            10,
+            "676bc4e95d885ab6e0dc59a1c74d9ee81b78b60307abfbf0f8f93036bad78a1d"
+          ],
+          [
+            10,
+            "7aeca8e1beac32511f7b9dc806c470e5b8b5395f2fa9746ead9bfe0eca59b0e9"
+          ],
+          [
+            10,
+            "9e356d80eef17ad17ef7ca2504cffeb5a7fac0caff26902b1676f2046f97c499"
+          ],
+          [
+            10,
+            "acc53cbe2172906604a252c73ec31a3407477a01fa049ab401c58f0b4c09569d"
+          ],
+          [
+            10,
+            "c61fbadb824d00e18d635f4443085dfcaaef9d76b0a0937345e7811ca8652361"
+          ],
+          [
+            10,
+            "da0eb041fcb8af45e48ab2af2298d9e6783927a0d6c3da47634f7e78fdb3d00f"
+          ],
+          [
+            10,
+            "e336c332b50364b029e03203c226f777239f02e85d633793cec7feb73538d578"
+          ],
+          [
+            10,
+            "e794bd310e85136fa7448389fe0f33e5ed9674a8a2fb6652a9eb12377947f791"
+          ],
+          [
+            10,
+            "fd891187267a6439da7add02f0c9da8d88ae278100ff4fde9d28bf18d108709e"
+          ]
+        ]
+      },
+      {
+        "image_id": "D32_I_nat_0059",
+        "reason": "archive_native_serial_gap",
+        "archive_serial_hits": [
+          "D32_I_nat_0060"
+        ],
+        "archive_phash_hits": []
+      }
+    ],
+    "family_edges": [],
+    "eligible": {
+      "D04_I_nat_0021": [
+        {
+          "image_id": "D04_I_nat_0021",
+          "parent_id": null,
+          "family_id": "D04_I_nat_0021",
+          "device_id": "D04",
+          "device_make": "LG Electronics",
+          "device_model": "LG-D290",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D04_LG_D290/images/nat/D04_I_nat_0021.jpg",
+          "relative_path": "dataset/source/vision/D04/D04_I_nat_0021.jpg",
+          "sha256": "c902ec8689cb7371dc975f25fa5b2b8e9bd8e157becf6b7c00ed737091a899ed",
+          "phash": "20989d2aa1af69bd"
+        }
+      ],
+      "D07_I_nat_0031": [
+        {
+          "image_id": "D07_I_nat_0031",
+          "parent_id": null,
+          "family_id": "D07_I_nat_0031",
+          "device_id": "D07",
+          "device_make": "LENOVO",
+          "device_model": "Lenovo P70-A",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D07_Lenovo_P70A/images/nat/D07_I_nat_0031.jpg",
+          "relative_path": "dataset/source/vision/D07/D07_I_nat_0031.jpg",
+          "sha256": "9d4b2fd82c2d83bacb1c3e9224e8aa82fee1cdcb99e8c6ff5fc19510dad8c310",
+          "phash": "2a352a79263a9717"
+        }
+      ],
+      "D08_I_nat_0020": [
+        {
+          "image_id": "D08_I_nat_0020",
+          "parent_id": null,
+          "family_id": "D08_I_nat_0020",
+          "device_id": "D08",
+          "device_make": "SAMSUNG",
+          "device_model": "GT-P5210",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D08_Samsung_GalaxyTab3/images/nat/D08_I_nat_0020.jpg",
+          "relative_path": "dataset/source/vision/D08/D08_I_nat_0020.jpg",
+          "sha256": "c3918774b7482bce306fe926333e905312fdd382e04189330db63019cbd4117f",
+          "phash": "39e412f20f71ce19"
+        }
+      ],
+      "D09_I_nat_0086": [
+        {
+          "image_id": "D09_I_nat_0086",
+          "parent_id": null,
+          "family_id": "D09_I_nat_0086",
+          "device_id": "D09",
+          "device_make": "Apple",
+          "device_model": "iPhone 4",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D09_Apple_iPhone4/images/nat/D09_I_nat_0086.jpg",
+          "relative_path": "dataset/source/vision/D09/D09_I_nat_0086.jpg",
+          "sha256": "857f389ce173c3886aefa2412d6baedea04af036fe20037b40b5e65ea6a06dff",
+          "phash": "498acd6723d933e0"
+        }
+      ],
+      "D10_I_nat_0028": [
+        {
+          "image_id": "D10_I_nat_0028",
+          "parent_id": null,
+          "family_id": "D10_I_nat_0028",
+          "device_id": "D10",
+          "device_make": "Apple",
+          "device_model": "iPhone 4S",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D10_Apple_iPhone4s/images/nat/D10_I_nat_0028.jpg",
+          "relative_path": "dataset/source/vision/D10/D10_I_nat_0028.jpg",
+          "sha256": "4354bf9313132acabe9fabaca05e06e37e10f1dee1925c1b7497009298f58e0f",
+          "phash": "6a559a80dd1348df"
+        }
+      ],
+      "D11_I_nat_0057": [
+        {
+          "image_id": "D11_I_nat_0057",
+          "parent_id": null,
+          "family_id": "D11_I_nat_0057",
+          "device_id": "D11",
+          "device_make": "SAMSUNG",
+          "device_model": "GT-I9300",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D11_Samsung_GalaxyS3/images/nat/D11_I_nat_0057.jpg",
+          "relative_path": "dataset/source/vision/D11/D11_I_nat_0057.jpg",
+          "sha256": "575be010b56e461bd3fac35c12b5a3fe38aa5ced66092fb438be6d6f1dcd65f6",
+          "phash": "42c29dd595ab5929"
+        }
+      ],
+      "D13_I_nat_0016": [
+        {
+          "image_id": "D13_I_nat_0016",
+          "parent_id": null,
+          "family_id": "D13_I_nat_0016",
+          "device_id": "D13",
+          "device_make": "Apple",
+          "device_model": "iPad 2",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D13_Apple_iPad2/images/nat/D13_I_nat_0016.jpg",
+          "relative_path": "dataset/source/vision/D13/D13_I_nat_0016.jpg",
+          "sha256": "364978a0a0ba7181bb9ad5b40e29519fd3262e79c5497aa8d56ba5d916aa23fb",
+          "phash": "3cc3d07c2783d067"
+        }
+      ],
+      "D14_I_nat_0069": [
+        {
+          "image_id": "D14_I_nat_0069",
+          "parent_id": null,
+          "family_id": "D14_I_nat_0069",
+          "device_id": "D14",
+          "device_make": "Apple",
+          "device_model": "iPhone 5c",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D14_Apple_iPhone5c/images/nat/D14_I_nat_0069.jpg",
+          "relative_path": "dataset/source/vision/D14/D14_I_nat_0069.jpg",
+          "sha256": "e7ce4b1d97dc0a023d308c90b602a47c585c322bd406ae7ec12c8ae79ad19ebe",
+          "phash": "6d3312bb12969ad2"
+        }
+      ],
+      "D15_I_nat_0015": [
+        {
+          "image_id": "D15_I_nat_0015",
+          "parent_id": null,
+          "family_id": "D15_I_nat_0015",
+          "device_id": "D15",
+          "device_make": "Apple",
+          "device_model": "iPhone 6",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D15_Apple_iPhone6/images/nat/D15_I_nat_0015.jpg",
+          "relative_path": "dataset/source/vision/D15/D15_I_nat_0015.jpg",
+          "sha256": "44bdcefac2ab1c6f686099e12a36354ad7834b59b46761c57d77a2561daa4133",
+          "phash": "6ce9b16376327230"
+        }
+      ],
+      "D17_I_nat_0043": [
+        {
+          "image_id": "D17_I_nat_0043",
+          "parent_id": null,
+          "family_id": "D17_I_nat_0043",
+          "device_id": "D17",
+          "device_make": "Microsoft",
+          "device_model": "Lumia 640 LTE",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D17_Microsoft_Lumia640LTE/images/nat/D17_I_nat_0043.jpg",
+          "relative_path": "dataset/source/vision/D17/D17_I_nat_0043.jpg",
+          "sha256": "6b1f33fa86153bb1aac29a8bd9d33a3f6c76e3865ec2df8e6a227d5289501aaf",
+          "phash": "64cd139293f6316c"
+        }
+      ],
+      "D19_I_nat_0100": [
+        {
+          "image_id": "D19_I_nat_0100",
+          "parent_id": null,
+          "family_id": "D19_I_nat_0100",
+          "device_id": "D19",
+          "device_make": "Apple",
+          "device_model": "iPhone 6 Plus",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D19_Apple_iPhone6Plus/images/nat/D19_I_nat_0100.jpg",
+          "relative_path": "dataset/source/vision/D19/D19_I_nat_0100.jpg",
+          "sha256": "2cc8a5093e2842037e49283f838bc06bf21435ea5768ca21545a9ee424434e74",
+          "phash": "0787b8b85c8f989c"
+        }
+      ],
+      "D20_I_nat_0011": [
+        {
+          "image_id": "D20_I_nat_0011",
+          "parent_id": null,
+          "family_id": "D20_I_nat_0011",
+          "device_id": "D20",
+          "device_make": "Apple",
+          "device_model": "iPad mini",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D20_Apple_iPadMini/images/nat/D20_I_nat_0011.jpg",
+          "relative_path": "dataset/source/vision/D20/D20_I_nat_0011.jpg",
+          "sha256": "75df27be881162a2a2f2ca8554c49b4b08ef18aec91a31f40b4a51792e900723",
+          "phash": "6ee3813f708c5706"
+        }
+      ],
+      "D21_I_nat_0060": [
+        {
+          "image_id": "D21_I_nat_0060",
+          "parent_id": null,
+          "family_id": "D21_I_nat_0060",
+          "device_id": "D21",
+          "device_make": "WIKO",
+          "device_model": "RIDGE 4G",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D21_Wiko_Ridge4G/images/nat/D21_I_nat_0060.jpg",
+          "relative_path": "dataset/source/vision/D21/D21_I_nat_0060.jpg",
+          "sha256": "602c803e1d37ff929467621c74b1e205cd1273e0292bf8912b471e1a7ddd7673",
+          "phash": "43c5e44c1ccdb539"
+        }
+      ],
+      "D22_I_nat_0008": [
+        {
+          "image_id": "D22_I_nat_0008",
+          "parent_id": null,
+          "family_id": "D22_I_nat_0008",
+          "device_id": "D22",
+          "device_make": "SAMSUNG",
+          "device_model": "GT-S7580",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D22_Samsung_GalaxyTrendPlus/images/nat/D22_I_nat_0008.jpg",
+          "relative_path": "dataset/source/vision/D22/D22_I_nat_0008.jpg",
+          "sha256": "c23cb2911f3f53f5471bc68b9cd85b838760cd8f7f98d33ca3aab94818ef6407",
+          "phash": "749c1a85c5b22f56"
+        }
+      ],
+      "D23_I_nat_0062": [
+        {
+          "image_id": "D23_I_nat_0062",
+          "parent_id": null,
+          "family_id": "D23_I_nat_0062",
+          "device_id": "D23",
+          "device_make": "ASUS",
+          "device_model": "ASUS_Z00ED",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D23_Asus_Zenfone2Laser/images/nat/D23_I_nat_0062.jpg",
+          "relative_path": "dataset/source/vision/D23/D23_I_nat_0062.jpg",
+          "sha256": "1c72a6ece04e791e5e21a7222c87dc293596aec107d023a34a9a6999deb9bd3d",
+          "phash": "7199d1b1112b65cb"
+        }
+      ],
+      "D29_I_nat_0013": [
+        {
+          "image_id": "D29_I_nat_0013",
+          "parent_id": null,
+          "family_id": "D29_I_nat_0013",
+          "device_id": "D29",
+          "device_make": "Apple",
+          "device_model": "iPhone 5",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D29_Apple_iPhone5/images/nat/D29_I_nat_0013.jpg",
+          "relative_path": "dataset/source/vision/D29/D29_I_nat_0013.jpg",
+          "sha256": "c7a4189cf7c278d39e1a3c4c633530f43a3c52f924d1262d5018f74f6e73c66a",
+          "phash": "26a4a09fc1dbcbc2"
+        }
+      ],
+      "D30_I_nat_0012": [
+        {
+          "image_id": "D30_I_nat_0012",
+          "parent_id": null,
+          "family_id": "D30_I_nat_0012",
+          "device_id": "D30",
+          "device_make": "HUAWEI",
+          "device_model": "NEM-L51",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D30_Huawei_Honor5c/images/nat/D30_I_nat_0012.jpg",
+          "relative_path": "dataset/source/vision/D30/D30_I_nat_0012.jpg",
+          "sha256": "8d73db931f40906e6e9ac855922d8bc2a53101a65a7ecc09f82b418733361add",
+          "phash": "1d8caa4455bb6a55"
+        }
+      ],
+      "D31_I_nat_0086": [
+        {
+          "image_id": "D31_I_nat_0086",
+          "parent_id": null,
+          "family_id": "D31_I_nat_0086",
+          "device_id": "D31",
+          "device_make": "SAMSUNG",
+          "device_model": "GT-I9195",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D31_Samsung_GalaxyS4Mini/images/nat/D31_I_nat_0086.jpg",
+          "relative_path": "dataset/source/vision/D31/D31_I_nat_0086.jpg",
+          "sha256": "3a1c976e57cf5ea61aad3d0a6c27ca82b8e093a72a59d4b11fb3f5e3dd7efd04",
+          "phash": "0c92734d6c4d6d93"
+        }
+      ],
+      "D34_I_nat_0007": [
+        {
+          "image_id": "D34_I_nat_0007",
+          "parent_id": null,
+          "family_id": "D34_I_nat_0007",
+          "device_id": "D34",
+          "device_make": "Apple",
+          "device_model": "iPhone 5",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D34_Apple_iPhone5/images/nat/D34_I_nat_0007.jpg",
+          "relative_path": "dataset/source/vision/D34/D34_I_nat_0007.jpg",
+          "sha256": "50d66451ec2d97bf46a5c6b0d397a9bd7fa1f27d3d66725928b9cbf64aeafda6",
+          "phash": "570ed17899f0b984"
+        }
+      ],
+      "D35_I_nat_0100": [
+        {
+          "image_id": "D35_I_nat_0100",
+          "parent_id": null,
+          "family_id": "D35_I_nat_0100",
+          "device_id": "D35",
+          "device_make": "SAMSUNG",
+          "device_model": "SM-T555",
+          "source": "VISION",
+          "source_url": "https://lesc.dinfo.unifi.it/VISION/dataset/D35_Samsung_GalaxyTabA/images/nat/D35_I_nat_0100.jpg",
+          "relative_path": "dataset/source/vision/D35/D35_I_nat_0100.jpg",
+          "sha256": "c5f55051f96afbbd54fed23fccba1c6025051c279bec1a37dff1aad0e65b0ccd",
+          "phash": "4e45f91f316a90a5"
+        }
+      ]
+    },
+    "release_hashes_validated_before_after": true
+  }
+}

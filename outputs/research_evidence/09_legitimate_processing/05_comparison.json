@@ -1,0 +1,817 @@
+{
+  "sample": {
+    "image_id": "D04_I_nat_0021__V31FP_CAPTION",
+    "family_id": "D04_I_nat_0021",
+    "example": "D04_I_nat_0021__V31FP_CAPTION",
+    "ground_truth": "benign_processed",
+    "scenario": "CAPTION",
+    "label": 0,
+    "score": 0.4378482943057701,
+    "threshold": 0.5460054696191579,
+    "if_alert": false,
+    "rules_alert": false,
+    "combined_alert": false,
+    "combined_rank": 0.4378482943057701,
+    "predicted_label": 0,
+    "confusion": "TN",
+    "level": "none",
+    "structural": false,
+    "corroborated": false,
+    "rule_codes": "",
+    "conclusion": "Không phát hiện dấu hiệu bất thường",
+    "profile": "model",
+    "profile_families": 10,
+    "sha256_before": "ca6519dd4a0679988fa996ee3b81e360ffcb4fde47c06e75188f854268b7aa06",
+    "sha256_after": "ca6519dd4a0679988fa996ee3b81e360ffcb4fde47c06e75188f854268b7aa06",
+    "checked_at": "2026-12-16T22:24:26.558802+07:00",
+    "seconds_attributed": 0.12092123121328768
+  },
+  "source": {
+    "image_id": "D04_I_nat_0021",
+    "family_id": "D04_I_nat_0021",
+    "example": "D04_I_nat_0021",
+    "ground_truth": "original",
+    "scenario": null,
+    "label": 0,
+    "score": 0.4378482943057701,
+    "threshold": 0.5460054696191579,
+    "if_alert": false,
+    "rules_alert": false,
+    "combined_alert": false,
+    "combined_rank": 0.4378482943057701,
+    "predicted_label": 0,
+    "confusion": "TN",
+    "level": "none",
+    "structural": false,
+    "corroborated": false,
+    "rule_codes": "",
+    "conclusion": "Không phát hiện dấu hiệu bất thường",
+    "profile": "model",
+    "profile_families": 10,
+    "sha256_before": "c902ec8689cb7371dc975f25fa5b2b8e9bd8e157becf6b7c00ed737091a899ed",
+    "sha256_after": "c902ec8689cb7371dc975f25fa5b2b8e9bd8e157becf6b7c00ed737091a899ed",
+    "checked_at": "2026-12-16T22:24:26.558769+07:00",
+    "seconds_attributed": 0.1302583311808121
+  },
+  "tag_groups": {
+    "DateTimeOriginal": {
+      "source": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:03:21 16:29:37"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:03:21 16:29:37"
+        ]
+      ]
+    },
+    "CreateDate": {
+      "source": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:03:21 16:29:37"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:03:21 16:29:37"
+        ]
+      ]
+    },
+    "ModifyDate": {
+      "source": [],
+      "sample": []
+    },
+    "OffsetTimeOriginal": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLatitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLongitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSAltitude": {
+      "source": [
+        [
+          "EXIF:GPS:Copy1:GPSAltitude",
+          0
+        ],
+        [
+          "Composite:GPSAltitude",
+          0
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:GPS:Copy1:GPSAltitude",
+          0
+        ],
+        [
+          "Composite:GPSAltitude",
+          0
+        ]
+      ]
+    },
+    "GPSAltitudeRef": {
+      "source": [
+        [
+          "EXIF:GPS:GPSAltitudeRef",
+          0
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:GPS:GPSAltitudeRef",
+          0
+        ]
+      ]
+    },
+    "Make": {
+      "source": [
+        [
+          "EXIF:IFD0:Make",
+          "LG Electronics"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Make",
+          "LG Electronics"
+        ]
+      ]
+    },
+    "Model": {
+      "source": [
+        [
+          "EXIF:IFD0:Model",
+          "LG-D290"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Model",
+          "LG-D290"
+        ]
+      ]
+    },
+    "LensModel": {
+      "source": [],
+      "sample": []
+    },
+    "Comment": {
+      "source": [],
+      "sample": []
+    },
+    "UserComment": {
+      "source": [
+        [
+          "EXIF:ExifIFD:UserComment",
+          "    FocusArea=101110111"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:UserComment",
+          "    FocusArea=101110111"
+        ]
+      ]
+    },
+    "ImageDescription": {
+      "source": [],
+      "sample": [
+        [
+          "EXIF:IFD0:ImageDescription",
+          "VISION study reference caption"
+        ]
+      ]
+    },
+    "Software": {
+      "source": [],
+      "sample": []
+    }
+  },
+  "metadata_changes": [
+    {
+      "tag": "EXIF:IFD0:ImageDescription",
+      "source": null,
+      "sample": "VISION study reference caption"
+    },
+    {
+      "tag": "EXIF:IFD1:ThumbnailOffset",
+      "source": 1153,
+      "sample": 1198
+    }
+  ],
+  "features": [
+    {
+      "feature": "gps_altitude_valid",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "has_coordinates",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "exposure_iso_normalized",
+      "source": 9.212569338862348,
+      "sample": 9.212569338862348,
+      "source_vector": 9.212569338862348,
+      "sample_vector": 9.212569338862348
+    },
+    {
+      "feature": "exposure_value",
+      "source": 9.212569338862348,
+      "sample": 9.212569338862348,
+      "source_vector": 9.212569338862348,
+      "sample_vector": 9.212569338862348
+    },
+    {
+      "feature": "orientation_valid",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "time_capture_create",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_capture_modify",
+      "source": null,
+      "sample": null,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_create_modify",
+      "source": null,
+      "sample": null,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_invalid_count",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_coordinates_invalid",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_incomplete",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_altitude_invalid",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_signed_altitude_log",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "device_model_make_conflict",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "device_profile_backoff",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_aspect_ratio",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_iso",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_exposure_time",
+      "source": 0.5364036884612068,
+      "sample": 0.5364036884612068,
+      "source_vector": 0.5364036884612068,
+      "sample_vector": 0.5364036884612068
+    },
+    {
+      "feature": "v31_profile_f_number",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_focal_length",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_gps_altitude",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "v31_profile_exposure_iso_normalized",
+      "source": 0.4363039731135889,
+      "sample": 0.4363039731135889,
+      "source_vector": 0.4363039731135889,
+      "sample_vector": 0.4363039731135889
+    }
+  ],
+  "sample_evidence": {
+    "engineered": {
+      "file_size": 3657858,
+      "image_width": 3264,
+      "image_height": 2448,
+      "orientation": 1,
+      "color_space": 1,
+      "aspect_ratio": 1.3333333333333333,
+      "megapixels": 7.990272,
+      "bytes_per_pixel": 0.45778892132833526,
+      "lens_make": null,
+      "lens_model": null,
+      "focal_length": 3.18,
+      "focal_length_35mm": null,
+      "iso": 100,
+      "exposure_time": 0.009708737864,
+      "f_number": 2.4,
+      "exposure_compensation": 0,
+      "flash": 0,
+      "white_balance": 0,
+      "metering_mode": 2,
+      "exposure_program": null,
+      "exposure_value": 9.212569338862348,
+      "device_model_frequency": [
+        "lg electronics",
+        "lg-d290"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": null,
+      "has_subseconds": 0,
+      "gps_capture_diff": null,
+      "gps_valid": null,
+      "gps_altitude": 0,
+      "gps_direction": null,
+      "gps_position_error": null,
+      "has_gps": 1,
+      "has_software": 0,
+      "software_frequency": null,
+      "has_xmp_history": 0,
+      "metadata_count": 35,
+      "exif_tag_count": 35,
+      "gps_tag_count": 2,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 0,
+      "missing_metadata_ratio": 0.5609756097560976,
+      "has_makernotes": 0,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 0,
+      "timestamp_valid": 1,
+      "has_coordinates": 0,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 9.212569338862348,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": null,
+      "gps_capture_abs_log": null,
+      "_make": "lg electronics",
+      "_model": "lg-d290",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": null,
+      "gps_pair_complete": null,
+      "gps_altitude_valid": 1,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 1,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": null,
+      "time_create_modify": null,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": 0.0,
+      "_lens": "",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": 0,
+      "device_profile_backoff": 0,
+      "v31_profile_aspect_ratio": 0.0,
+      "v31_profile_iso": 0.0,
+      "v31_profile_exposure_time": 0.5364036884612068,
+      "v31_profile_f_number": 0.0,
+      "v31_profile_focal_length": 0.0,
+      "v31_profile_gps_altitude": 0.0,
+      "v31_profile_exposure_iso_normalized": 0.4363039731135889,
+      "absent_gps_altitude_valid": 0,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 1,
+      "absent_time_create_modify": 1,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 0,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 0,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 0,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      0.0,
+      9.212569338862348,
+      9.212569338862348,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5364036884612068,
+      0.0,
+      0.0,
+      0.0,
+      0.4363039731135889
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": false,
+      "review": false,
+      "anchors": {
+        "time": false,
+        "device": false,
+        "altitude": false
+      },
+      "altitude_observations": {
+        "EXIF:GPS:Copy1:GPSAltitude": 0
+      },
+      "altitude_reference_observations": {
+        "EXIF:GPS:GPSAltitudeRef": 0
+      }
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [],
+      "timestamp_deltas_seconds": [
+        0.0,
+        null,
+        null
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": 0.0,
+      "exif_identity": {
+        "Make": "lg electronics",
+        "Model": "lg-d290",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "model",
+      "per_field_profile": {
+        "aspect_ratio": "model",
+        "iso": "model",
+        "exposure_time": "model",
+        "f_number": "model",
+        "focal_length": "model",
+        "gps_altitude": "model",
+        "exposure_iso_normalized": "model"
+      },
+      "profile_families": 10,
+      "observed_makes_for_model": {
+        "lg electronics": 10
+      },
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.0,
+        "iso": 0.0,
+        "exposure_time": 0.04601436866385277,
+        "f_number": 0.40546510810816405,
+        "focal_length": 0.7667535386668931,
+        "gps_altitude": 0.2749203773681527,
+        "exposure_iso_normalized": 0.10351370385949521
+      }
+    }
+  },
+  "source_evidence": {
+    "engineered": {
+      "file_size": 3657812,
+      "image_width": 3264,
+      "image_height": 2448,
+      "orientation": 1,
+      "color_space": 1,
+      "aspect_ratio": 1.3333333333333333,
+      "megapixels": 7.990272,
+      "bytes_per_pixel": 0.4577831643278226,
+      "lens_make": null,
+      "lens_model": null,
+      "focal_length": 3.18,
+      "focal_length_35mm": null,
+      "iso": 100,
+      "exposure_time": 0.009708737864,
+      "f_number": 2.4,
+      "exposure_compensation": 0,
+      "flash": 0,
+      "white_balance": 0,
+      "metering_mode": 2,
+      "exposure_program": null,
+      "exposure_value": 9.212569338862348,
+      "device_model_frequency": [
+        "lg electronics",
+        "lg-d290"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": null,
+      "has_subseconds": 0,
+      "gps_capture_diff": null,
+      "gps_valid": null,
+      "gps_altitude": 0,
+      "gps_direction": null,
+      "gps_position_error": null,
+      "has_gps": 1,
+      "has_software": 0,
+      "software_frequency": null,
+      "has_xmp_history": 0,
+      "metadata_count": 34,
+      "exif_tag_count": 34,
+      "gps_tag_count": 2,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 0,
+      "missing_metadata_ratio": 0.5609756097560976,
+      "has_makernotes": 0,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 0,
+      "timestamp_valid": 1,
+      "has_coordinates": 0,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 9.212569338862348,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": null,
+      "gps_capture_abs_log": null,
+      "_make": "lg electronics",
+      "_model": "lg-d290",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": null,
+      "gps_pair_complete": null,
+      "gps_altitude_valid": 1,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 1,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": null,
+      "time_create_modify": null,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": 0.0,
+      "_lens": "",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": 0,
+      "device_profile_backoff": 0,
+      "v31_profile_aspect_ratio": 0.0,
+      "v31_profile_iso": 0.0,
+      "v31_profile_exposure_time": 0.5364036884612068,
+      "v31_profile_f_number": 0.0,
+      "v31_profile_focal_length": 0.0,
+      "v31_profile_gps_altitude": 0.0,
+      "v31_profile_exposure_iso_normalized": 0.4363039731135889,
+      "absent_gps_altitude_valid": 0,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 1,
+      "absent_time_create_modify": 1,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 0,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 0,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 0,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      0.0,
+      9.212569338862348,
+      9.212569338862348,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5364036884612068,
+      0.0,
+      0.0,
+      0.0,
+      0.4363039731135889
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": false,
+      "review": false,
+      "anchors": {
+        "time": false,
+        "device": false,
+        "altitude": false
+      },
+      "altitude_observations": {
+        "EXIF:GPS:Copy1:GPSAltitude": 0
+      },
+      "altitude_reference_observations": {
+        "EXIF:GPS:GPSAltitudeRef": 0
+      }
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [],
+      "timestamp_deltas_seconds": [
+        0.0,
+        null,
+        null
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": 0.0,
+      "exif_identity": {
+        "Make": "lg electronics",
+        "Model": "lg-d290",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "model",
+      "per_field_profile": {
+        "aspect_ratio": "model",
+        "iso": "model",
+        "exposure_time": "model",
+        "f_number": "model",
+        "focal_length": "model",
+        "gps_altitude": "model",
+        "exposure_iso_normalized": "model"
+      },
+      "profile_families": 10,
+      "observed_makes_for_model": {
+        "lg electronics": 10
+      },
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.0,
+        "iso": 0.0,
+        "exposure_time": 0.04601436866385277,
+        "f_number": 0.40546510810816405,
+        "focal_length": 0.7667535386668931,
+        "gps_altitude": 0.2749203773681527,
+        "exposure_iso_normalized": 0.10351370385949521
+      }
+    }
+  }
+}

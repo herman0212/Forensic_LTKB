@@ -1,0 +1,11 @@
+{
+  "rendered_pages": {
+    "chapter": 8,
+    "demo": 15
+  },
+  "chapter_docx_inline_images": 4,
+  "chapter_docx_tables": 6,
+  "chapter_pdf_text_check": "PASS",
+  "chapter_pdf_origin": "PDF từ cùng nội dung, bảng và ảnh nhúng trong DOCX",
+  "word_layout_note": "DOCX A4, Times New Roman 13, dòng 1,5; PDF dùng cùng nội dung với dàn trang độc lập nếu Word chưa xuất tệp."
+}

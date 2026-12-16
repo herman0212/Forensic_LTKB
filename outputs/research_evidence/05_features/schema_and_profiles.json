@@ -1,0 +1,6031 @@
+{
+  "order": [
+    "gps_altitude_valid",
+    "has_coordinates",
+    "exposure_iso_normalized",
+    "exposure_value",
+    "orientation_valid",
+    "time_capture_create",
+    "time_capture_modify",
+    "time_create_modify",
+    "time_invalid_count",
+    "gps_coordinates_invalid",
+    "gps_incomplete",
+    "gps_altitude_invalid",
+    "gps_signed_altitude_log",
+    "device_model_make_conflict",
+    "device_profile_backoff",
+    "v31_profile_aspect_ratio",
+    "v31_profile_iso",
+    "v31_profile_exposure_time",
+    "v31_profile_f_number",
+    "v31_profile_focal_length",
+    "v31_profile_gps_altitude",
+    "v31_profile_exposure_iso_normalized"
+  ],
+  "preprocessor": {
+    "schema": [
+      {
+        "name": "gps_altitude_valid",
+        "kind": "numeric",
+        "median": 1.0,
+        "q1": 1.0,
+        "q3": 1.0,
+        "indicator": false
+      },
+      {
+        "name": "has_coordinates",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 1.0,
+        "indicator": false
+      },
+      {
+        "name": "exposure_iso_normalized",
+        "kind": "numeric",
+        "median": 9.754887502221175,
+        "q1": 6.9974730721152305,
+        "q3": 11.970086607166536,
+        "indicator": false
+      },
+      {
+        "name": "exposure_value",
+        "kind": "numeric",
+        "median": 9.400879436282183,
+        "q1": 7.1641810605078255,
+        "q3": 11.331057433782181,
+        "indicator": false
+      },
+      {
+        "name": "orientation_valid",
+        "kind": "numeric",
+        "median": 1.0,
+        "q1": 1.0,
+        "q3": 1.0,
+        "indicator": false
+      },
+      {
+        "name": "time_capture_create",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "time_capture_modify",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "time_create_modify",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "time_invalid_count",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "gps_coordinates_invalid",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "gps_incomplete",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "gps_altitude_invalid",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "gps_signed_altitude_log",
+        "kind": "numeric",
+        "median": 5.472270673671475,
+        "q1": 0.0,
+        "q3": 5.6856289306617604,
+        "indicator": false
+      },
+      {
+        "name": "device_model_make_conflict",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "device_profile_backoff",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_aspect_ratio",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_iso",
+        "kind": "numeric",
+        "median": 0.33647223662121295,
+        "q1": 0.0,
+        "q3": 0.8018883784996811,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_exposure_time",
+        "kind": "numeric",
+        "median": 0.42346405484066535,
+        "q1": 0.20690170947879585,
+        "q3": 0.7774541011186604,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_f_number",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_focal_length",
+        "kind": "numeric",
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_gps_altitude",
+        "kind": "numeric",
+        "median": 0.40434617830612474,
+        "q1": 0.0,
+        "q3": 0.5914812346071316,
+        "indicator": false
+      },
+      {
+        "name": "v31_profile_exposure_iso_normalized",
+        "kind": "numeric",
+        "median": 0.5480287271025358,
+        "q1": 0.33590740206204156,
+        "q3": 0.7262392974944849,
+        "indicator": false
+      }
+    ],
+    "order": [
+      "gps_altitude_valid",
+      "has_coordinates",
+      "exposure_iso_normalized",
+      "exposure_value",
+      "orientation_valid",
+      "time_capture_create",
+      "time_capture_modify",
+      "time_create_modify",
+      "time_invalid_count",
+      "gps_coordinates_invalid",
+      "gps_incomplete",
+      "gps_altitude_invalid",
+      "gps_signed_altitude_log",
+      "device_model_make_conflict",
+      "device_profile_backoff",
+      "v31_profile_aspect_ratio",
+      "v31_profile_iso",
+      "v31_profile_exposure_time",
+      "v31_profile_f_number",
+      "v31_profile_focal_length",
+      "v31_profile_gps_altitude",
+      "v31_profile_exposure_iso_normalized"
+    ],
+    "rejected": {
+      "time_container_conflicts": "không có giá trị hữu hạn trên Train",
+      "time_gps_utc": "không có giá trị hữu hạn trên Train",
+      "device_observed_conflict": "không có giá trị hữu hạn trên Train"
+    }
+  },
+  "transformation": "mad",
+  "reference_v31": {
+    "version": "3.0",
+    "min_support": 5,
+    "train_sha256": "5007970a093d09accbc2f9e5b675b676e8ee5927dc7186ff84a2d75cc79af81c",
+    "field_min": 5,
+    "fallback": [
+      "model",
+      "make",
+      "global"
+    ],
+    "global_profile": {
+      "n": 155,
+      "support": 155,
+      "numeric": {
+        "bytes_per_pixel": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 0.3469251185528559,
+          "q1": 0.24107029621194254,
+          "q3": 0.49116094944149796,
+          "iqr": 0.2500906532295554,
+          "mad": 0.12380463083629017,
+          "minimum": 0.12552547230765945,
+          "maximum": 1.0036075846354167
+        },
+        "megapixels": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 7.990272,
+          "q1": 5.992704,
+          "q3": 11.943936,
+          "iqr": 5.951232000000001,
+          "mad": 2.9514240000000003,
+          "minimum": 0.6912,
+          "maximum": 20.656128
+        },
+        "aspect_ratio": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 1.3333333333333333,
+          "q1": 1.3333333333333333,
+          "q3": 1.7692307692307692,
+          "iqr": 0.4358974358974359,
+          "mad": 0.0,
+          "minimum": 1.3333333333333333,
+          "maximum": 1.7777777777777777
+        },
+        "iso": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 100.0,
+          "q1": 50.0,
+          "q3": 160.5,
+          "iqr": 110.5,
+          "mad": 50.0,
+          "minimum": 32,
+          "maximum": 1000
+        },
+        "exposure_time": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 0.008333333333,
+          "q1": 0.0020416666665000003,
+          "q3": 0.03125,
+          "iqr": 0.0292083333335,
+          "mad": 0.007409118915299999,
+          "minimum": 0.0003539823009,
+          "maximum": 0.12
+        },
+        "f_number": {
+          "n": 140,
+          "presence": 0.9032258064516129,
+          "median": 2.2,
+          "q1": 2.0,
+          "q3": 2.4,
+          "iqr": 0.3999999999999999,
+          "mad": 0.19999999999999973,
+          "minimum": 2,
+          "maximum": 2.6
+        },
+        "focal_length": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 4.12,
+          "q1": 3.5,
+          "q3": 4.28,
+          "iqr": 0.7800000000000002,
+          "mad": 0.5500000000000003,
+          "minimum": 2.03,
+          "maximum": 4.9
+        },
+        "gps_altitude": {
+          "n": 70,
+          "presence": 0.45161290322580644,
+          "median": 92.0,
+          "q1": 0.0,
+          "q3": 290.74741842500003,
+          "iqr": 290.74741842500003,
+          "mad": 92.0,
+          "minimum": 0,
+          "maximum": 428
+        },
+        "capture_create_abs_log": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "mad": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "capture_modify_abs_log": {
+          "n": 135,
+          "presence": 0.8709677419354839,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "iqr": 0.0,
+          "mad": 0.0,
+          "minimum": 0.0,
+          "maximum": 0.0
+        },
+        "gps_capture_abs_log": {
+          "n": 0,
+          "presence": 0.0
+        },
+        "metadata_count": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 49.0,
+          "q1": 47.0,
+          "q3": 56.0,
+          "iqr": 9.0,
+          "mad": 6.0,
+          "minimum": 34,
+          "maximum": 77
+        },
+        "missing_metadata_ratio": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 0.43902439024390244,
+          "q1": 0.3902439024390244,
+          "q3": 0.5121951219512195,
+          "iqr": 0.12195121951219512,
+          "mad": 0.07317073170731708,
+          "minimum": 0.2682926829268293,
+          "maximum": 0.5609756097560976
+        },
+        "has_makernotes": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 1.0,
+          "iqr": 1.0,
+          "mad": 0.0,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "has_gps": {
+          "n": 155,
+          "presence": 1.0,
+          "median": 1.0,
+          "q1": 0.0,
+          "q3": 1.0,
+          "iqr": 1.0,
+          "mad": 0.0,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "exposure_iso_normalized": {
+          "n": 140,
+          "presence": 0.9032258064516129,
+          "median": 9.754887502221175,
+          "q1": 6.9974730721152305,
+          "q3": 11.970086607166536,
+          "iqr": 4.972613535051305,
+          "mad": 2.6281917194932416,
+          "minimum": 2.4005798995044842,
+          "maximum": 15.382898389403193
+        }
+      },
+      "categorical": {
+        "orientation": {
+          "1": 0.5806451612903226,
+          "6": 0.11612903225806452,
+          "3": 0.025806451612903226,
+          "0": 0.025806451612903226,
+          "8": 0.025806451612903226,
+          "Unknown": 0.22580645161290322
+        },
+        "white_balance": {
+          "0": 0.8387096774193549,
+          "1": 0.06451612903225806,
+          "Unknown": 0.0967741935483871
+        },
+        "metering_mode": {
+          "2": 0.3870967741935484,
+          "5": 0.36774193548387096,
+          "1": 0.16129032258064516,
+          "3": 0.06451612903225806,
+          "0": 0.01935483870967742
+        },
+        "exposure_program": {
+          "3": 0.16129032258064516,
+          "2": 0.3548387096774194,
+          "Unknown": 0.1935483870967742,
+          "0": 0.2903225806451613
+        },
+        "flash": {
+          "0": 0.3032258064516129,
+          "1": 0.01935483870967742,
+          "16": 0.4645161290322581,
+          "24": 0.18064516129032257,
+          "32": 0.03225806451612903
+        }
+      }
+    },
+    "makes": {
+      "samsung": {
+        "n": 30,
+        "support": 30,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 0.6213559599019148,
+            "q1": 0.4114948535649803,
+            "q3": 0.7353275553385417,
+            "iqr": 0.3238327017735614,
+            "mad": 0.1874641551626644,
+            "minimum": 0.21847491549724465,
+            "maximum": 1.0036075846354167
+          },
+          "megapixels": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 4.9152,
+            "q1": 4.9152,
+            "q3": 5.038848,
+            "iqr": 0.1236480000000002,
+            "mad": 0.0618240000000001,
+            "minimum": 3.145728,
+            "maximum": 7.990272
+          },
+          "aspect_ratio": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 50.0,
+            "q1": 50.0,
+            "q3": 100.0,
+            "iqr": 50.0,
+            "mad": 0.0,
+            "minimum": 50,
+            "maximum": 400
+          },
+          "exposure_time": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 0.0066085,
+            "q1": 0.0008445,
+            "q3": 0.020305999999999998,
+            "iqr": 0.019461499999999996,
+            "mad": 0.0058965,
+            "minimum": 0.000408,
+            "maximum": 0.12
+          },
+          "f_number": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 2.6,
+            "q1": 2.6,
+            "q3": 2.6,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2.2,
+            "maximum": 2.6
+          },
+          "focal_length": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 3.54,
+            "q1": 3.31,
+            "q3": 3.54,
+            "iqr": 0.22999999999999998,
+            "mad": 0.08000000000000007,
+            "minimum": 2.79,
+            "maximum": 3.7
+          },
+          "gps_altitude": {
+            "n": 10,
+            "presence": 0.3333333333333333,
+            "median": 118.5,
+            "q1": 0.0,
+            "q3": 298.0,
+            "iqr": 298.0,
+            "mad": 118.5,
+            "minimum": 0,
+            "maximum": 322
+          },
+          "capture_create_abs_log": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 48.0,
+            "q1": 47.0,
+            "q3": 55.0,
+            "iqr": 8.0,
+            "mad": 1.0,
+            "minimum": 47,
+            "maximum": 63
+          },
+          "missing_metadata_ratio": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 0.5121951219512195,
+            "q1": 0.3902439024390244,
+            "q3": 0.5121951219512195,
+            "iqr": 0.12195121951219512,
+            "mad": 0.012195121951219523,
+            "minimum": 0.36585365853658536,
+            "maximum": 0.5365853658536586
+          },
+          "has_makernotes": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "has_gps": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 1.0,
+            "iqr": 1.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 30,
+            "presence": 1.0,
+            "median": 10.831831006672378,
+            "q1": 8.4194883309342,
+            "q3": 13.921959223427312,
+            "iqr": 5.502470892493111,
+            "mad": 3.0744120171506957,
+            "minimum": 3.8159169355610283,
+            "maximum": 15.016166473860139
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "1": 0.7333333333333333,
+            "6": 0.16666666666666666,
+            "8": 0.1
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "2": 1.0
+          },
+          "exposure_program": {
+            "3": 0.8333333333333334,
+            "2": 0.16666666666666666
+          },
+          "flash": {
+            "0": 0.9,
+            "1": 0.1
+          }
+        }
+      },
+      "apple": {
+        "n": 40,
+        "support": 40,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 0.3908067209727028,
+            "q1": 0.2583826307790273,
+            "q3": 0.48357530882553185,
+            "iqr": 0.22519267804650456,
+            "mad": 0.11510683491125209,
+            "minimum": 0.1426472090061515,
+            "maximum": 0.6061015194476483
+          },
+          "megapixels": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 7.990272,
+            "q1": 7.990272,
+            "q3": 7.990272,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.6912,
+            "maximum": 7.990272
+          },
+          "aspect_ratio": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 50.0,
+            "q1": 47.5,
+            "q3": 80.0,
+            "iqr": 32.5,
+            "mad": 16.0,
+            "minimum": 32,
+            "maximum": 800
+          },
+          "exposure_time": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 0.008333333333,
+            "q1": 0.00238427996425,
+            "q3": 0.03333333333,
+            "iqr": 0.03094905336575,
+            "mad": 0.0075792863063999984,
+            "minimum": 0.0003539823009,
+            "maximum": 0.06666666667
+          },
+          "f_number": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 2.4,
+            "q1": 2.2,
+            "q3": 2.4,
+            "iqr": 0.19999999999999973,
+            "mad": 0.0,
+            "minimum": 2.2,
+            "maximum": 2.4
+          },
+          "focal_length": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 4.15,
+            "q1": 4.12,
+            "q3": 4.1825,
+            "iqr": 0.0625,
+            "mad": 0.03000000000000025,
+            "minimum": 2.03,
+            "maximum": 4.28
+          },
+          "gps_altitude": {
+            "n": 20,
+            "presence": 0.5,
+            "median": 281.8952096,
+            "q1": 177.0,
+            "q3": 289.631244675,
+            "iqr": 112.631244675,
+            "mad": 8.725605050000013,
+            "minimum": 22,
+            "maximum": 294.0394737
+          },
+          "capture_create_abs_log": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 59.0,
+            "q1": 55.75,
+            "q3": 69.0,
+            "iqr": 13.25,
+            "mad": 5.5,
+            "minimum": 52,
+            "maximum": 69
+          },
+          "missing_metadata_ratio": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 0.36585365853658536,
+            "q1": 0.2682926829268293,
+            "q3": 0.4146341463414634,
+            "iqr": 0.1463414634146341,
+            "mad": 0.06097560975609756,
+            "minimum": 0.2682926829268293,
+            "maximum": 0.43902439024390244
+          },
+          "has_makernotes": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "has_gps": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 0.5,
+            "q1": 0.0,
+            "q3": 1.0,
+            "iqr": 1.0,
+            "mad": 0.5,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 40,
+            "presence": 1.0,
+            "median": 10.486204527513554,
+            "q1": 7.7452718093055415,
+            "q3": 12.608848562182857,
+            "iqr": 4.863576752877315,
+            "mad": 2.4095295902627547,
+            "minimum": 3.613531652961208,
+            "maximum": 15.382898389403193
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "1": 0.55,
+            "3": 0.1,
+            "6": 0.325,
+            "8": 0.025
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "5": 0.925,
+            "3": 0.075
+          },
+          "exposure_program": {
+            "2": 1.0
+          },
+          "flash": {
+            "16": 0.425,
+            "24": 0.45,
+            "32": 0.125
+          }
+        }
+      },
+      "huawei": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.39805693532127995,
+            "q1": 0.2670753841552311,
+            "q3": 0.5103711919820934,
+            "iqr": 0.24329580782686228,
+            "mad": 0.12734275074249915,
+            "minimum": 0.1884553071073968,
+            "maximum": 0.6142244474614117
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 11.808768,
+            "q1": 11.808768,
+            "q3": 11.808768,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 11.808768,
+            "maximum": 11.808768
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 57.0,
+            "q1": 50.0,
+            "q3": 151.25,
+            "iqr": 101.25,
+            "mad": 7.0,
+            "minimum": 50,
+            "maximum": 320
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.01,
+            "q1": 0.0026267499999999997,
+            "q3": 0.0275,
+            "iqr": 0.02487325,
+            "mad": 0.008629000000000001,
+            "minimum": 0.001211,
+            "maximum": 0.03
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.2,
+            "q1": 2.2,
+            "q3": 2.2,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2.2,
+            "maximum": 2.2
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 4.5,
+            "q1": 4.5,
+            "q3": 4.5,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 4.5,
+            "maximum": 4.5
+          },
+          "gps_altitude": {
+            "n": 8,
+            "presence": 0.8,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 68.0,
+            "q1": 68.0,
+            "q3": 74.0,
+            "iqr": 6.0,
+            "mad": 0.5,
+            "minimum": 66,
+            "maximum": 77
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.34146341463414637,
+            "q1": 0.34146341463414637,
+            "q3": 0.34146341463414637,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.34146341463414637,
+            "maximum": 0.4634146341463415
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 9.740791332161958,
+            "q1": 7.069177314290046,
+            "q3": 11.847633568815517,
+            "iqr": 4.778456254525471,
+            "mad": 2.6144093452479416,
+            "minimum": 5.6558288314408,
+            "maximum": 12.964592467129716
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "0": 0.4,
+            "1": 0.6
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "5": 1.0
+          },
+          "exposure_program": {
+            "2": 1.0
+          },
+          "flash": {
+            "24": 1.0
+          }
+        }
+      },
+      "lg electronics": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.3189721200980392,
+            "q1": 0.20553809056813085,
+            "q3": 0.4864830634051006,
+            "iqr": 0.28094497283696973,
+            "mad": 0.12099669448048828,
+            "minimum": 0.1793997751265539,
+            "maximum": 0.5806287946142509
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 7.990272,
+            "q1": 7.990272,
+            "q3": 7.990272,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 7.990272,
+            "maximum": 7.990272
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 100.0,
+            "q1": 100.0,
+            "q3": 200.0,
+            "iqr": 100.0,
+            "mad": 0.0,
+            "minimum": 100,
+            "maximum": 900
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.030637254905,
+            "q1": 0.012183514183,
+            "q3": 0.04166666667,
+            "iqr": 0.029483152486999998,
+            "mad": 0.015196078430000001,
+            "minimum": 0.009708737864,
+            "maximum": 0.05
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.4,
+            "q1": 2.4,
+            "q3": 2.4,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2.4,
+            "maximum": 2.4
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 3.18,
+            "q1": 3.18,
+            "q3": 3.18,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 3.18,
+            "maximum": 3.18
+          },
+          "gps_altitude": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 34.0,
+            "q1": 34.0,
+            "q3": 34.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 34,
+            "maximum": 34
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.5609756097560976,
+            "q1": 0.5609756097560976,
+            "q3": 0.5609756097560976,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.5609756097560976,
+            "maximum": 0.5609756097560976
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 7.654762732855216,
+            "q1": 6.111031312273329,
+            "q3": 8.959050542506038,
+            "iqr": 2.848019230232709,
+            "mad": 1.5507690132945098,
+            "minimum": 3.6780719051126374,
+            "maximum": 9.212569338862348
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "1": 1.0
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "2": 1.0
+          },
+          "exposure_program": {
+            "Unknown": 1.0
+          },
+          "flash": {
+            "0": 1.0
+          }
+        }
+      },
+      "lenovo": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.23808002760681563,
+            "q1": 0.22583620930097364,
+            "q3": 0.28227499347553975,
+            "iqr": 0.0564387841745661,
+            "mad": 0.024765544603807574,
+            "minimum": 0.2015210959608953,
+            "maximum": 0.3298794922918604
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 12.935936,
+            "q1": 12.935936,
+            "q3": 12.935936,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 12.935936,
+            "maximum": 12.935936
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.7692307692307692,
+            "q1": 1.7692307692307692,
+            "q3": 1.7692307692307692,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.7692307692307692,
+            "maximum": 1.7692307692307692
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 99.5,
+            "q1": 97.25,
+            "q3": 100.75,
+            "iqr": 3.5,
+            "mad": 2.0,
+            "minimum": 96,
+            "maximum": 102
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0023309999999999997,
+            "q1": 0.0012385,
+            "q3": 0.004351,
+            "iqr": 0.0031125,
+            "mad": 0.001465,
+            "minimum": 0.000681,
+            "maximum": 0.007841
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.0,
+            "q1": 2.0,
+            "q3": 2.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 3.5,
+            "q1": 3.5,
+            "q3": 3.5,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 3.5,
+            "maximum": 3.5
+          },
+          "gps_altitude": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 42.0,
+            "q1": 42.0,
+            "q3": 42.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 42,
+            "maximum": 42
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.4878048780487805,
+            "q1": 0.4878048780487805,
+            "q3": 0.4878048780487805,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.4878048780487805,
+            "maximum": 0.4878048780487805
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 10.819189126213221,
+            "q1": 9.86541004752924,
+            "q3": 11.719119583915145,
+            "iqr": 1.8537095363859049,
+            "mad": 0.9739097474577454,
+            "minimum": 9.00924619452691,
+            "maximum": 12.520057581312104
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "1": 1.0
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "2": 1.0
+          },
+          "exposure_program": {
+            "0": 1.0
+          },
+          "flash": {
+            "0": 1.0
+          }
+        }
+      },
+      "sony": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.40581816688974814,
+            "q1": 0.3925718193651782,
+            "q3": 0.41536993283542784,
+            "iqr": 0.022798113470249626,
+            "mad": 0.012371316637851987,
+            "minimum": 0.35238966373562364,
+            "maximum": 0.6278584737662354
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 20.656128,
+            "q1": 20.656128,
+            "q3": 20.656128,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 20.656128,
+            "maximum": 20.656128
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 57.0,
+            "q1": 50.0,
+            "q3": 145.0,
+            "iqr": 95.0,
+            "mad": 7.0,
+            "minimum": 50,
+            "maximum": 320
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.006,
+            "q1": 0.002125,
+            "q3": 0.03125,
+            "iqr": 0.029124999999999998,
+            "mad": 0.0045000000000000005,
+            "minimum": 0.001,
+            "maximum": 0.03125
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.0,
+            "q1": 2.0,
+            "q3": 2.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 4.9,
+            "q1": 4.9,
+            "q3": 4.9,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 4.9,
+            "maximum": 4.9
+          },
+          "gps_altitude": {
+            "n": 2,
+            "presence": 0.2,
+            "median": 426.5,
+            "q1": 425.75,
+            "q3": 427.25,
+            "iqr": 1.5,
+            "mad": 1.5,
+            "minimum": 425,
+            "maximum": 428
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 49.0,
+            "q1": 49.0,
+            "q3": 49.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 49,
+            "maximum": 60
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.5121951219512195,
+            "q1": 0.5121951219512195,
+            "q3": 0.5121951219512195,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.3902439024390244,
+            "maximum": 0.5121951219512195
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 10.28771237954945,
+            "q1": 6.491446071165522,
+            "q3": 11.885302260940247,
+            "iqr": 5.393856189774724,
+            "mad": 2.1780719051126365,
+            "minimum": 5.321928094887362,
+            "maximum": 12.965784284662087
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "1": 1.0
+          },
+          "white_balance": {
+            "1": 1.0
+          },
+          "metering_mode": {
+            "5": 1.0
+          },
+          "exposure_program": {
+            "Unknown": 1.0
+          },
+          "flash": {
+            "16": 1.0
+          }
+        }
+      },
+      "microsoft": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.3020365449168798,
+            "q1": 0.28190532921728473,
+            "q3": 0.326078423047208,
+            "iqr": 0.04417309382992329,
+            "mad": 0.02626653412723784,
+            "minimum": 0.2544573875745951,
+            "maximum": 0.3469251185528559
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 6.00576,
+            "q1": 6.00576,
+            "q3": 6.00576,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 6.00576,
+            "maximum": 6.00576
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.7739130434782608,
+            "q1": 1.7739130434782608,
+            "q3": 1.7739130434782608,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.7739130434782608,
+            "maximum": 1.7739130434782608
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 500.0,
+            "q1": 500.0,
+            "q3": 760.0,
+            "iqr": 260.0,
+            "mad": 195.0,
+            "minimum": 200,
+            "maximum": 1000
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.052894,
+            "q1": 0.04396125,
+            "q3": 0.072188,
+            "iqr": 0.028226750000000002,
+            "mad": 0.011340499999999996,
+            "minimum": 0.02,
+            "maximum": 0.091664
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.2,
+            "q1": 2.2,
+            "q3": 2.2,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2.2,
+            "maximum": 2.2
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.95,
+            "q1": 2.95,
+            "q3": 2.95,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2.95,
+            "maximum": 2.95
+          },
+          "gps_altitude": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 384.0,
+            "q1": 382.0,
+            "q3": 386.0,
+            "iqr": 4.0,
+            "mad": 2.0,
+            "minimum": 382,
+            "maximum": 390
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 44.0,
+            "q1": 44.0,
+            "q3": 44.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 40,
+            "maximum": 44
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.43902439024390244,
+            "q1": 0.43902439024390244,
+            "q3": 0.43902439024390244,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.43902439024390244,
+            "maximum": 0.43902439024390244
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 4.195117818807955,
+            "q1": 3.156250087719806,
+            "q3": 4.461501579720497,
+            "iqr": 1.3052514920006906,
+            "mad": 0.8650408105287235,
+            "minimum": 2.4005798995044842,
+            "maximum": 6.918863237274595
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "1": 1.0
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "1": 1.0
+          },
+          "exposure_program": {
+            "Unknown": 1.0
+          },
+          "flash": {
+            "16": 1.0
+          }
+        }
+      },
+      "wiko": {
+        "n": 5,
+        "support": 5,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 0.2200495802896322,
+            "q1": 0.20525534049404076,
+            "q3": 0.2458668490884916,
+            "iqr": 0.04061150859445084,
+            "mad": 0.01990457896802514,
+            "minimum": 0.20014500132160706,
+            "maximum": 0.2464007483099449
+          },
+          "megapixels": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 7.990272,
+            "q1": 7.990272,
+            "q3": 7.990272,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 7.990272,
+            "maximum": 7.990272
+          },
+          "aspect_ratio": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 759.0,
+            "q1": 444.0,
+            "q3": 792.0,
+            "iqr": 348.0,
+            "mad": 119.0,
+            "minimum": 164,
+            "maximum": 878
+          },
+          "exposure_time": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 0.05,
+            "q1": 0.0303030303,
+            "q3": 0.09090909091,
+            "iqr": 0.060606060610000005,
+            "mad": 0.04,
+            "minimum": 0.01,
+            "maximum": 0.1
+          },
+          "f_number": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "focal_length": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 4.6,
+            "q1": 4.6,
+            "q3": 4.6,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 4.6,
+            "maximum": 4.6
+          },
+          "gps_altitude": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "capture_create_abs_log": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 44.0,
+            "q1": 44.0,
+            "q3": 44.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 44,
+            "maximum": 44
+          },
+          "missing_metadata_ratio": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 0.5365853658536586,
+            "q1": 0.5365853658536586,
+            "q3": 0.5365853658536586,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.5365853658536586,
+            "maximum": 0.5365853658536586
+          },
+          "has_makernotes": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 5,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 0,
+            "presence": 0.0
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "Unknown": 1.0
+          },
+          "white_balance": {
+            "Unknown": 1.0
+          },
+          "metering_mode": {
+            "1": 1.0
+          },
+          "exposure_program": {
+            "0": 1.0
+          },
+          "flash": {
+            "16": 1.0
+          }
+        }
+      },
+      "asus": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.16638599203297877,
+            "q1": 0.13949863033448673,
+            "q3": 0.1795780335554701,
+            "iqr": 0.040079403220983384,
+            "mad": 0.021386422556495366,
+            "minimum": 0.12552547230765945,
+            "maximum": 0.20259669090947927
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 5.992704,
+            "q1": 5.992704,
+            "q3": 5.992704,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 5.992704,
+            "maximum": 5.992704
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.7777777777777777,
+            "q1": 1.7777777777777777,
+            "q3": 1.7777777777777777,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.7777777777777777,
+            "maximum": 1.7777777777777777
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 190.5,
+            "q1": 50.0,
+            "q3": 290.0,
+            "iqr": 240.0,
+            "mad": 135.0,
+            "minimum": 50,
+            "maximum": 340
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.008333333333,
+            "q1": 0.00355521344375,
+            "q3": 0.008333333333,
+            "iqr": 0.004778119889249999,
+            "mad": 0.004719409942499999,
+            "minimum": 0.001485884101,
+            "maximum": 0.03333333333
+          },
+          "f_number": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 4.6,
+            "q1": 4.6,
+            "q3": 4.6,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 4.6,
+            "maximum": 4.6
+          },
+          "gps_altitude": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 47.0,
+            "q1": 47.0,
+            "q3": 47.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 47,
+            "maximum": 47
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.5121951219512195,
+            "q1": 0.5121951219512195,
+            "q3": 0.5121951219512195,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.5121951219512195,
+            "maximum": 0.5121951219512195
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 0,
+            "presence": 0.0
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "Unknown": 1.0
+          },
+          "white_balance": {
+            "Unknown": 1.0
+          },
+          "metering_mode": {
+            "1": 1.0
+          },
+          "exposure_program": {
+            "0": 1.0
+          },
+          "flash": {
+            "16": 1.0
+          }
+        }
+      },
+      "xiaomi": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.46069633159454304,
+            "q1": 0.41064574525516545,
+            "q3": 0.5054847497508359,
+            "iqr": 0.09483900449567045,
+            "mad": 0.056939688893175605,
+            "minimum": 0.3670209719810957,
+            "maximum": 0.817090446566358
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 11.943936,
+            "q1": 11.943936,
+            "q3": 11.943936,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 11.943936,
+            "maximum": 11.943936
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.7777777777777777,
+            "q1": 1.7777777777777777,
+            "q3": 1.7777777777777777,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.7777777777777777,
+            "maximum": 1.7777777777777777
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 100.0,
+            "q1": 100.0,
+            "q3": 100.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 100,
+            "maximum": 101
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0014089909275000001,
+            "q1": 0.000964738922375,
+            "q3": 0.002662984645,
+            "iqr": 0.0016982457226250003,
+            "mad": 0.0005520208925000002,
+            "minimum": 0.0007042253521,
+            "maximum": 0.006849315068
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.0,
+            "q1": 2.0,
+            "q3": 2.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 3.57,
+            "q1": 3.57,
+            "q3": 3.57,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 3.57,
+            "maximum": 3.57
+          },
+          "gps_altitude": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 83.5,
+            "q1": 78.75,
+            "q3": 86.75,
+            "iqr": 8.0,
+            "mad": 4.5,
+            "minimum": 76,
+            "maximum": 97
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 51.0,
+            "q1": 51.0,
+            "q3": 51.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 51,
+            "maximum": 51
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.4146341463414634,
+            "q1": 0.4146341463414634,
+            "q3": 0.4146341463414634,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.4146341463414634,
+            "maximum": 0.4146341463414634
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 11.481487529493826,
+            "q1": 10.584907355163168,
+            "q3": 12.017713813944845,
+            "iqr": 1.432806458781677,
+            "mad": 0.7168634596526626,
+            "minimum": 9.189824558983892,
+            "maximum": 12.457319921440943
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "Unknown": 1.0
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "2": 1.0
+          },
+          "exposure_program": {
+            "0": 1.0
+          },
+          "flash": {
+            "16": 1.0
+          }
+        }
+      },
+      "oneplus": {
+        "n": 10,
+        "support": 10,
+        "numeric": {
+          "bytes_per_pixel": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.23978637163099487,
+            "q1": 0.20744370541022591,
+            "q3": 0.26334274673008323,
+            "iqr": 0.05589904131985732,
+            "mad": 0.028768455212049127,
+            "minimum": 0.15843502279032898,
+            "maximum": 0.27025286117717
+          },
+          "megapixels": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 16.1472,
+            "q1": 16.1472,
+            "q3": 16.1472,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 16.1472,
+            "maximum": 16.1472
+          },
+          "aspect_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.3333333333333333,
+            "q1": 1.3333333333333333,
+            "q3": 1.3333333333333333,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1.3333333333333333,
+            "maximum": 1.3333333333333333
+          },
+          "iso": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 160.0,
+            "q1": 106.25,
+            "q3": 160.0,
+            "iqr": 53.75,
+            "mad": 37.5,
+            "minimum": 100,
+            "maximum": 800
+          },
+          "exposure_time": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.01,
+            "q1": 0.007636986300999999,
+            "q3": 0.0303030303,
+            "iqr": 0.022666043998999998,
+            "mad": 0.0070268634725000004,
+            "minimum": 0.0027100271,
+            "maximum": 0.05882352941
+          },
+          "f_number": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 2.0,
+            "q1": 2.0,
+            "q3": 2.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 2,
+            "maximum": 2
+          },
+          "focal_length": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 4.26,
+            "q1": 4.26,
+            "q3": 4.26,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 4.26,
+            "maximum": 4.26
+          },
+          "gps_altitude": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "capture_create_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "capture_modify_abs_log": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.0,
+            "maximum": 0.0
+          },
+          "gps_capture_abs_log": {
+            "n": 0,
+            "presence": 0.0
+          },
+          "metadata_count": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 47.0,
+            "q1": 47.0,
+            "q3": 47.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 47,
+            "maximum": 47
+          },
+          "missing_metadata_ratio": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.5121951219512195,
+            "q1": 0.5121951219512195,
+            "q3": 0.5121951219512195,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0.5121951219512195,
+            "maximum": 0.5121951219512195
+          },
+          "has_makernotes": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 0.0,
+            "q1": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 0,
+            "maximum": 0
+          },
+          "has_gps": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 1.0,
+            "q1": 1.0,
+            "q3": 1.0,
+            "iqr": 0.0,
+            "mad": 0.0,
+            "minimum": 1,
+            "maximum": 1
+          },
+          "exposure_iso_normalized": {
+            "n": 10,
+            "presence": 1.0,
+            "median": 7.804820237218406,
+            "q1": 6.3663222143900855,
+            "q3": 8.97285044295976,
+            "iqr": 2.606528228569675,
+            "mad": 1.4384980228283206,
+            "minimum": 3.08746284129362,
+            "maximum": 10.527477006204666
+          }
+        },
+        "categorical": {
+          "orientation": {
+            "Unknown": 1.0
+          },
+          "white_balance": {
+            "0": 1.0
+          },
+          "metering_mode": {
+            "3": 0.7,
+            "0": 0.3
+          },
+          "exposure_program": {
+            "0": 1.0
+          },
+          "flash": {
+            "16": 1.0
+          }
+        }
+      }
+    },
+    "models": {
+      "samsung": {
+        "gt-i8190n": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.6661939493815103,
+              "q1": 0.5288811238606771,
+              "q3": 0.7277649434407553,
+              "iqr": 0.19888381958007817,
+              "mad": 0.09082153320312508,
+              "minimum": 0.3625972493489583,
+              "maximum": 1.0036075846354167
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.9152,
+              "q1": 4.9152,
+              "q3": 4.9152,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.9152,
+              "maximum": 4.9152
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 50.0,
+              "q1": 50.0,
+              "q3": 87.5,
+              "iqr": 37.5,
+              "mad": 0.0,
+              "minimum": 50,
+              "maximum": 100
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0007745,
+              "q1": 0.0006575,
+              "q3": 0.01671025,
+              "iqr": 0.01605275,
+              "mad": 0.0002925,
+              "minimum": 0.000408,
+              "maximum": 0.083333
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.6,
+              "q1": 2.6,
+              "q3": 2.6,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.6,
+              "maximum": 2.6
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 3.54,
+              "q1": 3.54,
+              "q3": 3.54,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.54,
+              "maximum": 3.54
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 47.0,
+              "q1": 47.0,
+              "q3": 47.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 47,
+              "maximum": 47
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.5121951219512195,
+              "q1": 0.5121951219512195,
+              "q3": 0.5121951219512195,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5121951219512195,
+              "maximum": 0.5121951219512195
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 14.094666911646351,
+              "q1": 9.087060406235127,
+              "q3": 14.328767961833018,
+              "iqr": 5.241707555597891,
+              "mad": 0.6982416968377816,
+              "minimum": 6.341991518020321,
+              "maximum": 15.016166473860139
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 0.7,
+              "6": 0.3
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "3": 1.0
+            },
+            "flash": {
+              "0": 0.7,
+              "1": 0.3
+            }
+          }
+        },
+        "gt-p5210": {
+          "n": 5,
+          "support": 5,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.652955691019694,
+              "q1": 0.6201210021972656,
+              "q3": 0.951481819152832,
+              "iqr": 0.3313608169555664,
+              "mad": 0.1608788172403971,
+              "minimum": 0.4920768737792969,
+              "maximum": 0.9665733973185221
+            },
+            "megapixels": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 3.145728,
+              "q1": 3.145728,
+              "q3": 3.145728,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.145728,
+              "maximum": 3.145728
+            },
+            "aspect_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 50.0,
+              "q1": 50.0,
+              "q3": 400.0,
+              "iqr": 350.0,
+              "mad": 0.0,
+              "minimum": 50,
+              "maximum": 400
+            },
+            "exposure_time": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0076,
+              "q1": 0.0024,
+              "q3": 0.12,
+              "iqr": 0.1176,
+              "mad": 0.0067,
+              "minimum": 0.0009,
+              "maximum": 0.12
+            },
+            "f_number": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.6,
+              "q1": 2.6,
+              "q3": 2.6,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.6,
+              "maximum": 2.6
+            },
+            "focal_length": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.79,
+              "q1": 2.79,
+              "q3": 2.79,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.79,
+              "maximum": 2.79
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 49.0,
+              "q1": 49.0,
+              "q3": 49.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 49,
+              "maximum": 49
+            },
+            "missing_metadata_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.5365853658536586,
+              "q1": 0.5365853658536586,
+              "q3": 0.5365853658536586,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5365853658536586,
+              "maximum": 0.5365853658536586
+            },
+            "has_makernotes": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "exposure_iso_normalized": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 10.796808112613324,
+              "q1": 3.8159169355610283,
+              "q3": 12.459773125335753,
+              "iqr": 8.643856189774723,
+              "mad": 3.078002512001273,
+              "minimum": 3.8159169355610283,
+              "maximum": 13.874810624614597
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "8": 0.4,
+              "1": 0.6
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "3": 1.0
+            },
+            "flash": {
+              "0": 1.0
+            }
+          }
+        },
+        "gt-i9300": {
+          "n": 5,
+          "support": 5,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.2675594773244265,
+              "q1": 0.23497272683583237,
+              "q3": 0.26821177051294376,
+              "iqr": 0.03323904367711139,
+              "mad": 0.03258675048859411,
+              "minimum": 0.21847491549724465,
+              "maximum": 0.4243585199602717
+            },
+            "megapixels": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 7.990272,
+              "q1": 7.990272,
+              "q3": 7.990272,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 7.990272,
+              "maximum": 7.990272
+            },
+            "aspect_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 100.0,
+              "q1": 100.0,
+              "q3": 125.0,
+              "iqr": 25.0,
+              "mad": 20.0,
+              "minimum": 80,
+              "maximum": 320
+            },
+            "exposure_time": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.01,
+              "q1": 0.01,
+              "q3": 0.05882352941,
+              "iqr": 0.04882352941,
+              "mad": 0.005475113122000001,
+              "minimum": 0.004524886878,
+              "maximum": 0.05882352941
+            },
+            "f_number": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.6,
+              "q1": 2.6,
+              "q3": 2.6,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.6,
+              "maximum": 2.6
+            },
+            "focal_length": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 3.7,
+              "q1": 3.7,
+              "q3": 3.7,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.7,
+              "maximum": 3.7
+            },
+            "gps_altitude": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "capture_create_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 55.0,
+              "q1": 55.0,
+              "q3": 55.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 55,
+              "maximum": 55
+            },
+            "missing_metadata_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.36585365853658536,
+              "q1": 0.36585365853658536,
+              "q3": 0.36585365853658536,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.36585365853658536,
+              "maximum": 0.36585365853658536
+            },
+            "has_makernotes": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 9.400879436282183,
+              "q1": 6.522557992913717,
+              "q3": 9.400879436282183,
+              "iqr": 2.878321443368466,
+              "mad": 1.465974464449248,
+              "minimum": 5.166414182688442,
+              "maximum": 10.866853900731432
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 1.0
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "3": 1.0
+            },
+            "flash": {
+              "0": 1.0
+            }
+          }
+        },
+        "gt-i8190": {
+          "n": 5,
+          "support": 5,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.8506365966796875,
+              "q1": 0.7176426188151042,
+              "q3": 0.8897642008463542,
+              "iqr": 0.17212158203125005,
+              "mad": 0.13299397786458333,
+              "minimum": 0.7064021809895833,
+              "maximum": 0.9841717529296875
+            },
+            "megapixels": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 4.9152,
+              "q1": 4.9152,
+              "q3": 4.9152,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.9152,
+              "maximum": 4.9152
+            },
+            "aspect_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 50.0,
+              "q1": 50.0,
+              "q3": 50.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 50,
+              "maximum": 100
+            },
+            "exposure_time": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.001273,
+              "q1": 0.001218,
+              "q3": 0.008333,
+              "iqr": 0.007115,
+              "mad": 0.000642,
+              "minimum": 0.000631,
+              "maximum": 0.008333
+            },
+            "f_number": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.6,
+              "q1": 2.6,
+              "q3": 2.6,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.6,
+              "maximum": 2.6
+            },
+            "focal_length": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 3.54,
+              "q1": 3.54,
+              "q3": 3.54,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.54,
+              "maximum": 3.54
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 47.0,
+              "q1": 47.0,
+              "q3": 47.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 47,
+              "maximum": 47
+            },
+            "missing_metadata_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.5121951219512195,
+              "q1": 0.5121951219512195,
+              "q3": 0.5121951219512195,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5121951219512195,
+              "maximum": 0.5121951219512195
+            },
+            "has_makernotes": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "exposure_iso_normalized": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 13.374575111930277,
+              "q1": 10.663971551071802,
+              "q3": 13.438293397925301,
+              "iqr": 2.7743218468535,
+              "mad": 1.0125205089188078,
+              "minimum": 9.663971551071802,
+              "maximum": 14.387095620849085
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 0.6,
+              "6": 0.2,
+              "8": 0.2
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "3": 1.0
+            },
+            "flash": {
+              "0": 1.0
+            }
+          }
+        },
+        "sm-t555": {
+          "n": 5,
+          "support": 5,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.40720696476654983,
+              "q1": 0.3351168759208454,
+              "q3": 0.4864258655946756,
+              "iqr": 0.15130898967383022,
+              "mad": 0.0753908433038663,
+              "minimum": 0.3318161214626835,
+              "maximum": 0.622590917606564
+            },
+            "megapixels": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 5.038848,
+              "q1": 5.038848,
+              "q3": 5.038848,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 5.038848,
+              "maximum": 5.038848
+            },
+            "aspect_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 50.0,
+              "q1": 50.0,
+              "q3": 64.0,
+              "iqr": 14.0,
+              "mad": 0.0,
+              "minimum": 50,
+              "maximum": 125
+            },
+            "exposure_time": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.01,
+              "q1": 0.001283697047,
+              "q3": 0.02,
+              "iqr": 0.018716302953,
+              "mad": 0.0093830968538,
+              "minimum": 0.0006169031462,
+              "maximum": 0.0303030303
+            },
+            "f_number": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.2,
+              "q1": 2.2,
+              "q3": 2.2,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.2,
+              "maximum": 2.2
+            },
+            "focal_length": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 3.31,
+              "q1": 3.31,
+              "q3": 3.31,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.31,
+              "maximum": 3.31
+            },
+            "gps_altitude": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 317.0,
+              "q1": 241.0,
+              "q3": 318.0,
+              "iqr": 77.0,
+              "mad": 5.0,
+              "minimum": 237,
+              "maximum": 322
+            },
+            "capture_create_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 63.0,
+              "q1": 63.0,
+              "q3": 63.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 63,
+              "maximum": 63
+            },
+            "missing_metadata_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.3902439024390244,
+              "q1": 0.3902439024390244,
+              "q3": 0.3902439024390244,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.3902439024390244,
+              "maximum": 0.3902439024390244
+            },
+            "has_makernotes": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 9.918863237274595,
+              "q1": 8.56271942704932,
+              "q3": 12.880486566119862,
+              "iqr": 4.317767139070542,
+              "mad": 2.921390165159364,
+              "minimum": 6.9974730721152305,
+              "maximum": 13.93767542303155
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 0.8,
+              "6": 0.2
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "2": 1.0
+            },
+            "flash": {
+              "0": 1.0
+            }
+          }
+        }
+      },
+      "apple": {
+        "iphone 4s": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.4716567846501346,
+              "q1": 0.3756591452706491,
+              "q3": 0.5268583159622101,
+              "iqr": 0.15119917069156102,
+              "mad": 0.09079709676967196,
+              "minimum": 0.2538660761485967,
+              "maximum": 0.6061015194476483
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 7.990272,
+              "q1": 7.990272,
+              "q3": 7.990272,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 7.990272,
+              "maximum": 7.990272
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 50.0,
+              "q1": 50.0,
+              "q3": 50.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 50,
+              "maximum": 80
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0016843401885000002,
+              "q1": 0.000869351476775,
+              "q3": 0.0046535831105,
+              "iqr": 0.003784231633725,
+              "mad": 0.001095371674,
+              "minimum": 0.0004710315591,
+              "maximum": 0.008333333333
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.4,
+              "q1": 2.4,
+              "q3": 2.4,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.4,
+              "maximum": 2.4
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.28,
+              "q1": 4.28,
+              "q3": 4.28,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.28,
+              "maximum": 4.28
+            },
+            "gps_altitude": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 160.0,
+              "q1": 48.5,
+              "q3": 276.75,
+              "iqr": 228.25,
+              "mad": 118.0,
+              "minimum": 22,
+              "maximum": 279
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 65.5,
+              "q1": 62.0,
+              "q3": 69.0,
+              "iqr": 7.0,
+              "mad": 3.5,
+              "minimum": 62,
+              "maximum": 69
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.29268292682926833,
+              "q1": 0.2682926829268293,
+              "q3": 0.3170731707317073,
+              "iqr": 0.04878048780487804,
+              "mad": 0.02439024390243902,
+              "minimum": 0.2682926829268293,
+              "maximum": 0.3170731707317073
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 12.781327281913006,
+              "q1": 11.320361905390381,
+              "q3": 13.694773788714862,
+              "iqr": 2.3744118833244805,
+              "mad": 1.1554475228702472,
+              "minimum": 9.754887502221175,
+              "maximum": 14.577957467617257
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 0.6,
+              "3": 0.2,
+              "6": 0.2
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "5": 1.0
+            },
+            "exposure_program": {
+              "2": 1.0
+            },
+            "flash": {
+              "16": 0.5,
+              "24": 0.5
+            }
+          }
+        },
+        "iphone 6": {
+          "n": 15,
+          "support": 15,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 0.3237495544582212,
+              "q1": 0.2542527338243304,
+              "q3": 0.43280034772283094,
+              "iqr": 0.17854761389850055,
+              "mad": 0.08256702650422915,
+              "minimum": 0.1426472090061515,
+              "maximum": 0.5550327948785724
+            },
+            "megapixels": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 7.990272,
+              "q1": 7.990272,
+              "q3": 7.990272,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 7.990272,
+              "maximum": 7.990272
+            },
+            "aspect_ratio": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 32.0,
+              "q1": 32.0,
+              "q3": 72.0,
+              "iqr": 40.0,
+              "mad": 0.0,
+              "minimum": 32,
+              "maximum": 250
+            },
+            "exposure_time": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 0.01,
+              "q1": 0.00241551531,
+              "q3": 0.031818181815,
+              "iqr": 0.029402666504999998,
+              "mad": 0.0096460176991,
+              "minimum": 0.0003539823009,
+              "maximum": 0.03333333333
+            },
+            "f_number": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 2.2,
+              "q1": 2.2,
+              "q3": 2.2,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.2,
+              "maximum": 2.2
+            },
+            "focal_length": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 4.15,
+              "q1": 4.15,
+              "q3": 4.15,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.15,
+              "maximum": 4.15
+            },
+            "gps_altitude": {
+              "n": 10,
+              "presence": 0.6666666666666666,
+              "median": 289.91994795,
+              "q1": 287.53101327499996,
+              "q3": 290.74741842500003,
+              "iqr": 3.216405150000071,
+              "mad": 2.3435181000000114,
+              "minimum": 284.7904192,
+              "maximum": 294.0394737
+            },
+            "capture_create_abs_log": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 69.0,
+              "q1": 56.0,
+              "q3": 69.0,
+              "iqr": 13.0,
+              "mad": 0.0,
+              "minimum": 56,
+              "maximum": 69
+            },
+            "missing_metadata_ratio": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 0.2682926829268293,
+              "q1": 0.2682926829268293,
+              "q3": 0.4146341463414634,
+              "iqr": 0.1463414634146341,
+              "mad": 0.0,
+              "minimum": 0.2682926829268293,
+              "maximum": 0.4146341463414634
+            },
+            "has_makernotes": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 0.0,
+              "q3": 1.0,
+              "iqr": 1.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 15,
+              "presence": 1.0,
+              "median": 10.50382573805346,
+              "q1": 7.664789785583701,
+              "q3": 12.612333359896356,
+              "iqr": 4.947543574312655,
+              "mad": 2.1632303490269997,
+              "minimum": 5.859969548365295,
+              "maximum": 15.382898389403193
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "3": 0.06666666666666667,
+              "6": 0.4666666666666667,
+              "1": 0.4666666666666667
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "5": 1.0
+            },
+            "exposure_program": {
+              "2": 1.0
+            },
+            "flash": {
+              "24": 0.8666666666666667,
+              "16": 0.13333333333333333
+            }
+          }
+        },
+        "ipad 2": {
+          "n": 5,
+          "support": 5,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.433470775462963,
+              "q1": 0.4251027199074074,
+              "q3": 0.5011776620370371,
+              "iqr": 0.07607494212962967,
+              "mad": 0.06770688657407409,
+              "minimum": 0.2894675925925926,
+              "maximum": 0.5291087962962963
+            },
+            "megapixels": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.6912,
+              "q1": 0.6912,
+              "q3": 0.6912,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.6912,
+              "maximum": 0.6912
+            },
+            "aspect_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 320.0,
+              "q1": 80.0,
+              "q3": 400.0,
+              "iqr": 320.0,
+              "mad": 240.0,
+              "minimum": 50,
+              "maximum": 640
+            },
+            "exposure_time": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.04166666667,
+              "q1": 0.008333333333,
+              "q3": 0.04166666667,
+              "iqr": 0.033333333337,
+              "mad": 0.025,
+              "minimum": 0.0005230125523,
+              "maximum": 0.06666666667
+            },
+            "f_number": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.4,
+              "q1": 2.4,
+              "q3": 2.4,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.4,
+              "maximum": 2.4
+            },
+            "focal_length": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 2.03,
+              "q1": 2.03,
+              "q3": 2.03,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.03,
+              "maximum": 2.03
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 52.0,
+              "q1": 52.0,
+              "q3": 52.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 52,
+              "maximum": 52
+            },
+            "missing_metadata_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.43902439024390244,
+              "q1": 0.43902439024390244,
+              "q3": 0.43902439024390244,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.43902439024390244,
+              "maximum": 0.43902439024390244
+            },
+            "has_makernotes": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "exposure_iso_normalized": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 5.432959407160691,
+              "q1": 5.111031312273329,
+              "q3": 9.754887502221175,
+              "iqr": 4.643856189947846,
+              "mad": 1.6780719050693578,
+              "minimum": 3.7548875020913335,
+              "maximum": 14.426935619651799
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 0.8,
+              "8": 0.2
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "5": 1.0
+            },
+            "exposure_program": {
+              "2": 1.0
+            },
+            "flash": {
+              "32": 1.0
+            }
+          }
+        },
+        "iphone 5": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.26746210892445216,
+              "q1": 0.2080864080722158,
+              "q3": 0.4558779413266532,
+              "iqr": 0.24779153325443742,
+              "mad": 0.08008019001105346,
+              "minimum": 0.17974231665705498,
+              "maximum": 0.4980260997372805
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 7.990272,
+              "q1": 7.990272,
+              "q3": 7.990272,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 7.990272,
+              "maximum": 7.990272
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 50.0,
+              "q1": 50.0,
+              "q3": 76.0,
+              "iqr": 26.0,
+              "mad": 0.0,
+              "minimum": 50,
+              "maximum": 800
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.012500000001499999,
+              "q1": 0.007150900901,
+              "q3": 0.05,
+              "iqr": 0.042849099099000004,
+              "mad": 0.009386837008999999,
+              "minimum": 0.00288184438,
+              "maximum": 0.05882352941
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.4,
+              "q1": 2.4,
+              "q3": 2.4,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.4,
+              "maximum": 2.4
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.12,
+              "q1": 4.12,
+              "q3": 4.12,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.12,
+              "maximum": 4.12
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 55.5,
+              "q1": 55.0,
+              "q3": 56.0,
+              "iqr": 1.0,
+              "mad": 0.5,
+              "minimum": 55,
+              "maximum": 56
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.4146341463414634,
+              "q1": 0.4146341463414634,
+              "q3": 0.4146341463414634,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.4146341463414634,
+              "maximum": 0.4146341463414634
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 9.593923454604372,
+              "q1": 7.580889048885993,
+              "q3": 10.659881484766904,
+              "iqr": 3.0789924358809113,
+              "mad": 1.9239984531620604,
+              "minimum": 3.613531652961208,
+              "maximum": 11.964860664447826
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 0.5,
+              "6": 0.4,
+              "3": 0.1
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "5": 0.7,
+              "3": 0.3
+            },
+            "exposure_program": {
+              "2": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      },
+      "huawei": {
+        "eva-l09": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.39805693532127995,
+              "q1": 0.2670753841552311,
+              "q3": 0.5103711919820934,
+              "iqr": 0.24329580782686228,
+              "mad": 0.12734275074249915,
+              "minimum": 0.1884553071073968,
+              "maximum": 0.6142244474614117
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 11.808768,
+              "q1": 11.808768,
+              "q3": 11.808768,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 11.808768,
+              "maximum": 11.808768
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 57.0,
+              "q1": 50.0,
+              "q3": 151.25,
+              "iqr": 101.25,
+              "mad": 7.0,
+              "minimum": 50,
+              "maximum": 320
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.01,
+              "q1": 0.0026267499999999997,
+              "q3": 0.0275,
+              "iqr": 0.02487325,
+              "mad": 0.008629000000000001,
+              "minimum": 0.001211,
+              "maximum": 0.03
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.2,
+              "q1": 2.2,
+              "q3": 2.2,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.2,
+              "maximum": 2.2
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.5,
+              "q1": 4.5,
+              "q3": 4.5,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.5,
+              "maximum": 4.5
+            },
+            "gps_altitude": {
+              "n": 8,
+              "presence": 0.8,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 68.0,
+              "q1": 68.0,
+              "q3": 74.0,
+              "iqr": 6.0,
+              "mad": 0.5,
+              "minimum": 66,
+              "maximum": 77
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.34146341463414637,
+              "q1": 0.34146341463414637,
+              "q3": 0.34146341463414637,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.34146341463414637,
+              "maximum": 0.4634146341463415
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 9.740791332161958,
+              "q1": 7.069177314290046,
+              "q3": 11.847633568815517,
+              "iqr": 4.778456254525471,
+              "mad": 2.6144093452479416,
+              "minimum": 5.6558288314408,
+              "maximum": 12.964592467129716
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "0": 0.4,
+              "1": 0.6
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "5": 1.0
+            },
+            "exposure_program": {
+              "2": 1.0
+            },
+            "flash": {
+              "24": 1.0
+            }
+          }
+        }
+      },
+      "lg electronics": {
+        "lg-d290": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.3189721200980392,
+              "q1": 0.20553809056813085,
+              "q3": 0.4864830634051006,
+              "iqr": 0.28094497283696973,
+              "mad": 0.12099669448048828,
+              "minimum": 0.1793997751265539,
+              "maximum": 0.5806287946142509
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 7.990272,
+              "q1": 7.990272,
+              "q3": 7.990272,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 7.990272,
+              "maximum": 7.990272
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 100.0,
+              "q1": 100.0,
+              "q3": 200.0,
+              "iqr": 100.0,
+              "mad": 0.0,
+              "minimum": 100,
+              "maximum": 900
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.030637254905,
+              "q1": 0.012183514183,
+              "q3": 0.04166666667,
+              "iqr": 0.029483152486999998,
+              "mad": 0.015196078430000001,
+              "minimum": 0.009708737864,
+              "maximum": 0.05
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.4,
+              "q1": 2.4,
+              "q3": 2.4,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.4,
+              "maximum": 2.4
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 3.18,
+              "q1": 3.18,
+              "q3": 3.18,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.18,
+              "maximum": 3.18
+            },
+            "gps_altitude": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 34.0,
+              "q1": 34.0,
+              "q3": 34.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 34,
+              "maximum": 34
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.5609756097560976,
+              "q1": 0.5609756097560976,
+              "q3": 0.5609756097560976,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5609756097560976,
+              "maximum": 0.5609756097560976
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 7.654762732855216,
+              "q1": 6.111031312273329,
+              "q3": 8.959050542506038,
+              "iqr": 2.848019230232709,
+              "mad": 1.5507690132945098,
+              "minimum": 3.6780719051126374,
+              "maximum": 9.212569338862348
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 1.0
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "Unknown": 1.0
+            },
+            "flash": {
+              "0": 1.0
+            }
+          }
+        }
+      },
+      "lenovo": {
+        "lenovo p70-a": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.23808002760681563,
+              "q1": 0.22583620930097364,
+              "q3": 0.28227499347553975,
+              "iqr": 0.0564387841745661,
+              "mad": 0.024765544603807574,
+              "minimum": 0.2015210959608953,
+              "maximum": 0.3298794922918604
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 12.935936,
+              "q1": 12.935936,
+              "q3": 12.935936,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 12.935936,
+              "maximum": 12.935936
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.7692307692307692,
+              "q1": 1.7692307692307692,
+              "q3": 1.7692307692307692,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.7692307692307692,
+              "maximum": 1.7692307692307692
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 99.5,
+              "q1": 97.25,
+              "q3": 100.75,
+              "iqr": 3.5,
+              "mad": 2.0,
+              "minimum": 96,
+              "maximum": 102
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0023309999999999997,
+              "q1": 0.0012385,
+              "q3": 0.004351,
+              "iqr": 0.0031125,
+              "mad": 0.001465,
+              "minimum": 0.000681,
+              "maximum": 0.007841
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.0,
+              "q1": 2.0,
+              "q3": 2.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2,
+              "maximum": 2
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 3.5,
+              "q1": 3.5,
+              "q3": 3.5,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.5,
+              "maximum": 3.5
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 42.0,
+              "q1": 42.0,
+              "q3": 42.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 42,
+              "maximum": 42
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.4878048780487805,
+              "q1": 0.4878048780487805,
+              "q3": 0.4878048780487805,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.4878048780487805,
+              "maximum": 0.4878048780487805
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 10.819189126213221,
+              "q1": 9.86541004752924,
+              "q3": 11.719119583915145,
+              "iqr": 1.8537095363859049,
+              "mad": 0.9739097474577454,
+              "minimum": 9.00924619452691,
+              "maximum": 12.520057581312104
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 1.0
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "0": 1.0
+            },
+            "flash": {
+              "0": 1.0
+            }
+          }
+        }
+      },
+      "sony": {
+        "d5503": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.40581816688974814,
+              "q1": 0.3925718193651782,
+              "q3": 0.41536993283542784,
+              "iqr": 0.022798113470249626,
+              "mad": 0.012371316637851987,
+              "minimum": 0.35238966373562364,
+              "maximum": 0.6278584737662354
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 20.656128,
+              "q1": 20.656128,
+              "q3": 20.656128,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 20.656128,
+              "maximum": 20.656128
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 57.0,
+              "q1": 50.0,
+              "q3": 145.0,
+              "iqr": 95.0,
+              "mad": 7.0,
+              "minimum": 50,
+              "maximum": 320
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.006,
+              "q1": 0.002125,
+              "q3": 0.03125,
+              "iqr": 0.029124999999999998,
+              "mad": 0.0045000000000000005,
+              "minimum": 0.001,
+              "maximum": 0.03125
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.0,
+              "q1": 2.0,
+              "q3": 2.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2,
+              "maximum": 2
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.9,
+              "q1": 4.9,
+              "q3": 4.9,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.9,
+              "maximum": 4.9
+            },
+            "gps_altitude": {
+              "n": 2,
+              "presence": 0.2,
+              "median": 426.5,
+              "q1": 425.75,
+              "q3": 427.25,
+              "iqr": 1.5,
+              "mad": 1.5,
+              "minimum": 425,
+              "maximum": 428
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 49.0,
+              "q1": 49.0,
+              "q3": 49.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 49,
+              "maximum": 60
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.5121951219512195,
+              "q1": 0.5121951219512195,
+              "q3": 0.5121951219512195,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.3902439024390244,
+              "maximum": 0.5121951219512195
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 10.28771237954945,
+              "q1": 6.491446071165522,
+              "q3": 11.885302260940247,
+              "iqr": 5.393856189774724,
+              "mad": 2.1780719051126365,
+              "minimum": 5.321928094887362,
+              "maximum": 12.965784284662087
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 1.0
+            },
+            "white_balance": {
+              "1": 1.0
+            },
+            "metering_mode": {
+              "5": 1.0
+            },
+            "exposure_program": {
+              "Unknown": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      },
+      "microsoft": {
+        "lumia 640 lte": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.3020365449168798,
+              "q1": 0.28190532921728473,
+              "q3": 0.326078423047208,
+              "iqr": 0.04417309382992329,
+              "mad": 0.02626653412723784,
+              "minimum": 0.2544573875745951,
+              "maximum": 0.3469251185528559
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 6.00576,
+              "q1": 6.00576,
+              "q3": 6.00576,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 6.00576,
+              "maximum": 6.00576
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.7739130434782608,
+              "q1": 1.7739130434782608,
+              "q3": 1.7739130434782608,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.7739130434782608,
+              "maximum": 1.7739130434782608
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 500.0,
+              "q1": 500.0,
+              "q3": 760.0,
+              "iqr": 260.0,
+              "mad": 195.0,
+              "minimum": 200,
+              "maximum": 1000
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.052894,
+              "q1": 0.04396125,
+              "q3": 0.072188,
+              "iqr": 0.028226750000000002,
+              "mad": 0.011340499999999996,
+              "minimum": 0.02,
+              "maximum": 0.091664
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.2,
+              "q1": 2.2,
+              "q3": 2.2,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.2,
+              "maximum": 2.2
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.95,
+              "q1": 2.95,
+              "q3": 2.95,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2.95,
+              "maximum": 2.95
+            },
+            "gps_altitude": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 384.0,
+              "q1": 382.0,
+              "q3": 386.0,
+              "iqr": 4.0,
+              "mad": 2.0,
+              "minimum": 382,
+              "maximum": 390
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 44.0,
+              "q1": 44.0,
+              "q3": 44.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 40,
+              "maximum": 44
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.43902439024390244,
+              "q1": 0.43902439024390244,
+              "q3": 0.43902439024390244,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.43902439024390244,
+              "maximum": 0.43902439024390244
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.195117818807955,
+              "q1": 3.156250087719806,
+              "q3": 4.461501579720497,
+              "iqr": 1.3052514920006906,
+              "mad": 0.8650408105287235,
+              "minimum": 2.4005798995044842,
+              "maximum": 6.918863237274595
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "1": 1.0
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "1": 1.0
+            },
+            "exposure_program": {
+              "Unknown": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      },
+      "wiko": {
+        "ridge 4g": {
+          "n": 5,
+          "support": 5,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.2200495802896322,
+              "q1": 0.20525534049404076,
+              "q3": 0.2458668490884916,
+              "iqr": 0.04061150859445084,
+              "mad": 0.01990457896802514,
+              "minimum": 0.20014500132160706,
+              "maximum": 0.2464007483099449
+            },
+            "megapixels": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 7.990272,
+              "q1": 7.990272,
+              "q3": 7.990272,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 7.990272,
+              "maximum": 7.990272
+            },
+            "aspect_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 759.0,
+              "q1": 444.0,
+              "q3": 792.0,
+              "iqr": 348.0,
+              "mad": 119.0,
+              "minimum": 164,
+              "maximum": 878
+            },
+            "exposure_time": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.05,
+              "q1": 0.0303030303,
+              "q3": 0.09090909091,
+              "iqr": 0.060606060610000005,
+              "mad": 0.04,
+              "minimum": 0.01,
+              "maximum": 0.1
+            },
+            "f_number": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "focal_length": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 4.6,
+              "q1": 4.6,
+              "q3": 4.6,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.6,
+              "maximum": 4.6
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 44.0,
+              "q1": 44.0,
+              "q3": 44.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 44,
+              "maximum": 44
+            },
+            "missing_metadata_ratio": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.5365853658536586,
+              "q1": 0.5365853658536586,
+              "q3": 0.5365853658536586,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5365853658536586,
+              "maximum": 0.5365853658536586
+            },
+            "has_makernotes": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 5,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 0,
+              "presence": 0.0
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "Unknown": 1.0
+            },
+            "white_balance": {
+              "Unknown": 1.0
+            },
+            "metering_mode": {
+              "1": 1.0
+            },
+            "exposure_program": {
+              "0": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      },
+      "asus": {
+        "asus_z00ed": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.16638599203297877,
+              "q1": 0.13949863033448673,
+              "q3": 0.1795780335554701,
+              "iqr": 0.040079403220983384,
+              "mad": 0.021386422556495366,
+              "minimum": 0.12552547230765945,
+              "maximum": 0.20259669090947927
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 5.992704,
+              "q1": 5.992704,
+              "q3": 5.992704,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 5.992704,
+              "maximum": 5.992704
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.7777777777777777,
+              "q1": 1.7777777777777777,
+              "q3": 1.7777777777777777,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.7777777777777777,
+              "maximum": 1.7777777777777777
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 190.5,
+              "q1": 50.0,
+              "q3": 290.0,
+              "iqr": 240.0,
+              "mad": 135.0,
+              "minimum": 50,
+              "maximum": 340
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.008333333333,
+              "q1": 0.00355521344375,
+              "q3": 0.008333333333,
+              "iqr": 0.004778119889249999,
+              "mad": 0.004719409942499999,
+              "minimum": 0.001485884101,
+              "maximum": 0.03333333333
+            },
+            "f_number": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.6,
+              "q1": 4.6,
+              "q3": 4.6,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.6,
+              "maximum": 4.6
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 47.0,
+              "q1": 47.0,
+              "q3": 47.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 47,
+              "maximum": 47
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.5121951219512195,
+              "q1": 0.5121951219512195,
+              "q3": 0.5121951219512195,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5121951219512195,
+              "maximum": 0.5121951219512195
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 0,
+              "presence": 0.0
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "Unknown": 1.0
+            },
+            "white_balance": {
+              "Unknown": 1.0
+            },
+            "metering_mode": {
+              "1": 1.0
+            },
+            "exposure_program": {
+              "0": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      },
+      "xiaomi": {
+        "redmi note3": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.46069633159454304,
+              "q1": 0.41064574525516545,
+              "q3": 0.5054847497508359,
+              "iqr": 0.09483900449567045,
+              "mad": 0.056939688893175605,
+              "minimum": 0.3670209719810957,
+              "maximum": 0.817090446566358
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 11.943936,
+              "q1": 11.943936,
+              "q3": 11.943936,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 11.943936,
+              "maximum": 11.943936
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.7777777777777777,
+              "q1": 1.7777777777777777,
+              "q3": 1.7777777777777777,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.7777777777777777,
+              "maximum": 1.7777777777777777
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 100.0,
+              "q1": 100.0,
+              "q3": 100.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 100,
+              "maximum": 101
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0014089909275000001,
+              "q1": 0.000964738922375,
+              "q3": 0.002662984645,
+              "iqr": 0.0016982457226250003,
+              "mad": 0.0005520208925000002,
+              "minimum": 0.0007042253521,
+              "maximum": 0.006849315068
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.0,
+              "q1": 2.0,
+              "q3": 2.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2,
+              "maximum": 2
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 3.57,
+              "q1": 3.57,
+              "q3": 3.57,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 3.57,
+              "maximum": 3.57
+            },
+            "gps_altitude": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 83.5,
+              "q1": 78.75,
+              "q3": 86.75,
+              "iqr": 8.0,
+              "mad": 4.5,
+              "minimum": 76,
+              "maximum": 97
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 51.0,
+              "q1": 51.0,
+              "q3": 51.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 51,
+              "maximum": 51
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.4146341463414634,
+              "q1": 0.4146341463414634,
+              "q3": 0.4146341463414634,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.4146341463414634,
+              "maximum": 0.4146341463414634
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 11.481487529493826,
+              "q1": 10.584907355163168,
+              "q3": 12.017713813944845,
+              "iqr": 1.432806458781677,
+              "mad": 0.7168634596526626,
+              "minimum": 9.189824558983892,
+              "maximum": 12.457319921440943
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "Unknown": 1.0
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "2": 1.0
+            },
+            "exposure_program": {
+              "0": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      },
+      "oneplus": {
+        "oneplus a3000": {
+          "n": 10,
+          "support": 10,
+          "numeric": {
+            "bytes_per_pixel": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.23978637163099487,
+              "q1": 0.20744370541022591,
+              "q3": 0.26334274673008323,
+              "iqr": 0.05589904131985732,
+              "mad": 0.028768455212049127,
+              "minimum": 0.15843502279032898,
+              "maximum": 0.27025286117717
+            },
+            "megapixels": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 16.1472,
+              "q1": 16.1472,
+              "q3": 16.1472,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 16.1472,
+              "maximum": 16.1472
+            },
+            "aspect_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.3333333333333333,
+              "q1": 1.3333333333333333,
+              "q3": 1.3333333333333333,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1.3333333333333333,
+              "maximum": 1.3333333333333333
+            },
+            "iso": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 160.0,
+              "q1": 106.25,
+              "q3": 160.0,
+              "iqr": 53.75,
+              "mad": 37.5,
+              "minimum": 100,
+              "maximum": 800
+            },
+            "exposure_time": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.01,
+              "q1": 0.007636986300999999,
+              "q3": 0.0303030303,
+              "iqr": 0.022666043998999998,
+              "mad": 0.0070268634725000004,
+              "minimum": 0.0027100271,
+              "maximum": 0.05882352941
+            },
+            "f_number": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 2.0,
+              "q1": 2.0,
+              "q3": 2.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 2,
+              "maximum": 2
+            },
+            "focal_length": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 4.26,
+              "q1": 4.26,
+              "q3": 4.26,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 4.26,
+              "maximum": 4.26
+            },
+            "gps_altitude": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "capture_create_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "capture_modify_abs_log": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.0,
+              "maximum": 0.0
+            },
+            "gps_capture_abs_log": {
+              "n": 0,
+              "presence": 0.0
+            },
+            "metadata_count": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 47.0,
+              "q1": 47.0,
+              "q3": 47.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 47,
+              "maximum": 47
+            },
+            "missing_metadata_ratio": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.5121951219512195,
+              "q1": 0.5121951219512195,
+              "q3": 0.5121951219512195,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0.5121951219512195,
+              "maximum": 0.5121951219512195
+            },
+            "has_makernotes": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 0.0,
+              "q1": 0.0,
+              "q3": 0.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 0,
+              "maximum": 0
+            },
+            "has_gps": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 1.0,
+              "q1": 1.0,
+              "q3": 1.0,
+              "iqr": 0.0,
+              "mad": 0.0,
+              "minimum": 1,
+              "maximum": 1
+            },
+            "exposure_iso_normalized": {
+              "n": 10,
+              "presence": 1.0,
+              "median": 7.804820237218406,
+              "q1": 6.3663222143900855,
+              "q3": 8.97285044295976,
+              "iqr": 2.606528228569675,
+              "mad": 1.4384980228283206,
+              "minimum": 3.08746284129362,
+              "maximum": 10.527477006204666
+            }
+          },
+          "categorical": {
+            "orientation": {
+              "Unknown": 1.0
+            },
+            "white_balance": {
+              "0": 1.0
+            },
+            "metering_mode": {
+              "3": 0.7,
+              "0": 0.3
+            },
+            "exposure_program": {
+              "0": 1.0
+            },
+            "flash": {
+              "16": 1.0
+            }
+          }
+        }
+      }
+    },
+    "observed_makes_by_model": {
+      "gt-i8190n": {
+        "samsung": 10
+      },
+      "iphone 4s": {
+        "apple": 10
+      },
+      "eva-l09": {
+        "huawei": 10
+      },
+      "lg-d290": {
+        "lg electronics": 10
+      },
+      "iphone 6": {
+        "apple": 15
+      },
+      "lenovo p70-a": {
+        "lenovo": 10
+      },
+      "gt-p5210": {
+        "samsung": 5
+      },
+      "gt-i9300": {
+        "samsung": 5
+      },
+      "d5503": {
+        "sony": 10
+      },
+      "ipad 2": {
+        "apple": 5
+      },
+      "lumia 640 lte": {
+        "microsoft": 10
+      },
+      "ridge 4g": {
+        "wiko": 5
+      },
+      "asus_z00ed": {
+        "asus": 10
+      },
+      "redmi note3": {
+        "xiaomi": 10
+      },
+      "oneplus a3000": {
+        "oneplus": 10
+      },
+      "gt-i8190": {
+        "samsung": 5
+      },
+      "iphone 5": {
+        "apple": 10
+      },
+      "sm-t555": {
+        "samsung": 5
+      }
+    },
+    "lens_support": {
+      "apple|iphone 4s|iphone 4s back camera 4.28mm f/2.4": 10,
+      "apple|iphone 6|iphone 6 back camera 4.15mm f/2.2": 15,
+      "apple|ipad 2|ipad 2 back camera 2.03mm f/2.4": 5,
+      "apple|iphone 5|iphone 5 back camera 4.12mm f/2.4": 10
+    }
+  },
+  "example": {
+    "engineered": {
+      "image_id": "D04_I_nat_0021",
+      "example": "01_tham_chieu.jpg",
+      "gps_altitude_valid": 1,
+      "has_coordinates": 0,
+      "exposure_iso_normalized": 9.212569338862348,
+      "exposure_value": 9.212569338862348,
+      "orientation_valid": 1,
+      "time_capture_create": 0.0,
+      "time_capture_modify": null,
+      "time_create_modify": null,
+      "time_invalid_count": 0,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": 0.0,
+      "device_model_make_conflict": 0,
+      "device_profile_backoff": 0,
+      "v31_profile_aspect_ratio": 0.0,
+      "v31_profile_iso": 0.0,
+      "v31_profile_exposure_time": 0.5364036884612068,
+      "v31_profile_f_number": 0.0,
+      "v31_profile_focal_length": 0.0,
+      "v31_profile_gps_altitude": 0.0,
+      "v31_profile_exposure_iso_normalized": 0.4363039731135889
+    },
+    "vector": {
+      "image_id": "D04_I_nat_0021",
+      "example": "01_tham_chieu.jpg",
+      "gps_altitude_valid": 1.0,
+      "has_coordinates": 0.0,
+      "exposure_iso_normalized": 9.212569338862348,
+      "exposure_value": 9.212569338862348,
+      "orientation_valid": 1.0,
+      "time_capture_create": 0.0,
+      "time_capture_modify": 0.0,
+      "time_create_modify": 0.0,
+      "time_invalid_count": 0.0,
+      "gps_coordinates_invalid": 0.0,
+      "gps_incomplete": 0.0,
+      "gps_altitude_invalid": 0.0,
+      "gps_signed_altitude_log": 0.0,
+      "device_model_make_conflict": 0.0,
+      "device_profile_backoff": 0.0,
+      "v31_profile_aspect_ratio": 0.0,
+      "v31_profile_iso": 0.0,
+      "v31_profile_exposure_time": 0.5364036884612068,
+      "v31_profile_f_number": 0.0,
+      "v31_profile_focal_length": 0.0,
+      "v31_profile_gps_altitude": 0.0,
+      "v31_profile_exposure_iso_normalized": 0.4363039731135889
+    },
+    "per_field_profile": {
+      "aspect_ratio": "model",
+      "iso": "model",
+      "exposure_time": "model",
+      "f_number": "model",
+      "focal_length": "model",
+      "gps_altitude": "model",
+      "exposure_iso_normalized": "model"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+﻿item,value
+original,20
+manipulated,20
+benign_processed,20
+families,20
+devices,20
+sha256_unique,60
+manifest_sha256,ca7dd25c07e8b8177dada9318679ba38dd7427f024fa99b261ed93a3c1d889ad
+frozen_at,2026-12-16T01:47:34.027447+00:00
+no_measurements_used_for_selection,True

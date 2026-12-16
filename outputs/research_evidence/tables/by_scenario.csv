@@ -1,0 +1,15 @@
+﻿label,scenario,n,alerts,TP,TN,FP,FN
+benign_processed,CAPTION,5,1,0,4,1,0
+benign_processed,REWRITE,5,0,0,5,0,0
+benign_processed,editor_export,5,0,0,5,0,0
+benign_processed,privacy_gps,5,0,0,5,0,0
+manipulated,DEVICE,2,2,2,0,0,0
+manipulated,GPS,3,3,3,0,0,0
+manipulated,M01,2,2,2,0,0,0
+manipulated,M02,2,0,0,0,0,2
+manipulated,M03,2,1,1,0,0,1
+manipulated,M04,2,0,0,0,0,2
+manipulated,M05,2,1,1,0,0,1
+manipulated,M06,2,0,0,0,0,2
+manipulated,TIME,3,1,1,0,0,2
+original,native,20,1,0,19,1,0

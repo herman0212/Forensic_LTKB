@@ -1,0 +1,13 @@
+{
+  "platform": "windows",
+  "status": "PASS",
+  "demo_images": 7,
+  "independent_images": 60,
+  "tabs": 5,
+  "pdf_pages": 15,
+  "json_export": "PASS",
+  "pdf_export": "PASS",
+  "image_source_hashes_match": true,
+  "demo_wall_s": 1.387363700021524,
+  "gui_independent_wall_s": 7.655978400027379
+}

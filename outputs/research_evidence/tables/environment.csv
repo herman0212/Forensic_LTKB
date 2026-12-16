@@ -1,0 +1,16 @@
+﻿item,value
+cpu,13th Gen Intel(R) Core(TM) i5-13420H
+cores,8
+threads,12
+ram_bytes,16837152768
+os,Microsoft Windows 11 Home Single Language
+build,26300
+architecture,64-bit
+commit,e5782941c83431c9116cc38a3b17e70384ea17fc
+git_clean,True
+python,3.14.3
+exiftool,13.68
+datetime,2026-12-16T22:24:25.805462+07:00
+configuration,V3.1-FP
+threshold,0.5460054696191579
+profile_transformation,mad

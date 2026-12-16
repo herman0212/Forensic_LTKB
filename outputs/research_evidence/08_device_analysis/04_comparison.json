@@ -1,0 +1,800 @@
+{
+  "sample": {
+    "image_id": "D07_I_nat_0031__V31FP_DEVICE",
+    "family_id": "D07_I_nat_0031",
+    "example": "D07_I_nat_0031__V31FP_DEVICE",
+    "ground_truth": "manipulated",
+    "scenario": "DEVICE",
+    "label": 1,
+    "score": 0.48597205906050367,
+    "threshold": 0.5460054696191579,
+    "if_alert": false,
+    "rules_alert": true,
+    "combined_alert": true,
+    "combined_rank": 1.0,
+    "predicted_label": 1,
+    "confusion": "TP",
+    "level": "corroborated_review",
+    "structural": false,
+    "corroborated": true,
+    "rule_codes": "device_pair_review",
+    "conclusion": "Phát hiện dấu hiệu bất thường",
+    "profile": "global",
+    "profile_families": 155,
+    "sha256_before": "21f0ad7541854ab1ff290e56e6e7e4884baf99a9635d8f35fe4d846d2721c49f",
+    "sha256_after": "21f0ad7541854ab1ff290e56e6e7e4884baf99a9635d8f35fe4d846d2721c49f",
+    "checked_at": "2026-12-16T22:24:26.558822+07:00",
+    "seconds_attributed": 0.13040273123260704
+  },
+  "source": {
+    "image_id": "D07_I_nat_0031",
+    "family_id": "D07_I_nat_0031",
+    "example": "D07_I_nat_0031",
+    "ground_truth": "original",
+    "scenario": null,
+    "label": 0,
+    "score": 0.3517604104172504,
+    "threshold": 0.5460054696191579,
+    "if_alert": false,
+    "rules_alert": false,
+    "combined_alert": false,
+    "combined_rank": 0.3517604104172504,
+    "predicted_label": 0,
+    "confusion": "TN",
+    "level": "none",
+    "structural": false,
+    "corroborated": false,
+    "rule_codes": "",
+    "conclusion": "Không phát hiện dấu hiệu bất thường",
+    "profile": "model",
+    "profile_families": 10,
+    "sha256_before": "9d4b2fd82c2d83bacb1c3e9224e8aa82fee1cdcb99e8c6ff5fc19510dad8c310",
+    "sha256_after": "9d4b2fd82c2d83bacb1c3e9224e8aa82fee1cdcb99e8c6ff5fc19510dad8c310",
+    "checked_at": "2026-12-16T22:24:26.558818+07:00",
+    "seconds_attributed": 0.12366713128358242
+  },
+  "tag_groups": {
+    "DateTimeOriginal": {
+      "source": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:02:11 14:44:24"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:DateTimeOriginal",
+          "2017:02:11 14:44:24"
+        ]
+      ]
+    },
+    "CreateDate": {
+      "source": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:02:11 14:44:24"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:ExifIFD:CreateDate",
+          "2017:02:11 14:44:24"
+        ]
+      ]
+    },
+    "ModifyDate": {
+      "source": [
+        [
+          "EXIF:IFD0:ModifyDate",
+          "2017:02:11 14:44:24"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:ModifyDate",
+          "2017:02:11 14:44:24"
+        ]
+      ]
+    },
+    "OffsetTimeOriginal": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLatitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSLongitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSAltitude": {
+      "source": [],
+      "sample": []
+    },
+    "GPSAltitudeRef": {
+      "source": [],
+      "sample": []
+    },
+    "Make": {
+      "source": [
+        [
+          "EXIF:IFD0:Make",
+          "LENOVO"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Make",
+          "Canon"
+        ]
+      ]
+    },
+    "Model": {
+      "source": [
+        [
+          "EXIF:IFD0:Model",
+          "Lenovo P70-A"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Model",
+          "Lenovo P70-A"
+        ]
+      ]
+    },
+    "LensModel": {
+      "source": [],
+      "sample": []
+    },
+    "Comment": {
+      "source": [],
+      "sample": []
+    },
+    "UserComment": {
+      "source": [],
+      "sample": []
+    },
+    "ImageDescription": {
+      "source": [
+        [
+          "EXIF:IFD0:ImageDescription",
+          ""
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:ImageDescription",
+          ""
+        ]
+      ]
+    },
+    "Software": {
+      "source": [
+        [
+          "EXIF:IFD0:Software",
+          "MediaTek Camera Application"
+        ]
+      ],
+      "sample": [
+        [
+          "EXIF:IFD0:Software",
+          "MediaTek Camera Application"
+        ]
+      ]
+    }
+  },
+  "metadata_changes": [
+    {
+      "tag": "EXIF:IFD0:Make",
+      "source": "LENOVO",
+      "sample": "Canon"
+    },
+    {
+      "tag": "EXIF:IFD1:ThumbnailOffset",
+      "source": 1280,
+      "sample": 934
+    }
+  ],
+  "features": [
+    {
+      "feature": "gps_altitude_valid",
+      "source": null,
+      "sample": null,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "has_coordinates",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "exposure_iso_normalized",
+      "source": 9.710951424623039,
+      "sample": 9.710951424623039,
+      "source_vector": 9.710951424623039,
+      "sample_vector": 9.710951424623039
+    },
+    {
+      "feature": "exposure_value",
+      "source": 9.696451854927924,
+      "sample": 9.696451854927924,
+      "source_vector": 9.696451854927924,
+      "sample_vector": 9.696451854927924
+    },
+    {
+      "feature": "orientation_valid",
+      "source": 1,
+      "sample": 1,
+      "source_vector": 1.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "time_capture_create",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_capture_modify",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_create_modify",
+      "source": 0.0,
+      "sample": 0.0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "time_invalid_count",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_coordinates_invalid",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_incomplete",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_altitude_invalid",
+      "source": 0,
+      "sample": 0,
+      "source_vector": 0.0,
+      "sample_vector": 0.0
+    },
+    {
+      "feature": "gps_signed_altitude_log",
+      "source": null,
+      "sample": null,
+      "source_vector": 5.472270673671475,
+      "sample_vector": 5.472270673671475
+    },
+    {
+      "feature": "device_model_make_conflict",
+      "source": 0,
+      "sample": 1,
+      "source_vector": 0.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "device_profile_backoff",
+      "source": 0,
+      "sample": 1,
+      "source_vector": 0.0,
+      "sample_vector": 1.0
+    },
+    {
+      "feature": "v31_profile_aspect_ratio",
+      "source": 0.0,
+      "sample": 0.6931471805599453,
+      "source_vector": 0.0,
+      "sample_vector": 0.6931471805599453
+    },
+    {
+      "feature": "v31_profile_iso",
+      "source": 0.13353139262452263,
+      "sample": 0.009009069942365944,
+      "source_vector": 0.13353139262452263,
+      "sample_vector": 0.009009069942365944
+    },
+    {
+      "feature": "v31_profile_exposure_time",
+      "source": 0.5877866649021191,
+      "sample": 0.11355282972766215,
+      "source_vector": 0.5877866649021191,
+      "sample_vector": 0.11355282972766215
+    },
+    {
+      "feature": "v31_profile_f_number",
+      "source": 0.0,
+      "sample": 0.4054651081081647,
+      "source_vector": 0.0,
+      "sample_vector": 0.4054651081081647
+    },
+    {
+      "feature": "v31_profile_focal_length",
+      "source": 0.0,
+      "sample": 0.5655041534081022,
+      "source_vector": 0.0,
+      "sample_vector": 0.5655041534081022
+    },
+    {
+      "feature": "v31_profile_gps_altitude",
+      "source": null,
+      "sample": null,
+      "source_vector": 0.40434617830612474,
+      "sample_vector": 0.40434617830612474
+    },
+    {
+      "feature": "v31_profile_exposure_iso_normalized",
+      "source": 0.4686581164608306,
+      "sample": 0.008796805153032432,
+      "source_vector": 0.4686581164608306,
+      "sample_vector": 0.008796805153032432
+    }
+  ],
+  "sample_evidence": {
+    "engineered": {
+      "file_size": 3147285,
+      "image_width": 4784,
+      "image_height": 2704,
+      "orientation": 1,
+      "color_space": 1,
+      "aspect_ratio": 1.7692307692307692,
+      "megapixels": 12.935936,
+      "bytes_per_pixel": 0.24329781779996437,
+      "lens_make": null,
+      "lens_model": null,
+      "focal_length": 3.5,
+      "focal_length_35mm": null,
+      "iso": 99,
+      "exposure_time": 0.004821,
+      "f_number": 2,
+      "exposure_compensation": 0,
+      "flash": 0,
+      "white_balance": 0,
+      "metering_mode": 2,
+      "exposure_program": 0,
+      "exposure_value": 9.696451854927924,
+      "device_model_frequency": [
+        "canon",
+        "lenovo p70-a"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": 0.0,
+      "has_subseconds": 1,
+      "gps_capture_diff": null,
+      "gps_valid": null,
+      "gps_altitude": null,
+      "gps_direction": null,
+      "gps_position_error": null,
+      "has_gps": 0,
+      "has_software": 1,
+      "software_frequency": "mediatek camera application",
+      "has_xmp_history": 0,
+      "metadata_count": 42,
+      "exif_tag_count": 42,
+      "gps_tag_count": 0,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 0,
+      "missing_metadata_ratio": 0.4878048780487805,
+      "has_makernotes": 0,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 1,
+      "timestamp_valid": 1,
+      "has_coordinates": 0,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 9.710951424623039,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": 0.0,
+      "gps_capture_abs_log": null,
+      "_make": "canon",
+      "_model": "lenovo p70-a",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": 0,
+      "gps_pair_complete": null,
+      "gps_altitude_valid": null,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 1,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": 0.0,
+      "time_create_modify": 0.0,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": null,
+      "_lens": "",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": 1,
+      "device_profile_backoff": 1,
+      "v31_profile_aspect_ratio": 0.6931471805599453,
+      "v31_profile_iso": 0.009009069942365944,
+      "v31_profile_exposure_time": 0.11355282972766215,
+      "v31_profile_f_number": 0.4054651081081647,
+      "v31_profile_focal_length": 0.5655041534081022,
+      "v31_profile_gps_altitude": null,
+      "v31_profile_exposure_iso_normalized": 0.008796805153032432,
+      "absent_gps_altitude_valid": 1,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 0,
+      "absent_time_create_modify": 0,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 1,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 0,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 1,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      0.0,
+      9.710951424623039,
+      9.696451854927924,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.472270673671475,
+      1.0,
+      1.0,
+      0.6931471805599453,
+      0.009009069942365944,
+      0.11355282972766215,
+      0.4054651081081647,
+      0.5655041534081022,
+      0.40434617830612474,
+      0.008796805153032432
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [
+          "device_pair_review"
+        ],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": true,
+      "review": true,
+      "anchors": {
+        "time": false,
+        "device": true,
+        "altitude": false
+      },
+      "altitude_observations": {},
+      "altitude_reference_observations": {}
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [
+        "device_pair_review"
+      ],
+      "timestamp_deltas_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": null,
+      "exif_identity": {
+        "Make": "canon",
+        "Model": "lenovo p70-a",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "global",
+      "per_field_profile": {
+        "aspect_ratio": "global",
+        "iso": "global",
+        "exposure_time": "global",
+        "f_number": "global",
+        "focal_length": "global",
+        "gps_altitude": "global",
+        "exposure_iso_normalized": "global"
+      },
+      "profile_families": 155,
+      "observed_makes_for_model": {
+        "lenovo": 10
+      },
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.6931471805599453,
+        "iso": 0.009009069942365944,
+        "exposure_time": 0.11355282972766215,
+        "f_number": 0.4054651081081647,
+        "focal_length": 0.5655041534081022,
+        "gps_altitude": null,
+        "exposure_iso_normalized": 0.008796805153032432
+      }
+    }
+  },
+  "source_evidence": {
+    "engineered": {
+      "file_size": 3147631,
+      "image_width": 4784,
+      "image_height": 2704,
+      "orientation": 1,
+      "color_space": 1,
+      "aspect_ratio": 1.7692307692307692,
+      "megapixels": 12.935936,
+      "bytes_per_pixel": 0.2433245649947557,
+      "lens_make": null,
+      "lens_model": null,
+      "focal_length": 3.5,
+      "focal_length_35mm": null,
+      "iso": 99,
+      "exposure_time": 0.004821,
+      "f_number": 2,
+      "exposure_compensation": 0,
+      "flash": 0,
+      "white_balance": 0,
+      "metering_mode": 2,
+      "exposure_program": 0,
+      "exposure_value": 9.696451854927924,
+      "device_model_frequency": [
+        "lenovo",
+        "lenovo p70-a"
+      ],
+      "has_timezone": 0,
+      "capture_create_diff": 0.0,
+      "capture_modify_diff": 0.0,
+      "has_subseconds": 1,
+      "gps_capture_diff": null,
+      "gps_valid": null,
+      "gps_altitude": null,
+      "gps_direction": null,
+      "gps_position_error": null,
+      "has_gps": 0,
+      "has_software": 1,
+      "software_frequency": "mediatek camera application",
+      "has_xmp_history": 0,
+      "metadata_count": 42,
+      "exif_tag_count": 42,
+      "gps_tag_count": 0,
+      "xmp_tag_count": 0,
+      "iptc_tag_count": 0,
+      "makernotes_tag_count": 0,
+      "missing_metadata_ratio": 0.4878048780487805,
+      "has_makernotes": 0,
+      "has_camera_model": 1,
+      "has_capture_time": 1,
+      "has_create_time": 1,
+      "has_modify_time": 1,
+      "timestamp_valid": 1,
+      "has_coordinates": 0,
+      "gps_time_available": 0,
+      "has_creator_tool": 0,
+      "has_xmp": 0,
+      "exposure_iso_normalized": 9.710951424623039,
+      "capture_create_abs_log": 0.0,
+      "capture_modify_abs_log": 0.0,
+      "gps_capture_abs_log": null,
+      "_make": "lenovo",
+      "_model": "lenovo p70-a",
+      "create_precedes_capture": 0,
+      "modify_precedes_capture": 0,
+      "gps_pair_complete": null,
+      "gps_altitude_valid": null,
+      "gps_timestamp_valid": null,
+      "iso_valid": 1,
+      "exposure_time_valid": 1,
+      "aperture_valid": 1,
+      "focal_length_valid": 1,
+      "orientation_valid": 1,
+      "device_cross_container_conflict": null,
+      "software_cross_container_conflict": null,
+      "time_capture_create": 0.0,
+      "time_capture_modify": 0.0,
+      "time_create_modify": 0.0,
+      "time_invalid_count": 0,
+      "time_container_conflicts": null,
+      "time_gps_utc": null,
+      "gps_coordinates_invalid": 0,
+      "gps_incomplete": 0,
+      "gps_altitude_invalid": 0,
+      "gps_signed_altitude_log": null,
+      "_lens": "",
+      "device_observed_conflict": null,
+      "device_model_make_conflict": 0,
+      "device_profile_backoff": 0,
+      "v31_profile_aspect_ratio": 0.0,
+      "v31_profile_iso": 0.13353139262452263,
+      "v31_profile_exposure_time": 0.5877866649021191,
+      "v31_profile_f_number": 0.0,
+      "v31_profile_focal_length": 0.0,
+      "v31_profile_gps_altitude": null,
+      "v31_profile_exposure_iso_normalized": 0.4686581164608306,
+      "absent_gps_altitude_valid": 1,
+      "absent_has_coordinates": 0,
+      "absent_exposure_iso_normalized": 0,
+      "absent_exposure_value": 0,
+      "absent_orientation_valid": 0,
+      "absent_time_capture_create": 0,
+      "absent_time_capture_modify": 0,
+      "absent_time_create_modify": 0,
+      "absent_time_invalid_count": 0,
+      "absent_time_container_conflicts": 1,
+      "absent_time_gps_utc": 1,
+      "absent_gps_coordinates_invalid": 0,
+      "absent_gps_incomplete": 0,
+      "absent_gps_altitude_invalid": 0,
+      "absent_gps_signed_altitude_log": 1,
+      "absent_device_observed_conflict": 1,
+      "absent_device_model_make_conflict": 0,
+      "absent_device_profile_backoff": 0,
+      "absent_v31_profile_aspect_ratio": 0,
+      "absent_v31_profile_iso": 0,
+      "absent_v31_profile_exposure_time": 0,
+      "absent_v31_profile_f_number": 0,
+      "absent_v31_profile_focal_length": 0,
+      "absent_v31_profile_gps_altitude": 1,
+      "absent_v31_profile_exposure_iso_normalized": 0
+    },
+    "vector": [
+      1.0,
+      0.0,
+      9.710951424623039,
+      9.696451854927924,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.472270673671475,
+      0.0,
+      0.0,
+      0.0,
+      0.13353139262452263,
+      0.5877866649021191,
+      0.0,
+      0.0,
+      0.40434617830612474,
+      0.4686581164608306
+    ],
+    "rules": {
+      "categories": {
+        "invalid": [],
+        "contradiction": [],
+        "missing": [],
+        "rare": [],
+        "processing": []
+      },
+      "structural": false,
+      "corroborated": false,
+      "review": false,
+      "anchors": {
+        "time": false,
+        "device": false,
+        "altitude": false
+      },
+      "altitude_observations": {},
+      "altitude_reference_observations": {}
+    },
+    "profile_evidence": {
+      "hard": [],
+      "contextual": [],
+      "timestamp_deltas_seconds": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "utc_gps_delta_seconds": null,
+      "cross_container_time_seconds": [
+        null,
+        null,
+        null
+      ],
+      "signed_altitude_m": null,
+      "exif_identity": {
+        "Make": "lenovo",
+        "Model": "lenovo p70-a",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "xmp_identity": {
+        "Make": "",
+        "Model": "",
+        "LensMake": "",
+        "LensModel": ""
+      },
+      "identity_cross_container_differences": [],
+      "altitude_reference_missing": false,
+      "profile_level": "model",
+      "per_field_profile": {
+        "aspect_ratio": "model",
+        "iso": "model",
+        "exposure_time": "model",
+        "f_number": "model",
+        "focal_length": "model",
+        "gps_altitude": "global",
+        "exposure_iso_normalized": "model"
+      },
+      "profile_families": 10,
+      "observed_makes_for_model": {
+        "lenovo": 10
+      },
+      "observed_lens_families": 0,
+      "global_deviations": {
+        "aspect_ratio": 0.6931471805599453,
+        "iso": 0.009009069942365944,
+        "exposure_time": 0.11355282972766215,
+        "f_number": 0.4054651081081647,
+        "focal_length": 0.5655041534081022,
+        "gps_altitude": null,
+        "exposure_iso_normalized": 0.008796805153032432
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "commit": "e5782941c83431c9116cc38a3b17e70384ea17fc",
+  "git_clean": true,
+  "python": "3.14.3",
+  "exiftool": "13.68",
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "cores": 8,
+    "threads": 12,
+    "ram_bytes": 16837152768,
+    "os": "Microsoft Windows 11 Home Single Language",
+    "build": "26300",
+    "architecture": "64-bit"
+  },
+  "datetime": "2026-12-16T22:24:25.805462+07:00",
+  "configuration": "V3.1-FP",
+  "threshold": 0.5460054696191579,
+  "profile_transformation": "mad",
+  "features": [
+    "gps_altitude_valid",
+    "has_coordinates",
+    "exposure_iso_normalized",
+    "exposure_value",
+    "orientation_valid",
+    "time_capture_create",
+    "time_capture_modify",
+    "time_create_modify",
+    "time_invalid_count",
+    "gps_coordinates_invalid",
+    "gps_incomplete",
+    "gps_altitude_invalid",
+    "gps_signed_altitude_log",
+    "device_model_make_conflict",
+    "device_profile_backoff",
+    "v31_profile_aspect_ratio",
+    "v31_profile_iso",
+    "v31_profile_exposure_time",
+    "v31_profile_f_number",
+    "v31_profile_focal_length",
+    "v31_profile_gps_altitude",
+    "v31_profile_exposure_iso_normalized"
+  ]
+}

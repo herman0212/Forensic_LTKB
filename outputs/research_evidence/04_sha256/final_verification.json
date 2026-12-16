@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checked_images": 67,
+  "protected": {
+    "IF-V3.1.joblib": "1add868a23a93a7e6698cb989230f2b630fefaaecef72da2926e86bca674ec15",
+    "IF-V3.1.json": "f4e793a2dd8b3681a1f808361044d34b169b4572211512c61550577c5708e2c2",
+    "features.json": "f7d9f5ba27a387cf42ace98ae75846b162ef9277cd2ccf6686c29cbe9a4437b1",
+    "freeze.json": "bd3c388bb2638fa5a414fae668b6fe692240a99a58b4ecfc85ad787cafa3b3e7",
+    "fp_policy.json": "2e813a7f74fcd71fc3bd3806226e2a085e44849e680c5e8fd2ba88a3560a2977",
+    "v3_1_fp.py": "703e5212a875520279d67f7a0c7758d46910642c3f758d8cd85fd1a674150553",
+    "v3_1.py": "2daf714469ebc6298d2376d843c199dc1107b75df16011560804329a6b3f8178",
+    "independent_manifest.json": "ca7dd25c07e8b8177dada9318679ba38dd7427f024fa99b261ed93a3c1d889ad",
+    "independent_freeze.json": "47ea2bb613653148e9c7b95d7f4c9cacfb8df036c242f42d6d6b113b3287104c"
+  }
+}

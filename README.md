@@ -103,6 +103,12 @@ Kết quả V3.1-FP kết hợp trên **60 JPEG thuộc 20 họ ảnh VISION đ�
 
 ROC-AUC 0,8856 được tính trên thứ hạng kết hợp. Luật đưa các trường hợp có quyết định cố định lên đầu hoặc xuống cuối thứ hạng, còn các trường hợp phụ thuộc mô hình được xếp theo điểm Isolation Forest. [Phương pháp thực nghiệm](docs/EXPERIMENTS.md) · [Chỉ số đã niêm phong](config/experiments.json)
 
+## Hồ sơ thực nghiệm
+
+Hồ sơ V3.1-FP gồm Chương 3, bảng kết quả từng ảnh, ảnh chụp giao diện và biên nhận phát lại 60 JPEG. Gói có metadata VISION, gồm tọa độ GPS khi ảnh ghi nhận trường này.
+
+[Báo cáo nghiệm thu](outputs/research_evidence/FINAL_EXPERIMENT_REPORT.md) · [Danh mục minh chứng](outputs/research_evidence/EVIDENCE_INDEX.md) · [Chương 3 PDF](outputs/research_evidence/report/Chuong_3_Thuc_nghiem.pdf) · [Manifest SHA-256](outputs/research_evidence/manifest_sha256.json)
+
 ## Cấu trúc thư mục
 
 ~~~text
