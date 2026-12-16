@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtGui import QColor, QFont, QFontDatabase, QPixmap
+from PySide6.QtGui import QColor, QFont, QFontDatabase, QPalette, QPixmap
 from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QHBoxLayout, QHeaderView,
                                QLabel, QLineEdit, QListWidget, QMainWindow, QPushButton, QProgressBar, QSplitter,
                                QStackedWidget, QTabWidget, QTableWidget, QTableWidgetItem, QTextBrowser,
@@ -18,7 +18,8 @@ from main import ROOT, analyze_images, conclusion, export_json, export_pdf
 
 STYLE = '''
 QWidget { font-family: Arial; font-size: 13px; }
-QMainWindow, QWidget#root { background: #f1f5f9; color: #142739; }
+QMainWindow, QWidget#root { background: palette(window); }
+QLabel { color: palette(window-text); }
 QLabel#brand { color:#0c3956; font-size: 29px; font-weight: 700; }
 QLabel#subtitle { color:#4e657a; font-size: 13px; padding:0 0 8px; }
 QLabel#status { color:#264a5c; padding:10px 12px; background:#e0eef0; border-radius:6px; }
@@ -26,15 +27,28 @@ QLabel#preview { background:#102630; color:#d3e3ea; border-radius:8px; }
 QPushButton { background:#ffffff; color:#14435d; padding:8px 12px; border:1px solid #bdcbd5; border-radius:5px; }
 QPushButton:hover { background:#ddedf0; }
 QPushButton#primary { background:#155e69; color:#ffffff; border:1px solid #155e69; font-weight:600; }
-QPushButton:disabled { color:#80909b; background:#e5ebef; border-color:#d3dee4; }
+QPushButton:disabled { color:#526577; background:#e5ebef; border-color:#d3dee4; }
 QTabWidget::pane { background:#ffffff; border:1px solid #c9d7e1; border-radius:6px; }
 QTabBar::tab { padding:10px 18px; background:#e2eaf1; color:#33556a; margin-right:3px; }
 QTabBar::tab:selected { background:#155e69; color:white; }
 QHeaderView::section { background:#e7eff5; color:#18465b; padding:6px; border:none; font-weight:600; }
-QListWidget, QTableWidget, QTextBrowser, QLineEdit, QComboBox { background:#ffffff; border:1px solid #cbd9e1; }
-QTableWidget { gridline-color:#e4eef3; alternate-background-color:#f4f8fa; }
+QListWidget, QTableWidget, QTextBrowser, QLineEdit, QComboBox, QComboBox QAbstractItemView {
+    background: palette(base);
+    color: palette(text);
+    selection-background-color: palette(highlight);
+    selection-color: palette(highlighted-text);
+    border:1px solid #cbd9e1;
+}
+QTableWidget { gridline-color:#e4eef3; alternate-background-color:palette(alternate-base); }
 QLineEdit, QComboBox { padding:5px; }
-QProgressBar { border:1px solid #c7d6de; border-radius:4px; background:#edf3f6; text-align:center; }
+QProgressBar {
+    border:1px solid #c7d6de;
+    border-radius:4px;
+    background:#edf3f6;
+    color:palette(window-text);
+    text-align:center;
+}
+QToolTip { background:#ffffff; color:#142739; border:1px solid #cbd9e1; }
 QProgressBar::chunk { background:#4da89a; }
 '''
 
@@ -396,6 +410,42 @@ class MainWindow(QMainWindow):
                 self.status.setText(f'Không xuất được báo cáo: {str(error)}')
 
 
+def setup_appearance(app):
+    app.styleHints().setColorScheme(Qt.ColorScheme.Light)
+    app.setStyle('Fusion')
+
+    role = QPalette.ColorRole
+    palette = QPalette()
+    colors = {
+        role.Window: '#f1f5f9',
+        role.WindowText: '#142739',
+        role.Base: '#ffffff',
+        role.AlternateBase: '#f4f8fa',
+        role.Text: '#142739',
+        role.Button: '#ffffff',
+        role.ButtonText: '#14435d',
+        role.Highlight: '#155e69',
+        role.HighlightedText: '#ffffff',
+        role.PlaceholderText: '#526577',
+        role.ToolTipBase: '#ffffff',
+        role.ToolTipText: '#142739',
+        role.Link: '#155e69',
+        role.LinkVisited: '#654786',
+        role.Accent: '#155e69',
+        role.Light: '#ffffff',
+        role.Midlight: '#e7eff5',
+        role.Mid: '#cbd9e1',
+        role.Dark: '#526577',
+        role.Shadow: '#142739',
+        role.BrightText: '#ffffff',
+    }
+    for color_role, color in colors.items():
+        palette.setColor(color_role, QColor(color))
+    for color_role in (role.WindowText, role.Text, role.ButtonText):
+        palette.setColor(QPalette.ColorGroup.Disabled, color_role, QColor('#526577'))
+    app.setPalette(palette)
+
+
 def setup_font(app):
     fonts = Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts'
     family = None
@@ -409,6 +459,7 @@ def setup_font(app):
 
 def run_gui():
     app = QApplication.instance() or QApplication(sys.argv[:1])
+    setup_appearance(app)
     setup_font(app)
     window = MainWindow()
     window.show()

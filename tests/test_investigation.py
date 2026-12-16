@@ -138,10 +138,24 @@ def test_report_exports_json_pdf(tmp_path):
 def test_gui_thread_real_image():
     os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
     from PySide6.QtCore import QEventLoop, QTimer
+    from PySide6.QtGui import QPalette
     from PySide6.QtWidgets import QApplication
     from gui import main_window
     app = QApplication.instance() or QApplication([])
+    main_window.setup_appearance(app)
     window = main_window.MainWindow()
+    window.show()
+    app.processEvents()
+    role = QPalette.ColorRole
+    assert window.summary.palette().color(role.WindowText).name() == '#142739'
+    assert window.score_label.palette().color(role.WindowText).name() == '#142739'
+    for widget in (window.queue, window.meta_table, window.raw_json, window.search,
+                   window.groups, window.groups.view(), window.feature_table, window.rule_table, window.integrity):
+        palette = widget.palette()
+        assert palette.color(role.Base).name() == '#ffffff'
+        assert palette.color(role.Text).name() == '#142739'
+        assert palette.color(role.Highlight).name() == '#155e69'
+        assert palette.color(role.HighlightedText).name() == '#ffffff'
     window.set_files([FIXTURE])
     window.start_analysis()
     loop, timer = QEventLoop(), QTimer()
