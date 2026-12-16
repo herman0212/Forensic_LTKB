@@ -5,7 +5,7 @@ from pathlib import Path
 from core.isolation_forest import MODEL_ROOT, load_model, predict_anomaly
 from core.sha256 import sha256_file
 from forensic_support.v3_1 import signals, transform
-from forensic_support.v3_1_fp import alert_level, decision
+from forensic_support.v3_1_fp import alert_level, classify, decision
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / 'config/fp_policy.json'
@@ -57,7 +57,6 @@ def load_fp():
 
 def evaluate_fp(bundle, metadata):
     features, observed = transform(*signals(metadata), bundle['reference_v31'], bundle['transformation'])
-    from forensic_support.v3_1_fp import classify
     evidence = classify(metadata, observed)
     seal = bundle['fp_seal']
     model = predict_anomaly(bundle, features)

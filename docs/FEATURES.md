@@ -2,19 +2,6 @@
 
 Các cột được đọc từ bộ tiền xử lý trong mô hình đã niêm phong. Thứ tự dưới đây là thứ tự đưa vào Isolation Forest.
 
-## IF-V2 · 10 cột
-
-1. `exposure_iso_normalized`
-2. `exposure_iso_normalized__missing`
-3. `exposure_value`
-4. `exposure_value__missing`
-5. `iso`
-6. `f_number`
-7. `f_number__missing`
-8. `exposure_time`
-9. `gps_altitude`
-10. `gps_altitude__missing`
-
 ## V3.1-FP · 22 cột
 
 1. `gps_altitude_valid`

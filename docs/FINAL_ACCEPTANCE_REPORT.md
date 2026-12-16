@@ -1,22 +1,18 @@
-# Biên bản nghiệm thu Forensic_LTKB
+﻿# Biên bản nghiệm thu Forensic_LTKB
 
-| Tiêu chí | Trạng thái |
+Demo sử dụng V3.1-FP qua `run.bat`. Isolation Forest nhận đúng 22 cột theo thứ tự đã niêm phong và dùng ngưỡng 0,5460054696191579. Quyết định sàng lọc kết hợp điểm Isolation Forest và luật nhất quán metadata. Giao diện gồm năm tab và hỗ trợ phân tích theo lô.
+
+| Hạng mục | Kết quả |
 | --- | --- |
-| DEVELOPMENT_STATUS | COMPLETED |
-| MODEL_OPTIMIZATION | FROZEN |
-| CODE_CLEANUP | COMPLETED |
-| README_STATUS | COMPLETED |
-| SOFTWARE_ACCEPTANCE | PASS |
-| DATA_INTEGRITY | PASS |
-| DEMO_STATUS | READY |
-| SCIENTIFIC_LIMITATIONS | DOCUMENTED |
+| Kiểm thử vận hành | 37/37 pytest đạt |
+| Giao diện PySide6 | Mở bằng `run.bat` ở chế độ offscreen. Phân tích 7 ảnh VISION và xác minh SHA-256 từng ảnh |
+| Báo cáo | Xuất JSON, kiểm tra nội dung và mở lại đủ 16 trang PDF |
+| Phát lại kiểm thử độc lập | Khớp nhãn, điểm, quyết định và SHA-256 trên 60/60 ảnh |
+| Phát lại hồi quy | Khớp nhãn, điểm, quyết định và SHA-256 trên 100/100 ảnh |
+| Lưu trữ nghiên cứu | 3.437 tệp được đối chiếu SHA-256 tại `D:\Forensic_LTKB_Archive` |
 
-- Điểm vào duy nhất là run.bat và main.py. IF-V2 là mặc định. V3.1-FP dùng chung cửa sổ, đường phân tích và bộ xuất.
-- GUI mở bằng run.bat trong chế độ offscreen. Năm tab hiển thị được. Sáu lượt phân tích gồm một ảnh tham chiếu, một ảnh can thiệp và một ảnh xử lý hợp pháp cho mỗi cấu hình. Tất cả khớp SHA-256. Các nút GUI xuất JSON và PDF cho đủ ba ảnh.
-- Phát lại 60 ảnh độc lập và 100 ảnh hồi quy V3.1-FP. Phát lại 96 ảnh Test của IF-V2. Điểm và quyết định khớp hồ sơ đã lưu với dung sai điểm 10⁻¹².
-- Kiểm tra 145 tệp niêm phong, 56 tệp mã nguồn V3 và biên nhận lưu trữ V3.1. Bản mã nguồn trước chuẩn hóa được bảo toàn bằng tag before-final-demo-20261216. Các artifact nghiên cứu giữ đường dẫn lịch sử.
-- Pytest đạt 77/77. Kiểm chứng cài đặt dùng mã nguồn ở cây sạch, môi trường ảo mới, ExifTool 13.68 và gói riêng chứa hai mô hình. Hai cấu hình chạy trên cùng một JPEG kiểm thử và cho báo cáo JSON có SHA-256 khớp.
+Sai số tuyệt đối cho phép khi đối chiếu điểm là 10⁻¹². Kiểm thử độc lập cho TP = 10, TN = 38, FP = 2, FN = 10, Recall 50% và FPR 5%. Tập hồi quy cho TP = 3, TN = 90, FP = 7 và FN = 0. Hồi quy kiểm tra ba lỗi đã biết. Cảnh báo metadata hỗ trợ sàng lọc chứng cứ và cần đối chiếu nguồn khác trước khi kết luận.
 
-Recall của V3.1-FP trên tập độc lập là 50%. Kết quả hồi quy ba ca dương chỉ đo các lỗi đã biết. SHA-256 xác nhận tính toàn vẹn byte của tệp. Các dấu hiệu metadata hỗ trợ sàng lọc và đối chiếu bằng chứng khác.
+Git tag `before-v31fp-only-20261216` xác định bản mã trước tinh gọn. Mô hình và ảnh VISION trong gói bàn giao được cung cấp riêng tại máy nghiệm thu.
 
-[Báo cáo thực nghiệm](EXPERIMENTS.md) · [Hướng dẫn trình diễn](DEMO_GUIDE.md) · [Bảng chỉ số](../config/experiments.json)
+[Thực nghiệm](EXPERIMENTS.md) · [Khôi phục và tái lập](REPRODUCIBILITY.md) · [Trình diễn](DEMO_GUIDE.md)

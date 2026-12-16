@@ -2,7 +2,7 @@
 
 ## Giới thiệu
 
-Forensic_LTKB hỗ trợ điều tra số trên ảnh JPEG. Ứng dụng đọc metadata gốc, kiểm chứng tính toàn vẹn của tệp trong lượt phân tích và sàng lọc các dấu hiệu khác thường. Hai cấu hình có trong cùng một giao diện. IF-V2 là mặc định. V3.1-FP là cấu hình kết hợp điểm Isolation Forest và luật metadata để trình diễn và nghiên cứu.
+Forensic_LTKB hỗ trợ điều tra số trên ảnh JPEG. Ứng dụng đọc metadata gốc, kiểm chứng tính toàn vẹn của tệp trong lượt phân tích và sàng lọc các dấu hiệu khác thường. Demo sử dụng V3.1-FP, kết hợp điểm Isolation Forest với luật metadata trong một quy trình thống nhất.
 
 ## Chức năng chính
 
@@ -47,7 +47,32 @@ Chọn JPEG → kiểm tra định dạng → SHA-256 trước → ExifTool → 
 
 Isolation Forest dựng các cây chia ngẫu nhiên trên dữ liệu Train. Điểm của chương trình là âm của `score_samples`. Điểm cao hơn thể hiện ảnh khác biệt hơn trong không gian đặc trưng. Hồ sơ tham chiếu V3.1-FP dùng cặp hãng–mẫu đủ số họ ảnh, đối chiếu với hồ sơ toàn cục khi cần và tiếp tục ghi nhận mâu thuẫn thiết bị.
 
-V3.1-FP giữ riêng kết quả IF và bằng chứng từ luật. Cấu hình phân cấp chọn trên Validation phát cảnh báo khi gặp lỗi cấu trúc, dấu hiệu có đủ căn cứ rà soát hoặc điểm IF vượt ngưỡng. Dữ liệu thiếu, giá trị hiếm và dấu hiệu xử lý có thể được ghi để đối chiếu. Ngưỡng V3.1-FP là **0,5460054696191579**, IF-V2 là **0,5827796555793067**. [Danh sách cột thực nhận](docs/FEATURES.md) · [Cấu hình V3.1-FP](config/fp_policy.json)
+V3.1-FP giữ riêng kết quả IF và bằng chứng từ luật. Cấu hình phân cấp chọn trên Validation phát cảnh báo khi gặp lỗi cấu trúc, dấu hiệu có đủ căn cứ rà soát hoặc điểm IF vượt ngưỡng. Dữ liệu thiếu, giá trị hiếm và dấu hiệu xử lý có thể được ghi để đối chiếu. Ngưỡng V3.1-FP là **0,5460054696191579**. [Danh sách cột thực nhận](docs/FEATURES.md) · [Cấu hình V3.1-FP](config/fp_policy.json)
+
+### 22 cột đưa vào mô hình
+
+1. `gps_altitude_valid`
+2. `has_coordinates`
+3. `exposure_iso_normalized`
+4. `exposure_value`
+5. `orientation_valid`
+6. `time_capture_create`
+7. `time_capture_modify`
+8. `time_create_modify`
+9. `time_invalid_count`
+10. `gps_coordinates_invalid`
+11. `gps_incomplete`
+12. `gps_altitude_invalid`
+13. `gps_signed_altitude_log`
+14. `device_model_make_conflict`
+15. `device_profile_backoff`
+16. `v31_profile_aspect_ratio`
+17. `v31_profile_iso`
+18. `v31_profile_exposure_time`
+19. `v31_profile_f_number`
+20. `v31_profile_focal_length`
+21. `v31_profile_gps_altitude`
+22. `v31_profile_exposure_iso_normalized`
 
 ## Bộ dữ liệu
 
@@ -57,7 +82,7 @@ Nghiên cứu dùng JPEG VISION của Shullani, Fontani, Iuliani, Al Shaya và P
 
 ## Kết quả thực nghiệm
 
-Hai bảng đo **V3.1-FP kết hợp**. Cột điểm của IF độc lập và kết quả IF-V2 là các kết quả khác.
+Hai bảng đo **V3.1-FP kết hợp** trên hai phép đánh giá riêng.
 
 ### Kiểm thử độc lập · 60 JPEG
 
@@ -94,11 +119,10 @@ Forensic_LTKB/
 ├── gui/                  Giao diện PySide6
 ├── forensic_support/     Adapter và các hàm hỗ trợ dùng lại
 ├── config/               Chính sách đã khóa và bảng số liệu tổng hợp
-├── scripts/ và tests/    Tái lập nghiên cứu và kiểm thử
+├── scripts/ và tests/    Phát lại kết quả và kiểm thử vận hành
 ├── docs/                 Tài liệu trình diễn, kiến trúc và nghiệm thu
 ├── tools/exiftool/       ExifTool và tài liệu cài
 ├── models/               Mô hình cục bộ, cấp qua gói chạy riêng
-├── dataset/              Dataset nghiên cứu cục bộ
 ├── demo_samples/         Ảnh trình diễn cục bộ
 ├── outputs/              Minh chứng và bộ hồ sơ nghiên cứu cục bộ
 └── requirements.txt, pytest.ini, setup.bat, run.bat, .gitignore
@@ -114,9 +138,9 @@ Forensic_LTKB/
    cd Forensic_LTKB
    ~~~
 
-3. Lấy `Forensic_LTKB-models.zip` và tệp `.sha256` từ thư mục `outputs/final_demo/` của bản bàn giao cục bộ, rồi chép sang máy trình diễn. Đối chiếu `Get-FileHash .\Forensic_LTKB-models.zip` với giá trị `7b28492be0e70aafc06215469bd1a84b84a46fdffcb9df62df3fe5ee4a07054e` và giải nén vào thư mục gốc của bản clone. Gói chứa `models/v2/IF-V2.joblib`, `models/v3_1/IF-V3.1.joblib` và hai biên nhận đi kèm. Kho GitHub lưu mã nguồn. Gói mô hình được bàn giao riêng để dùng lại đúng các mô hình đã kiểm chứng.
+3. Lấy `Forensic_LTKB-V3.1-FP-model.zip` cùng tệp `.sha256` từ `outputs/final_demo/` của bản bàn giao. Đối chiếu SHA-256 `4c3db1d1443c20dc4c346a8dd6ff30b1ec5a03ee6b9cd6e8939eb7d1a70e18c4`, rồi giải nén vào thư mục gốc của bản clone. Gói chứa mô hình V3.1 đã huấn luyện và biên nhận. Kho GitHub cung cấp mã nguồn.
 4. Đặt ExifTool Windows x64 13.68 vào `tools/exiftool/`, gồm `exiftool.exe` và thư mục `exiftool_files` ở cạnh nhau. Có thể dùng ExifTool trên PATH. [Hướng dẫn và SHA-256 của ExifTool](tools/exiftool/README.md)
-5. Chạy `setup.bat` để tạo `.venv`, cài phụ thuộc và kiểm tra hai mô hình. Chạy `run.bat` để mở giao diện. Một JPEG có sẵn hoặc fixture `tests/fixtures/minimal.jpg` đủ để thử luồng phân tích. Ảnh trong `demo_samples/` thuộc bộ hồ sơ trình diễn cục bộ.
+5. Chạy `setup.bat` để tạo `.venv`, cài phụ thuộc và kiểm tra mô hình V3.1-FP. Chạy `run.bat` để mở giao diện. Một JPEG có sẵn hoặc fixture `tests/fixtures/minimal.jpg` đủ để thử luồng phân tích. Ảnh trong `demo_samples/` thuộc bộ hồ sơ trình diễn cục bộ.
 
 ~~~powershell
 .\setup.bat
@@ -126,14 +150,14 @@ Forensic_LTKB/
 
 ## Sử dụng
 
-1. Chọn JPEG và cấu hình **IF-V2** hoặc **V3.1-FP**.
+1. Chọn một hoặc nhiều JPEG.
 2. Chọn **Phân tích**. Xem thông tin thiết bị, thời gian và GPS ở **Tổng quan**.
 3. Dùng **Metadata** để lọc theo nhóm hoặc xem JSON gốc. Xem SHA-256 trong **Tính toàn vẹn**.
 4. Mở **Dấu hiệu bất thường** để xem điểm, ngưỡng, đặc trưng và luật. Kết luận là **Không phát hiện dấu hiệu bất thường**, **Phát hiện dấu hiệu bất thường**, hoặc **Cần kiểm tra bổ sung**.
 5. Dùng **Xuất JSON** hoặc **Xuất PDF**. Báo cáo xuất từ ảnh có GPS có thể chứa tọa độ.
 
 ~~~powershell
-.\run.bat .\tests\fixtures\minimal.jpg --model V3.1-FP --json .\outputs\demo.json
+.\run.bat .\tests\fixtures\minimal.jpg --json .\outputs\demo.json
 ~~~
 
 ![Tab Thực nghiệm trong giao diện Forensic_LTKB](docs/demo.png)
@@ -146,7 +170,7 @@ Forensic_LTKB/
 .\.venv\Scripts\python.exe -m pytest -ra -p no:cacheprovider
 ~~~
 
-Bộ kiểm thử nghiệm thu có **77 ca**. Kiểm tra tính toàn vẹn dùng SHA-256 ảnh trước và sau, kiểm tra mã băm của mô hình và luật, bắt lỗi khi xuất đè lên ảnh nguồn, và phát lại điểm cùng quyết định trên các manifest đã niêm phong. [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
+Bộ kiểm thử vận hành chạy bằng pytest. Kiểm tra tính toàn vẹn dùng SHA-256 ảnh trước và sau, kiểm tra mã băm của mô hình và luật, bắt lỗi khi xuất đè lên ảnh nguồn, và phát lại điểm cùng quyết định trên các manifest đã niêm phong. [Cách phát lại từ kho nghiên cứu](docs/REPRODUCIBILITY.md) [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
 
 ## Hạn chế
 

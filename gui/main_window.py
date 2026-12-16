@@ -13,8 +13,8 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QHBoxLayout
                                QVBoxLayout, QWidget)
 
 from core.exiftool import field
-from forensic_support.demo_profile import LEVELS, policy_notes
-from main import ROOT, active_model, analyze_images, conclusion, export_json, export_pdf
+from forensic_support.demo_profile import LEVELS, load_fp, policy_notes
+from main import ROOT, analyze_images, conclusion, export_json, export_pdf
 
 STYLE = '''
 QWidget { font-family: Arial; font-size: 13px; }
@@ -44,15 +44,14 @@ class AnalysisThread(QThread):
     result = Signal(object)
     failed = Signal(str)
 
-    def __init__(self, files, model_name, parent=None):
+    def __init__(self, files, parent=None):
         super().__init__(parent)
         self.files = files
-        self.model_name = model_name
 
     def run(self):
         try:
             try:
-                bundle = active_model(self.model_name)
+                bundle = load_fp()
             except (ValueError, OSError, KeyError):
                 bundle = None
             self.result.emit(analyze_images(self.files, bundle, progress=self.changed.emit))
@@ -128,10 +127,7 @@ class MainWindow(QMainWindow):
         self.run_button.setObjectName('primary')
         self.run_button.setEnabled(False)
         self.run_button.clicked.connect(self.start_analysis)
-        self.model_select = QComboBox()
-        self.model_select.addItem('IF-V2 · mặc định', 'IF-V2')
-        self.model_select.addItem('V3.1-FP · kết hợp', 'V3.1-FP')
-        for button in (self.pick, self.run_button, QLabel('Cấu hình'), self.model_select):
+        for button in (self.pick, self.run_button):
             bar.addWidget(button)
         bar.addStretch(1)
         self.json_button = QPushButton('Xuất JSON')
@@ -262,7 +258,7 @@ class MainWindow(QMainWindow):
         self.pdf_button.setEnabled(False)
         self.status.setText('Đang kiểm tra JPEG, đọc metadata và đối chiếu SHA-256…')
         self.progress.setValue(0)
-        self.worker = AnalysisThread(self.files, self.model_select.currentData(), self)
+        self.worker = AnalysisThread(self.files, self)
         self.worker.changed.connect(lambda value, total: self.progress.setValue(value))
         self.worker.result.connect(self.receive)
         self.worker.failed.connect(self.status.setText)
@@ -352,12 +348,7 @@ class MainWindow(QMainWindow):
         self.canvas.draw_idle()
         populate(self.feature_table, [(item['name'], item['value'], item['reference'])
                                       for item in model['features']] if model else [])
-        state = {'valid': 'Hợp lệ', 'missing': 'Thiếu dữ liệu', 'insufficient': 'Chưa đủ căn cứ', 'conflict': 'Mâu thuẫn'}
-        if model and 'rule_evidence' in model:
-            rules = [(code, 'V3.1-FP', category, explanation) for code, category, explanation in policy_notes(model)]
-        else:
-            rules = [(rule['code'], rule['group'], state[rule['status']], rule['explanation'])
-                     for rule in row['rules']]
+        rules = [(code, 'V3.1-FP', category, explanation) for code, category, explanation in policy_notes(model)]
         populate(self.rule_table, rules)
         populate(self.integrity, [('SHA-256 trước', row['sha256_before']), ('SHA-256 sau', row['sha256_after']),
                                   ('Đối chiếu', row['integrity']), ('Thời điểm', row['time']),

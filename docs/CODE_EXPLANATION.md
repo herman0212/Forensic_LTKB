@@ -5,6 +5,6 @@
 - Adapter tái sử dụng hàm đặc trưng, phân loại luật và quyết định V3.1-FP. Nếu mã băm mô hình hoặc mã luật sai, adapter dừng nạp.
 - Module hỗ trợ giữ các hàm nhỏ cho kiểm tra định dạng, đọc ExifTool, quan hệ dữ liệu và đặc trưng. Điều này cho phép cả ứng dụng và nghiên cứu dùng lại cùng cách đọc ảnh.
 
-Mã nghiên cứu đã niêm phong có thể chạy từ tag before-final-demo-20261216 với các hiện vật nghiên cứu cục bộ tương ứng. Dùng worktree riêng nếu cần chạy lại các thủ tục đối chiếu phiên bản cũ.
+Mã nghiên cứu đã niêm phong có thể chạy từ tag before-v31fp-only-20261216 với các hiện vật nghiên cứu cục bộ tương ứng. Dùng worktree riêng nếu cần chạy lại các thủ tục đối chiếu phiên bản cũ.
 
 [Kiến trúc](ARCHITECTURE.md) · [Đặc trưng](FEATURES.md)

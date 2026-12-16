@@ -7,7 +7,7 @@
 | core/exiftool.py | Kiểm tra JPEG, trích xuất theo lô và luật metadata cơ sở |
 | core/isolation_forest.py | Hồ sơ, tiền xử lý và chấm Isolation Forest |
 | forensic_support/demo_profile.py | Kiểm tra niêm phong và chuyển kết quả V3.1-FP sang định dạng báo cáo chung |
-| gui/main_window.py | Chọn cấu hình, luồng phân tích nền, năm tab và nút xuất |
+| gui/main_window.py | Luồng phân tích nền, năm tab và nút xuất |
 | config/ | Chính sách niêm phong và chỉ số đã tổng hợp từ hai tập đánh giá |
 | scripts/ | Chuẩn bị dữ liệu, huấn luyện và đánh giá phục vụ tái lập kết quả |
 

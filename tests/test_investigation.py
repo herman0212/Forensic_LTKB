@@ -9,6 +9,7 @@ from core import isolation_forest as isolation
 from core.exiftool import check_metadata_consistency
 from core.sha256 import sha256_file, verify_integrity
 from main import analyze_images, export_json, export_pdf
+from forensic_support.demo_profile import load_fp
 
 FIXTURE = Path(__file__).parent / 'fixtures/minimal.jpg'
 
@@ -81,12 +82,12 @@ def test_model_round_trip_is_trusted_and_reproducible(bundle, tmp_path, monkeypa
         isolation.load_model(model)
 
 
-def test_analysis_batch_with_unicode_and_formats(tmp_path, bundle):
+def test_analysis_batch_with_unicode_and_formats(tmp_path):
     good = tmp_path / 'ảnh đầu vào.jpg'
     invalid = tmp_path / 'ảnh lỗi.jpg'
     shutil.copyfile(FIXTURE, good)
     invalid.write_bytes(b'not jpeg')
-    output = analyze_images([good, invalid], bundle)
+    output = analyze_images([good, invalid], load_fp())
     ok, bad = output['results']
     assert ok['status'] == 'success' and ok['sha256_before'] == ok['sha256_after']
     assert bad['format'] == 'INVALID' and bad['status'] == 'error'
@@ -103,7 +104,7 @@ def test_missing_model_and_exiftool_still_measure_integrity(tmp_path):
     assert any('ExifTool' in warning for warning in row['errors'])
 
 
-def test_changed_copy_detected_after_reader_exception(tmp_path, bundle, monkeypatch):
+def test_changed_copy_detected_after_reader_exception(tmp_path, monkeypatch):
     import main
     image = tmp_path / 'copy.jpg'
     shutil.copyfile(FIXTURE, image)
@@ -112,14 +113,14 @@ def test_changed_copy_detected_after_reader_exception(tmp_path, bundle, monkeypa
             stream.write(b'x')
         raise ValueError('test after source mutation')
     monkeypatch.setattr(main, 'extract_metadata_batch', mutate)
-    result = analyze_images([image], bundle)['results'][0]
+    result = analyze_images([image], load_fp())['results'][0]
     assert result['integrity'] == 'FAIL' and result['status'] == 'error'
 
 
-def test_report_exports_json_pdf(tmp_path, bundle):
+def test_report_exports_json_pdf(tmp_path):
     import json
     from pypdf import PdfReader
-    result = analyze_images([FIXTURE], bundle)
+    result = analyze_images([FIXTURE], load_fp())
     j, p = tmp_path / 'report.json', tmp_path / 'report.pdf'
     export_json(j, result)
     export_pdf(p, result)
@@ -127,13 +128,12 @@ def test_report_exports_json_pdf(tmp_path, bundle):
     assert 'tính toàn vẹn' in PdfReader(p).pages[0].extract_text().casefold()
 
 
-def test_gui_thread_real_image(bundle, monkeypatch):
+def test_gui_thread_real_image():
     os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
     from PySide6.QtCore import QEventLoop, QTimer
     from PySide6.QtWidgets import QApplication
     from gui import main_window
     app = QApplication.instance() or QApplication([])
-    monkeypatch.setattr(main_window, 'active_model', lambda _: bundle)
     window = main_window.MainWindow()
     window.set_files([FIXTURE])
     window.start_analysis()
