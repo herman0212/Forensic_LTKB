@@ -7,13 +7,14 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QFont, QFontDatabase, QPixmap
-from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QFormLayout, QHBoxLayout, QHeaderView,
+from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QHBoxLayout, QHeaderView,
                                QLabel, QLineEdit, QListWidget, QMainWindow, QPushButton, QProgressBar, QSplitter,
                                QStackedWidget, QTabWidget, QTableWidget, QTableWidgetItem, QTextBrowser,
                                QVBoxLayout, QWidget)
 
-from main import (EVIDENCE, V2_EVIDENCE, V3_EVIDENCE, active_model, analyze_images,
-                  conclusion, export_json, export_pdf, v2_available, v3_available)
+from core.exiftool import field
+from forensic_support.demo_profile import LEVELS, policy_notes
+from main import ROOT, active_model, analyze_images, conclusion, export_json, export_pdf
 
 STYLE = '''
 QWidget { font-family: Arial; font-size: 13px; }
@@ -128,13 +129,8 @@ class MainWindow(QMainWindow):
         self.run_button.setEnabled(False)
         self.run_button.clicked.connect(self.start_analysis)
         self.model_select = QComboBox()
-        if v2_available():
-            self.model_select.addItem('IF-V2 · ngưỡng Validation', 'IF-V2')
-        if v3_available():
-            self.model_select.addItem('IF-V3 · thực nghiệm', 'IF-V3')
-        self.model_select.addItem('V1 · cấu hình đã nghiệm thu', 'V1')
-        for name in ('IF-BASELINE', 'IF-METADATA', 'IF-ENHANCED'):
-            self.model_select.addItem(name, name)
+        self.model_select.addItem('IF-V2 · mặc định', 'IF-V2')
+        self.model_select.addItem('V3.1-FP · kết hợp', 'V3.1-FP')
         for button in (self.pick, self.run_button, QLabel('Cấu hình'), self.model_select):
             bar.addWidget(button)
         bar.addStretch(1)
@@ -205,7 +201,7 @@ class MainWindow(QMainWindow):
         self.rule_table = table(['Mã', 'Nhóm', 'Trạng thái', 'Giải thích'])
         layout.addWidget(self.feature_table, 2)
         layout.addWidget(self.rule_table, 1)
-        self.tabs.addTab(tab, 'Isolation Forest')
+        self.tabs.addTab(tab, 'Dấu hiệu bất thường')
 
     def integrity_tab(self):
         tab, layout = widget_with_layout()
@@ -217,37 +213,26 @@ class MainWindow(QMainWindow):
         tab, layout = widget_with_layout()
         self.experiment_summary = QLabel()
         self.experiment_summary.setWordWrap(True)
-        self.experiment_table = table(['Cấu hình', 'Số đặc trưng', 'Precision', 'Recall', 'F1', 'FPR', 'ROC-AUC', 'TN / FP / FN / TP'])
-        self.scenario_table = table(['Kịch bản', 'Số ảnh', 'Recall'])
+        self.experiment_table = table(['Tập đánh giá', 'JPEG', 'Precision', 'Recall', 'F1', 'Accuracy', 'FPR',
+                                       'Balanced Accuracy', 'ROC-AUC', 'TP / TN / FP / FN'])
         layout.addWidget(self.experiment_summary)
         layout.addWidget(self.experiment_table, 1)
-        layout.addWidget(self.scenario_table, 1)
         try:
-            path = V2_EVIDENCE / 'results.json' if v2_available() else EVIDENCE / 'evaluation/results.json'
-            if v3_available():
-                path = V3_EVIDENCE / 'evaluation/results.json'
+            path = ROOT / 'config/experiments.json'
             evidence = json.loads(path.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            self.experiment_summary.setText('Chưa có báo cáo thực nghiệm đã chạy.')
-        else:
-            dataset = evidence['dataset']
-            scope = ('Final Test V2' if path.parent == V2_EVIDENCE else 'Final Test V1')
-            if 'scope' in evidence:
-                scope = ('V3 · Final Test' if evidence['scope'] == 'final_test' else
-                         'V3 thực nghiệm · Validation · Final Test chưa sẵn sàng')
+            def results(name, key):
+                cohort = evidence[key]
+                values = cohort['metrics']
+                return (name, cohort['total'], *(f'{values[k]:.2%}' for k in
+                        ('precision', 'recall', 'f1', 'accuracy', 'fpr', 'balanced_accuracy')),
+                        f"{values['roc_auc']:.4f}", ' / '.join(str(values[k]) for k in ('tp','tn','fp','fn')))
+            populate(self.experiment_table, [results('Kiểm thử độc lập', 'independent'),
+                                             results('Hồi quy 97/3', 'regression')])
             self.experiment_summary.setText(
-                scope + ' • ' +
-                f"Snapshot {evidence['images']} ảnh • Train {dataset['train']} • Validation {dataset['validation']} • "
-                f"Test {dataset['test']} • SHA-256 khớp {evidence['integrity']['equal']}/{evidence['integrity']['images']} "
-                f"lượt kiểm tra gồm đối chứng")
-            def fmt(value):
-                return f'{value:.3f}' if value is not None else '—'
-            populate(self.experiment_table, [(name, item['feature_count'], *(fmt(item['test'][key])
-                     for key in ('precision', 'recall', 'f1', 'fpr', 'roc_auc')),
-                     ' / '.join(str(item['test'][key]) for key in ('tn', 'fp', 'fn', 'tp')))
-                     for name, item in evidence['models'].items()])
-            populate(self.scenario_table, [(name, m['n'], fmt(m['recall'])) for name, m in
-                     evidence['models'][evidence['active']]['by_scenario'].items()])
+                'Kết quả của V3.1-FP kết hợp. Tập độc lập gồm 60 JPEG từ 20 họ VISION. '
+                'Bộ hồi quy 97/3 gồm ba ngoại lệ có kiểm soát.')
+        except (OSError, ValueError, KeyError, TypeError):
+            self.experiment_summary.setText('Chưa đọc được bảng kết quả thực nghiệm.')
         self.tabs.addTab(tab, 'Thực nghiệm')
 
     def pick_images(self):
@@ -332,6 +317,13 @@ class MainWindow(QMainWindow):
         self.summary.setText(f"{html.escape(path.name)} • {row.get('file_size', '—')} byte • "
                              f"{row['format']}<br>{conclusion(row)}<br>{html.escape(' | '.join(row['errors']))}")
         self.metadata = row['metadata']
+        device = ' '.join(str(field(self.metadata, key) or '') for key in ('Make', 'Model')).strip()
+        time = field(self.metadata, 'DateTimeOriginal')
+        latitude = field(self.metadata, 'GPSLatitude', 'GPS')
+        longitude = field(self.metadata, 'GPSLongitude', 'GPS')
+        location = f'{latitude}, {longitude}' if latitude is not None and longitude is not None else '—'
+        context = f'Thiết bị {device or "—"} • Giờ chụp {time or "—"} • GPS {location}'
+        self.summary.setText(self.summary.text() + '<br>' + html.escape(context))
         self.groups.blockSignals(True)
         self.groups.clear()
         self.groups.addItems(['Mọi nhóm'] + sorted({key.partition(':')[0] for key in self.metadata if ':' in key}))
@@ -343,7 +335,7 @@ class MainWindow(QMainWindow):
         if model:
             profile = model.get('reference_profile')
             reference = f"Hồ sơ {profile['level']} · {profile['samples']} họ Train" if profile else ''
-            mode = 'Chế độ thực nghiệm · ' if model.get('experimental') else ''
+            mode = LEVELS[model['alert_level']] + ' · ' if 'alert_level' in model else ''
             self.score_label.setText(f"{model['model']} • {model['count']} cột • Điểm {model['anomaly_score']:.4f} • "
                                      f"Ngưỡng {model['threshold']:.4f} • {conclusion(row)}\n"
                                      f"Dấu hiệu thống kê: {' | '.join(model['differences']) or '—'}\n"
@@ -361,8 +353,12 @@ class MainWindow(QMainWindow):
         populate(self.feature_table, [(item['name'], item['value'], item['reference'])
                                       for item in model['features']] if model else [])
         state = {'valid': 'Hợp lệ', 'missing': 'Thiếu dữ liệu', 'insufficient': 'Chưa đủ căn cứ', 'conflict': 'Mâu thuẫn'}
-        populate(self.rule_table, [(rule['code'], rule['group'], state[rule['status']], rule['explanation'])
-                                   for rule in row['rules']])
+        if model and 'rule_evidence' in model:
+            rules = [(code, 'V3.1-FP', category, explanation) for code, category, explanation in policy_notes(model)]
+        else:
+            rules = [(rule['code'], rule['group'], state[rule['status']], rule['explanation'])
+                     for rule in row['rules']]
+        populate(self.rule_table, rules)
         populate(self.integrity, [('SHA-256 trước', row['sha256_before']), ('SHA-256 sau', row['sha256_after']),
                                   ('Đối chiếu', row['integrity']), ('Thời điểm', row['time']),
                                   *[(key, f'{val:.4f} giây') for key, val in row['timings'].items()],
@@ -405,9 +401,8 @@ def setup_font(app):
 
 
 def run_gui():
-    app = QApplication(sys.argv[:1])
+    app = QApplication.instance() or QApplication(sys.argv[:1])
     setup_font(app)
     window = MainWindow()
     window.show()
     return app.exec()
-

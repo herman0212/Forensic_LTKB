@@ -1,0 +1,4 @@
+# Keep the bytes required by the sealed V3.1-FP receipt on every checkout.
+forensic_support/v3_1_fp.py -text
+config/fp_policy.json -text
+forensic_support/v3_1.py -text

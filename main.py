@@ -13,27 +13,20 @@ from core.exiftool import (LIMIT, ExifToolError, check_metadata_consistency, exe
                            extract_metadata_batch, validate_readable_jpeg, version)
 from core.isolation_forest import MODEL_ROOT, extract_features, extract_v3_features, load_model, predict_anomaly
 from core.sha256 import sha256_file, verify_integrity
+from forensic_support.demo_profile import LEVELS, evaluate_fp, load_fp, policy_notes
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / 'outputs/final_evidence'
-V2_EVIDENCE = ROOT / 'outputs/v2'
 V2_MODEL = MODEL_ROOT / 'v2/IF-V2.joblib'
-V3_EVIDENCE = ROOT / 'outputs/v3'
 V3_MODEL = MODEL_ROOT / 'v3/IF-V3.joblib'
 
 
-def v3_available():
-    return V3_MODEL.is_file() and (V3_EVIDENCE / 'evaluation/results.json').is_file()
-
-
-def v2_available():
-    return V2_MODEL.is_file() and (V2_EVIDENCE / 'results.json').is_file()
-
-
 def active_model(name=None):
+    if name == 'V3.1-FP':
+        return load_fp()
     if name == 'IF-V3':
         return load_model(V3_MODEL)
-    if name == 'IF-V2' or (name is None and v2_available()):
+    if name in (None, 'IF-V2'):
         return load_model(V2_MODEL)
     if name and name != 'V1':
         return load_model(MODEL_ROOT / f'{name}.joblib')
@@ -97,15 +90,19 @@ def analyze_images(paths, bundle, executable=None, progress=None):
                     try:
                         now = perf_counter()
                         row['rules'] = check_metadata_consistency(raw)
-                        row['features'] = (extract_v3_features(raw, row['rules']) if bundle and bundle.get('v3')
-                                           else extract_features(raw))
-                        row['timings']['rules_and_features'] = perf_counter() - now
-                        if bundle is None:
-                            row['errors'].append('Mô hình chưa sẵn sàng.')
-                            continue
-                        now = perf_counter()
-                        row['model'] = predict_anomaly(bundle, row['features'])
-                        row['timings']['inference'] = perf_counter() - now
+                        if bundle and 'fp_seal' in bundle:
+                            row['features'], row['model'] = evaluate_fp(bundle, raw)
+                            row['timings']['rules_and_inference'] = perf_counter() - now
+                        else:
+                            row['features'] = (extract_v3_features(raw, row['rules']) if bundle and bundle.get('v3')
+                                               else extract_features(raw))
+                            row['timings']['rules_and_features'] = perf_counter() - now
+                            if bundle is None:
+                                row['errors'].append('Mô hình chưa sẵn sàng.')
+                                continue
+                            now = perf_counter()
+                            row['model'] = predict_anomaly(bundle, row['features'])
+                            row['timings']['inference'] = perf_counter() - now
                     except Exception as error:
                         row['errors'].append(f'Xử lý đặc trưng hoặc mô hình: {error}')
         finally:
@@ -129,9 +126,13 @@ def analyze_images(paths, bundle, executable=None, progress=None):
 
 def conclusion(row):
     if row['status'] != 'success':
-        return 'Không đủ điều kiện xác nhận kết quả phân tích.'
-    return ('Phát hiện ngoại lệ thống kê cần kiểm tra thêm.' if row['model']['outlier'] else
-            'Không phát hiện ngoại lệ thống kê theo mô hình hiện tại.')
+        return 'Cần kiểm tra bổ sung'
+    model = row['model']
+    if model.get('alert', model['outlier']):
+        return 'Phát hiện dấu hiệu bất thường'
+    if model.get('alert_level') == 'information':
+        return 'Cần kiểm tra bổ sung'
+    return 'Không phát hiện dấu hiệu bất thường'
 
 
 def _destination(path, suffix, results):
@@ -201,6 +202,8 @@ def export_pdf(path, output):
         model_rows = []
         if model.get('experimental'):
             model_rows.append(('Chế độ', 'Thực nghiệm. Điểm ngoại lệ không phải xác suất giả mạo.'))
+        if 'alert_level' in model:
+            model_rows.append(('Mức cảnh báo', LEVELS[model['alert_level']]))
         if reference:
             model_rows.append(('Hồ sơ tham chiếu', f"{reference['level']} · {reference['samples']} họ ảnh Train"))
         story.extend([para('Báo cáo điều tra metadata ảnh', 'title'), Spacer(1, 8), para(row['filename']),
@@ -219,6 +222,8 @@ def export_pdf(path, output):
         story.extend([para('Đặc trưng, cảnh báo và dữ liệu thiếu', 'section'),
                       para('Cảnh báo luật và ghi nhận: ' + ' | '.join(
                           f"{rule['code']} {rule['explanation']}" for rule in row['rules'] if rule['status'] == 'conflict') or '—'),
+                      para('Phân cấp V3.1-FP: ' + (' | '.join(reason for _, _, reason in policy_notes(model)) or '—')),
+
                       para('Khác biệt thống kê: ' + ' | '.join(model.get('differences', []))),
                       para('Biến thiếu: ' + ', '.join(model.get('missing', []))),
                       para('Lỗi xử lý: ' + ' | '.join(row['errors']))])
@@ -251,10 +256,19 @@ def export_pdf(path, output):
 def main():
     parser = argparse.ArgumentParser(description='Forensic_LTKB – Image Metadata Forensics')
     parser.add_argument('images', nargs='*', type=Path)
-    parser.add_argument('--model', choices=['IF-V3', 'IF-V2', 'V1', 'IF-BASELINE', 'IF-METADATA', 'IF-ENHANCED'])
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--model', choices=['V3.1-FP', 'IF-V3', 'IF-V2', 'V1', 'IF-BASELINE', 'IF-METADATA', 'IF-ENHANCED'])
     parser.add_argument('--json', type=Path)
     parser.add_argument('--pdf', type=Path)
     args = parser.parse_args()
+    if args.check:
+        try:
+            for name in ('IF-V2', 'V3.1-FP'):
+                active_model(name)
+            print(f'ExifTool {version(executable_path())} · IF-V2 · V3.1-FP')
+        except (ExifToolError, ValueError, KeyError, OSError) as error:
+            parser.exit(1, f'{error}\n')
+        return 0
     if not args.images:
         from gui.main_window import run_gui
         return run_gui()
@@ -275,4 +289,3 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
-

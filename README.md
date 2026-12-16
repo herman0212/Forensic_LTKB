@@ -1,111 +1,162 @@
-# Forensic_LTKB · Giai đoạn 2
+# Forensic_LTKB – Image Metadata Forensics
 
-## Forensic_LTKB V2
+## Giới thiệu
 
-V2 chỉ lấy ảnh từ VISION và đọc metadata trực tiếp bằng ExifTool. Dữ liệu, đối chứng, mô hình và kết quả V2
-nằm riêng tại [dữ liệu V2](dataset/v2/), [mô hình V2](models/v2/) và [minh chứng V2](outputs/v2/).
-GUI dùng mô hình V2 khi kết quả đã sẵn sàng, đồng thời vẫn cho phép chọn mô hình V1.
-Bảng thực nghiệm V2 so sánh hai mô hình trên cùng một Final Test đã đóng băng.
+Forensic_LTKB hỗ trợ điều tra số trên ảnh JPEG. Ứng dụng đọc metadata gốc, kiểm chứng tính toàn vẹn của tệp trong lượt phân tích và sàng lọc các dấu hiệu khác thường. Hai cấu hình có trong cùng một giao diện. IF-V2 là mặc định. V3.1-FP là cấu hình kết hợp điểm Isolation Forest và luật metadata để trình diễn và nghiên cứu.
 
-Chạy GUI bằng .venv từ thư mục gốc dự án.
+## Chức năng chính
 
-    .\.venv\Scripts\python.exe main.py
+- Chọn một hoặc nhiều JPEG, kiểm tra định dạng và đối chiếu SHA-256 trước và sau phân tích.
+- Xem thiết bị, thời gian, GPS, các nhóm EXIF, XMP, IPTC và các nhóm mà ExifTool thực tế đọc được.
+- Xem điểm thống kê, ngưỡng, các cột đầu vào, dấu hiệu từ luật và kết luận sàng lọc.
+- Đối chiếu kết quả kiểm thử độc lập và hồi quy, rồi xuất báo cáo JSON hoặc PDF.
 
-[Nghiệm thu V2](outputs/V2_FINAL_REPORT.md) · [Nghiệm thu lịch sử V1](outputs/FINAL_REPORT.md)
+## Công nghệ sử dụng
 
-## Tài liệu lịch sử V1
+| Công nghệ | Vai trò |
+| --- | --- |
+| Python 3.14 x64 và PySide6 | Điều phối xử lý và giao diện Windows |
+| ExifTool 13.68 | Đọc metadata JPEG theo nhóm và giữ các khai báo trùng |
+| SHA-256 | Tính và đối chiếu dấu vân tay byte |
+| Scikit-learn, NumPy, SciPy và Joblib | Suy luận Isolation Forest, xử lý vector, thống kê và nạp mô hình |
+| Pillow | Xác nhận JPEG đọc được |
+| Matplotlib | Vẽ phân bố điểm trên giao diện |
+| ReportLab, pypdf và pytest | Tạo PDF, kiểm tra tệp xuất và chạy kiểm thử |
 
-Các mục bên dưới mô tả cấu hình và kế hoạch thu thập của V1.
+## Kiến trúc hệ thống
 
+~~~mermaid
+flowchart TD
+  GUI["Giao diện PySide6"] --> APP["main.py · điều phối"]
+  CLI["Dòng lệnh"] --> APP
+  APP --> JPEG["Kiểm tra JPEG"]
+  JPEG --> HASH1["SHA-256 trước"]
+  HASH1 --> EXIF["ExifTool · trích xuất metadata"]
+  EXIF --> ANALYSIS["Đặc trưng, Isolation Forest và luật"]
+  ANALYSIS --> HASH2["SHA-256 sau"]
+  HASH2 --> RESULT["Kết quả và xuất JSON hoặc PDF"]
+~~~
 
-## Chạy ứng dụng điều tra
+Ba module nghiệp vụ là `core/sha256.py`, `core/exiftool.py` và `core/isolation_forest.py`. Adapter trong `forensic_support/demo_profile.py` đưa cấu hình V3.1-FP vào cùng quy trình báo cáo. [Kiến trúc](docs/ARCHITECTURE.md) · [Giải thích mã](docs/CODE_EXPLANATION.md)
 
-**Forensic_LTKB – Image Metadata Forensics** kiểm tra tính toàn vẹn của JPEG và phân tích ngoại lệ metadata trên Windows. Tại gốc dự án:
+## Quy trình hoạt động
 
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe main.py
+Chọn JPEG → kiểm tra định dạng → SHA-256 trước → ExifTool → xử lý đặc trưng → đánh giá bằng Isolation Forest và luật → tổng hợp → SHA-256 sau → hiển thị hoặc xuất báo cáo. Kết quả của từng ảnh ghi trạng thái lỗi riêng. Bước băm sau vẫn được thực hiện nếu bước đọc metadata hoặc chấm điểm gặp lỗi.
 
-Chọn một hoặc nhiều JPEG, chọn cấu hình, nhấn Phân tích. Năm tab trình bày kết quả, JSON metadata, điểm và ngưỡng Isolation Forest, SHA-256 và thực nghiệm. Có thể xuất JSON hoặc PDF bằng nút ở Tổng quan. Phân tích ảnh chỉ đọc nguồn và không huấn luyện lại.
+## Phương pháp nghiên cứu
 
-    .\.venv\Scripts\python.exe main.py "dataset\pilot\D01\D01_I_nat_0137.jpg" --json outputs\anh.json
-    .\.venv\Scripts\python.exe -m pytest -ra
+Isolation Forest dựng các cây chia ngẫu nhiên trên dữ liệu Train. Điểm của chương trình là âm của `score_samples`. Điểm cao hơn thể hiện ảnh khác biệt hơn trong không gian đặc trưng. Hồ sơ tham chiếu V3.1-FP dùng cặp hãng–mẫu đủ số họ ảnh, đối chiếu với hồ sơ toàn cục khi cần và tiếp tục ghi nhận mâu thuẫn thiết bị.
 
-Huấn luyện và đánh giá lại trên đúng snapshot đã khóa:
+V3.1-FP giữ riêng kết quả IF và bằng chứng từ luật. Cấu hình phân cấp chọn trên Validation phát cảnh báo khi gặp lỗi cấu trúc, dấu hiệu có đủ căn cứ rà soát hoặc điểm IF vượt ngưỡng. Dữ liệu thiếu, giá trị hiếm và dấu hiệu xử lý có thể được ghi để đối chiếu. Ngưỡng V3.1-FP là **0,5460054696191579**, IF-V2 là **0,5827796555793067**. [Danh sách cột thực nhận](docs/FEATURES.md) · [Cấu hình V3.1-FP](config/fp_policy.json)
 
-    .\.venv\Scripts\python.exe -m scripts.experiment
-    .\.venv\Scripts\python.exe -m scripts.final_charts
+## Bộ dữ liệu
 
-Lệnh dùng biên nhận SHA-256 của snapshot hiện có, giữ Train/Validation/Test và ghi đè mô hình thực nghiệm bằng kết quả tái tạo. Nếu tiến hành nghiên cứu mới, cần snapshot mới được kiểm toán và Test độc lập trước khi lựa chọn mô hình. Mặc định GUI dùng cấu hình được chọn trên Validation. Điểm, ngưỡng và luật metadata hỗ trợ điều tra. Xem riêng báo cáo FPR trước khi sử dụng mô hình.
+Nghiên cứu dùng JPEG VISION của Shullani, Fontani, Iuliani, Al Shaya và Piva. Tập kiểm thử độc lập của V3.1-FP gồm **60 JPEG từ 20 họ mới**. Mỗi họ có một ảnh nguồn, một bản can thiệp và một bản xử lý hợp pháp. Bốn thao tác hợp pháp là thêm chú thích, ghi lại thông tin phần mềm, xuất lại JPEG và xóa GPS vì quyền riêng tư. Tập hồi quy gồm 97 ảnh tham chiếu và ba bản sao can thiệp thời gian, GPS và thiết bị.
 
-[Báo cáo nghiệm thu](outputs/FINAL_REPORT.md) · [Kiến trúc](docs/architecture.md) · [Thực nghiệm](docs/experiment_report.md) · [Hướng dẫn demo](docs/demo_guide.md) · [Câu hỏi bảo vệ](docs/defense_questions.md)
+Ảnh cùng nguồn và ảnh dẫn xuất đi cùng một phân vùng. SHA-256, mã nguồn ảnh, quan hệ cha–con và pHash được dùng để kiểm tra chồng lấn. pHash chỉ phục vụ kiểm toán dataset. Điều khoản VISION là CC BY-SA 4.0, ghi công nhóm tác giả và CSP Lab., Đại học Florence. Khi chia sẻ ảnh hoặc bản chuyển thể cần ghi công, nêu thay đổi và tuân thủ điều khoản giấy phép. Dataset, metadata GPS và dự đoán từng ảnh lưu tại kho nghiên cứu cục bộ. [Nguồn và điều khoản VISION](https://lesc.dinfo.unifi.it/VISION/README.txt) · [Bài báo VISION](https://link.springer.com/article/10.1186/s13635-017-0067-2)
 
+## Kết quả thực nghiệm
 
-Mốc A khảo sát JPEG gốc từ VISION bằng ExifTool. Quy trình kiểm tra chữ ký và cấu trúc bao JPEG, tính SHA-256 trước khi gọi ExifTool, đọc metadata JSON theo lô, tính lại SHA-256 và lập báo cáo trên các ảnh đã qua kiểm tra. SHA-256 là minh chứng kiểm tra byte của tệp. Kết quả khảo sát mô tả metadata và hỗ trợ đối chiếu chứng cứ số.
+Hai bảng đo **V3.1-FP kết hợp**. Cột điểm của IF độc lập và kết quả IF-V2 là các kết quả khác.
 
-## Chạy trên Windows
+### Kiểm thử độc lập · 60 JPEG
 
-Mở PowerShell tại thư mục `Forensic_LTKB`. Dùng Python 3.14 đã kiểm tra cho các phiên bản phụ thuộc được ghim. Cài hoặc giải nén ExifTool theo [hướng dẫn công cụ](tools/exiftool/README.md).
-Nếu `python` chưa có trong `PATH`, dùng đường dẫn Python đã cài cho lệnh tạo môi trường. Lần chạy này dùng Python 3.14.3 tại `$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe`.
+| Chỉ số | Kết quả |
+| --- | ---: |
+| Precision | 83,33% |
+| Recall | 50,00% |
+| F1-score | 62,50% |
+| Accuracy | 80,00% |
+| FPR | 5,00% |
+| Balanced Accuracy | 72,50% |
+| ROC-AUC | 0,8856 |
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\tools\exiftool\exiftool.exe -ver
-.\.venv\Scripts\python.exe -m scripts.download_dataset
-.\.venv\Scripts\python.exe -m scripts.survey_metadata
-.\.venv\Scripts\python.exe -m scripts.validate_dataset dataset\manifests\pilot_manifest.json
-.\.venv\Scripts\python.exe -m scripts.report_pilot
-.\.venv\Scripts\python.exe -m pytest -ra
-```
+TP = 10, TN = 38, FP = 2, FN = 10.
 
-`download_dataset` chọn tối đa 10 JPEG tự nhiên cho mỗi mã trong 10 mã VISION và ghi từng kết quả vào `outputs/stage2/logs/vision_download.json`. Lệnh dùng tối đa hai kết nối và ưu tiên thiết bị đang có ít ảnh. Mã thoát khác 0 báo mục tiêu tải còn thiếu. Với HTTP 429, đợt tải tạm dừng yêu cầu mới và giữ tiến độ để chạy lại sau khi máy chủ cho phép. Có thể chạy khảo sát trên số ảnh đã có trong nhật ký. Chạy đủ ba bước khảo sát, xác minh manifest và báo cáo sau khi kết thúc đợt tải. `--exiftool` cho phép chỉ định đường dẫn ExifTool. `--batch-size` mặc định 20 và `--timeout` mặc định 60 giây mỗi lô.
+### Hồi quy có kiểm soát · 97 ảnh tham chiếu và 3 ngoại lệ
 
-Lệnh đọc dùng `-j -G0:1:4 -a -s -n`. Nhóm 0 xác định họ tag, nhóm 1 giữ vị trí, nhóm 4 phân biệt bản sao của cùng tag. ExifTool có thể lược tên nhóm dư thừa. `-a` cho phép tag trùng, `-s` giữ tên tag và `-n` trả biểu diễn chưa áp chuyển đổi hiển thị. Bộ đọc từ chối JSON còn khóa trùng. Python dùng `subprocess` với đối số tách riêng và gửi đường dẫn qua argfile UTF-8 với `-charset filename=UTF8`. `-config ''` tránh nạp cấu hình ExifTool cá nhân. [Tài liệu dòng lệnh ExifTool](https://exiftool.sourceforge.net/exiftool_pod.html)
+| Chỉ số | Kết quả |
+| --- | ---: |
+| Precision | 30,00% |
+| Recall | 100% |
+| F1-score | 46,15% |
+| Accuracy | 93,00% |
+| FPR | 7,22% |
 
-Kiểm tra định dạng đọc SOI, các đoạn đầu tệp, SOF, SOS và tìm EOI. ExifTool xác nhận FileType và báo lỗi ở cấp tệp. Đây là mức kiểm tra cấu trúc bao JPEG để phát hiện nhiều trường hợp đổi đuôi và tải cắt cụt. Phương pháp có thể bỏ sót lỗi bên trong dòng quét vì không giải mã pixel. Bản khảo sát chỉ tính số liệu từ các ảnh có JPEG hợp lệ, đọc thành công và SHA-256 khớp.
+TP = 3, TN = 90, FP = 7, FN = 0. Ba ca hồi quy dùng để kiểm tra hành vi đã biết. [Phương pháp thực nghiệm](docs/EXPERIMENTS.md) · [Bảng số liệu](config/experiments.json)
 
-## Minh chứng cục bộ
+## Cấu trúc thư mục
 
-- `dataset/pilot/` chứa các JPEG tải trực tiếp từ VISION. `dataset/manifests/pilot_manifest.json` ghi URL, nhãn, mã thiết bị và SHA-256.
-- `outputs/stage2/statistics/` chứa thống kê metadata theo thiết bị, tỷ lệ khả dụng và đối chiếu SHA-256 từng ảnh.
-- `outputs/stage2/charts/` chứa ba biểu đồ PNG. `outputs/stage2/reports/` chứa báo cáo khảo sát và nghiệm thu.
-- `docs/` chứa báo cáo nguồn, từ điển đặc trưng và thiết kế Mốc B.
-- `dataset/source/self_captured/` tiếp nhận ảnh tự chụp khi có dữ liệu thật.
+~~~text
+Forensic_LTKB/
+├── main.py               Điều phối GUI, CLI và báo cáo
+├── core/                 SHA-256, ExifTool và Isolation Forest
+├── gui/                  Giao diện PySide6
+├── forensic_support/     Adapter và các hàm hỗ trợ dùng lại
+├── config/               Chính sách đã khóa và bảng số liệu tổng hợp
+├── scripts/ và tests/    Tái lập nghiên cứu và kiểm thử
+├── docs/                 Tài liệu trình diễn, kiến trúc và nghiệm thu
+├── tools/exiftool/       ExifTool và tài liệu cài
+├── models/               Mô hình cục bộ, cấp qua gói chạy riêng
+├── dataset/              Dataset nghiên cứu cục bộ
+├── demo_samples/         Ảnh trình diễn cục bộ
+├── outputs/              Minh chứng và bộ hồ sơ nghiên cứu cục bộ
+└── requirements.txt, pytest.ini, setup.bat, run.bat, .gitignore
+~~~
 
-`survey_metadata.py` ghi manifest pilot cùng lần chạy với thống kê và báo cáo hash để các tệp dùng chung tập quan sát đã kiểm tra. Các thư mục phân vùng và lệnh tạo bản dẫn xuất thuộc Mốc B.
+## Cài đặt trên Windows x64
 
-Matplotlib dùng Pillow qua phụ thuộc để xuất PNG. Mọi tag JPEG được trích xuất bằng ExifTool. Tệp JPEG, manifest, metadata thô, thống kê có thể chứa GPS và nhật ký cục bộ đã được đưa vào `.gitignore`. `tests/fixtures/minimal.jpg` là ảnh 8 × 8 tạo riêng cho pytest. Mốc B, chia tập thật, tạo bản đối chứng, Isolation Forest và GUI đang chờ các mốc triển khai tương ứng.
+1. Cài Python 3.14 x64, bật Python Launcher hoặc thêm Python vào PATH. Đăng nhập GitHub bằng tài khoản có quyền đọc kho riêng tư.
+2. Clone mã nguồn.
 
-## Tái tạo dữ liệu Mốc B
+   ~~~powershell
+   git clone https://github.com/herman0212/Forensic_LTKB.git
+   cd Forensic_LTKB
+   ~~~
 
-Mở PowerShell tại gốc Forensic_LTKB và dùng Python trong môi trường mới. Danh sách VISION có 900 ảnh mục tiêu, gồm 100 ảnh pilot dành cho Train. Có thể chạy lệnh điều phối toàn bộ hoặc chạy từng lệnh theo thứ tự.
+3. Lấy `Forensic_LTKB-models.zip` và tệp `.sha256` từ thư mục `outputs/final_demo/` của bản bàn giao cục bộ, rồi chép sang máy trình diễn. Đối chiếu `Get-FileHash .\Forensic_LTKB-models.zip` với giá trị `7b28492be0e70aafc06215469bd1a84b84a46fdffcb9df62df3fe5ee4a07054e` và giải nén vào thư mục gốc của bản clone. Gói chứa `models/v2/IF-V2.joblib`, `models/v3_1/IF-V3.1.joblib` và hai biên nhận đi kèm. Kho GitHub lưu mã nguồn. Gói mô hình được bàn giao riêng để dùng lại đúng các mô hình đã kiểm chứng.
+4. Đặt ExifTool Windows x64 13.68 vào `tools/exiftool/`, gồm `exiftool.exe` và thư mục `exiftool_files` ở cạnh nhau. Có thể dùng ExifTool trên PATH. [Hướng dẫn và SHA-256 của ExifTool](tools/exiftool/README.md)
+5. Chạy `setup.bat` để tạo `.venv`, cài phụ thuộc và kiểm tra hai mô hình. Chạy `run.bat` để mở giao diện. Một JPEG có sẵn hoặc fixture `tests/fixtures/minimal.jpg` đủ để thử luồng phân tích. Ảnh trong `demo_samples/` thuộc bộ hồ sơ trình diễn cục bộ.
 
-    .\.venv\Scripts\python.exe -m scripts.run_stage_b
+~~~powershell
+.\setup.bat
+.\run.bat --check
+.\run.bat
+~~~
 
-    .\.venv\Scripts\python.exe -m scripts.collect_vision
-    .\.venv\Scripts\python.exe -m scripts.build_stage_b
-    .\.venv\Scripts\python.exe -m scripts.collect_social
-    .\.venv\Scripts\python.exe -m scripts.build_stage_b
-    .\.venv\Scripts\python.exe -m pytest -ra
-    .\.venv\Scripts\python.exe -m scripts.report_stage_b
+## Sử dụng
 
-Dùng --limit N khi muốn giới hạn một lượt tải. Các bản social chỉ vào manifest sau khi khớp URL và mã ảnh theo quy ước VISION, cùng với SHA-256 của hai bản. Các mục không xác minh được được giữ riêng trong nhật ký kiểm toán. Những bản dẫn xuất đã xác minh được dùng lại nếu SHA-256 còn khớp, và tiếp tục được kiểm tra trong lần nghiệm thu mới. Khi dùng Pillow để tạo đối chứng công việc hợp pháp, ExifTool vẫn là công cụ duy nhất đọc metadata.
+1. Chọn JPEG và cấu hình **IF-V2** hoặc **V3.1-FP**.
+2. Chọn **Phân tích**. Xem thông tin thiết bị, thời gian và GPS ở **Tổng quan**.
+3. Dùng **Metadata** để lọc theo nhóm hoặc xem JSON gốc. Xem SHA-256 trong **Tính toàn vẹn**.
+4. Mở **Dấu hiệu bất thường** để xem điểm, ngưỡng, đặc trưng và luật. Kết luận là **Không phát hiện dấu hiệu bất thường**, **Phát hiện dấu hiệu bất thường**, hoặc **Cần kiểm tra bổ sung**.
+5. Dùng **Xuất JSON** hoặc **Xuất PDF**. Báo cáo xuất từ ảnh có GPS có thể chứa tọa độ.
 
-[Nghiệm thu di chuyển](outputs/migration_report.md) · [Thiết kế Mốc B](docs/dataset_design.md) · [Báo cáo Mốc B](outputs/stage2/milestone_b/stage2_final_report.md)
+~~~powershell
+.\run.bat .\tests\fixtures\minimal.jpg --model V3.1-FP --json .\outputs\demo.json
+~~~
 
-## Theo dõi đợt thu VISION dài
+![Tab Thực nghiệm trong giao diện Forensic_LTKB](docs/demo.png)
 
-Tiến trình điều phối chạy với tối đa hai kết nối và lưu từng JPEG khi xác thực xong. Trạng thái phiên tại [collection_run.json](outputs/stage2/milestone_b/collection_run.json), kết quả theo URL tại [vision_collection.json](outputs/stage2/milestone_b/vision_collection.json) và lịch sử tại [collection_stdout.log](outputs/stage2/milestone_b/collection_stdout.log). Báo cáo nghiệm thu cập nhật theo lô. Chờ kết thúc lượt hiện tại trước khi chạy một lệnh thu khác để tránh hai tiến trình ghi cùng nhật ký.
+[Hướng dẫn trình diễn](docs/DEMO_GUIDE.md)
 
-Khi bổ sung ảnh tự chụp, dùng thư mục [dataset/source/self_captured](dataset/source/self_captured/README.md) và cấu trúc mã máy/phiên chụp. Công cụ đọc tag trực tiếp từ JPEG, giữ cùng mã máy trong một phân vùng, và đưa những ảnh đủ căn cứ vào lần dựng kế tiếp.
+## Kiểm thử
 
-## Forensic_LTKB V3
+~~~powershell
+.\.venv\Scripts\python.exe -m pytest -ra -p no:cacheprovider
+~~~
 
-V3 bổ sung đặc trưng quan hệ, hồ sơ tham chiếu theo mẫu, theo hãng
-và toàn cục, với cross-fitting theo họ ảnh. V2 vẫn là lựa chọn mặc định. Chọn **IF-V3 · thực nghiệm** trong GUI
-hoặc thêm --model IF-V3 khi phân tích JPEG từ CLI.
+Bộ kiểm thử nghiệm thu có **77 ca**. Kiểm tra tính toàn vẹn dùng SHA-256 ảnh trước và sau, kiểm tra mã băm của mô hình và luật, bắt lỗi khi xuất đè lên ảnh nguồn, và phát lại điểm cùng quyết định trên các manifest đã niêm phong. [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
 
-    .\.venv\Scripts\python.exe main.py
+## Hạn chế
 
-[Báo cáo V3](outputs/V3_FINAL_REPORT.md) · [Hồ sơ tham chiếu](docs/reference_profile.md) ·
-[Chẩn đoán V2](outputs/v3/root_cause_analysis.md) · [Hướng dẫn trình diễn](docs/demo_guide.md).
+Metadata có thể bị sửa hoặc xóa. Nhiều can thiệp không tạo dấu hiệu có thể đọc được trong metadata. Isolation Forest có thể bỏ sót hoặc báo nhầm. Recall trên tập độc lập mới là 50%, còn ba ca hồi quy chỉ đo ba kịch bản cụ thể. SHA-256 kiểm tra các byte giữa hai lần đọc. Kết quả phục vụ sàng lọc và cần được đối chiếu với bằng chứng khác trước khi kết luận về nguồn gốc hoặc chỉnh sửa ảnh.
+
+## Tài liệu tham khảo
+
+- [VISION · LESC, Đại học Florence](https://lesc.dinfo.unifi.it/materials/datasets/)
+- [ExifTool · Phil Harvey](https://github.com/exiftool/exiftool)
+- [Isolation Forest · Liu, Ting và Zhou](https://doi.org/10.1109/ICDM.2008.17)
+- [IsolationForest · Scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
+- [SHA-256 · NIST FIPS 180-4](https://doi.org/10.6028/NIST.FIPS.180-4)
+- [PySide6 · Qt for Python](https://doc.qt.io/qtforpython-6/)
