@@ -135,15 +135,3 @@ FEATURES = [
     Feature('has_capture_time', QUALITY, 'DateTimeOriginal', '1 nếu tag hiện diện', 'nhị phân',
             lambda r: has(r, 'DateTimeOriginal'), 'Có thời điểm chụp nhúng.', 'Tag hiện diện vẫn có thể mang giá trị sai.'),
 ]
-
-
-def decision(feature, summary):
-    if not summary['present']:
-        return 'khảo sát thêm vì chưa có dữ liệu'
-    if summary['distinct'] <= 1:
-        return 'loại khỏi cấu hình pilot vì hằng số'
-    if feature.decision != 'đánh giá theo độ phủ':
-        return feature.decision
-    if summary['rate'] < 0.5:
-        return 'khảo sát thêm vì độ phủ dưới 50%'
-    return 'giữ ứng viên để xác minh trên Train'

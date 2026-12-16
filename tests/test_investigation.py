@@ -2,7 +2,6 @@ import os
 from pathlib import Path
 import shutil
 
-import numpy as np
 import pytest
 
 from core import isolation_forest as isolation
@@ -12,14 +11,6 @@ from main import analyze_images, export_json, export_pdf
 from forensic_support.demo_profile import load_fp
 
 FIXTURE = Path(__file__).parent / 'fixtures/minimal.jpg'
-
-
-@pytest.fixture
-def bundle():
-    rows = [dict(file_size=100+i, image_width=8+i, image_height=8+i) for i in range(16)]
-    result = isolation.train_model(rows, isolation.BASELINE, n_estimators=16)
-    result.update(name='fixture-unit-test', threshold=.6)
-    return result
 
 
 def test_hash_detects_change_large_file_and_missing(tmp_path):
@@ -57,25 +48,34 @@ def test_explicit_timezones_allow_chronology():
     assert rules['T04']['status'] == 'conflict'
 
 
-def test_train_only_median_frequency_and_order():
-    pre = isolation.fit_preprocessor([{'iso': 2, 'lens_model': 'A'}, {'iso': float('nan'), 'lens_model': 'A'},
-                                      {'iso': 6, 'lens_model': 'B'}], ['iso', 'lens_model'])
-    assert pre['order'] == ['iso', 'iso__missing', 'lens_model']
-    matrix = isolation.preprocess_features([{'lens_model': 'C', 'iso': float('inf')},
-                                           dict(iso=999999, lens_model='B')], pre)
-    assert matrix.tolist() == [[4.0, 1.0, .0], [999999.0, 0.0, 1/3]]
+def test_preprocessing_preserves_saved_order_and_missing_values():
+    preprocessor = {
+        'schema': [
+            {'name': 'iso', 'kind': 'numeric', 'median': 4.0, 'indicator': True},
+            {'name': 'lens_model', 'kind': 'frequency', 'frequency': {'B': 1/3}},
+        ],
+        'order': ['iso', 'iso__missing', 'lens_model'],
+    }
+    matrix = isolation.preprocess_features([
+        {'lens_model': 'C', 'iso': float('inf')},
+        {'iso': 999999, 'lens_model': 'B'},
+    ], preprocessor)
+    assert matrix.tolist() == [[4.0, 1.0, 0.0], [999999.0, 0.0, 1/3]]
 
 
-def test_model_round_trip_is_trusted_and_reproducible(bundle, tmp_path, monkeypatch):
-    import json
+def test_model_round_trip_is_trusted_and_reproducible(tmp_path, monkeypatch):
+    from forensic_support.demo_profile import FP_MODEL
+
+    sealed = load_fp()
     monkeypatch.setattr(isolation, 'MODEL_ROOT', tmp_path)
-    model = tmp_path / 'model.joblib'
-    isolation.save_model(model, bundle)
-    model.with_suffix('.json').write_text(json.dumps({'sha256': sha256_file(model)}))
+    model = tmp_path / FP_MODEL.name
+    shutil.copyfile(FP_MODEL, model)
+    shutil.copyfile(FP_MODEL.with_suffix('.json'), model.with_suffix('.json'))
     active = isolation.load_model(model)
-    query = [dict(file_size=108, image_width=16, image_height=16)]
-    assert np.array_equal(isolation.calculate_anomaly_score(active, query),
-                          isolation.calculate_anomaly_score(bundle, query))
+    result, = analyze_images([FIXTURE], active | {'fp_seal': sealed['fp_seal']})['results']
+    baseline, = analyze_images([FIXTURE], sealed)['results']
+    assert result['status'] == 'success'
+    assert result['model']['anomaly_score'] == baseline['model']['anomaly_score']
     with model.open('ab') as stream:
         stream.write(b'mismatch')
     with pytest.raises(ValueError, match='SHA-256'):
@@ -126,6 +126,13 @@ def test_report_exports_json_pdf(tmp_path):
     export_pdf(p, result)
     assert json.loads(j.read_text(encoding='utf-8'))['results'][0]['status'] == 'success'
     assert 'tính toàn vẹn' in PdfReader(p).pages[0].extract_text().casefold()
+    sibling = tmp_path / 'source.json'
+    shutil.copyfile(FIXTURE, sibling)
+    protected = analyze_images([sibling], load_fp())
+    expected = sha256_file(sibling)
+    with pytest.raises(ValueError, match='ảnh nguồn'):
+        export_json(sibling, protected)
+    assert sha256_file(sibling) == expected
 
 
 def test_gui_thread_real_image():

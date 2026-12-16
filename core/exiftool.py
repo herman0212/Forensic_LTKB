@@ -5,9 +5,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from .exiftool_reader import ExifToolError, executable_path, read_batch, version
-from .format_validator import validate_jpeg
-from .metadata_survey import field, gps_valid, numeric, timestamp
+from forensic_support.exiftool_reader import ExifToolError, executable_path, read_batch, version
+from forensic_support.format_validator import validate_jpeg
+from forensic_support.metadata_survey import field, gps_valid, numeric, timestamp
 
 LIMIT = ('Điểm và cảnh báo phản ánh ngoại lệ hoặc mâu thuẫn metadata trong mô hình thực nghiệm. '
          'Kết quả cần đối chiếu với các chứng cứ khác khi đánh giá nguồn gốc ảnh.')

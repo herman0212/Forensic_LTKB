@@ -1,4 +1,4 @@
-﻿"""Replay the sealed experiments from the verified research snapshot."""
+"""Replay the sealed independent VISION test using the shipped model and JPEGs."""
 import argparse
 import json
 import math
@@ -12,6 +12,7 @@ from sklearn.metrics import (
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from core.sha256 import sha256_file
 from forensic_support.demo_profile import load_fp
 from forensic_support.v3_1_fp import decision
 from main import analyze_images
@@ -21,17 +22,27 @@ def document(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def replay(archive, bundle, manifest_path, saved_path, expected_count):
-    manifest = document(archive / manifest_path)
+def replay(dataset, bundle):
+    manifest_path = dataset / 'independent_manifest.json'
+    freeze = document(dataset / 'independent_freeze.json')
+    if sha256_file(manifest_path) != freeze['manifest_sha256']:
+        raise SystemExit('Independent manifest does not match its SHA-256 seal')
+    manifest = document(manifest_path)
     rows = manifest['rows'] if isinstance(manifest, dict) else manifest
-    saved = document(archive / saved_path)
+    saved = document(dataset / 'independent_results.json')
     previous_by_id = {row['image_id']: row for row in saved['per_image']}
-    if not len(rows) == len(saved['per_image']) == len(previous_by_id) == expected_count:
-        raise SystemExit(f'Unexpected sample count in {manifest_path}')
+    if not len(rows) == len(saved['per_image']) == len(previous_by_id) == 60:
+        raise SystemExit('Expected 60 independent JPEGs')
+    if len({row['family_id'] for row in rows}) != 20:
+        raise SystemExit('Expected 20 independent image families')
     if {row['image_id'] for row in rows} != previous_by_id.keys():
-        raise SystemExit(f'Image ID mismatch in {manifest_path}')
+        raise SystemExit('Independent manifest and sealed predictions contain different image IDs')
     policy = saved['selected']
-    results = analyze_images([archive / row['relative_path'] for row in rows], bundle)['results']
+    images = dataset / 'images'
+    paths = [images / (row['image_id'] + '.jpg') for row in rows]
+    if any(path.parent != images for path in paths):
+        raise SystemExit('Invalid image ID in the manifest')
+    results = analyze_images(paths, bundle)['results']
     labels, predictions, ranking = [], [], []
     for row, result in zip(rows, results, strict=True):
         previous = previous_by_id[row['image_id']]
@@ -66,22 +77,15 @@ def replay(archive, bundle, manifest_path, saved_path, expected_count):
     for name, value in metrics.items():
         if not math.isclose(value, saved['selected_metrics'][name], abs_tol=1e-12, rel_tol=0):
             raise SystemExit(f'{name} differs from sealed results for {manifest_path}')
-    return {'files': len(rows), 'label_score_decision_sha256': 'PASS', 'metrics': metrics}
+    return {'files': len(rows), 'families': 20, 'label_score_decision_sha256': 'PASS', 'metrics': metrics}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('snapshot', type=Path, help='Archive snapshot containing outputs and dataset')
+    parser.add_argument('--dataset', type=Path, default=ROOT / 'dataset/independent')
     parser.add_argument('--json', type=Path)
     args = parser.parse_args()
-    archive = args.snapshot.resolve()
-    bundle = load_fp()
-    report = {
-        'independent': replay(archive, bundle, 'outputs/v3_1_fp/independent_manifest.json',
-                              'outputs/v3_1_fp/independent_results.json', 60),
-        'regression': replay(archive, bundle, 'outputs/v3_controlled_experiment/manifest.json',
-                             'outputs/v3_1_fp/regression_97_3.json', 100),
-    }
+    report = {'independent': replay(args.dataset.resolve(), load_fp())}
     text = json.dumps(report, ensure_ascii=False, indent=2)
     if args.json:
         args.json.write_text(text + '\n', encoding='utf-8')

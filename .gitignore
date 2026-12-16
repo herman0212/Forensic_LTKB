@@ -16,6 +16,5 @@ __pycache__/
 /demo_samples/
 /tools/exiftool/*
 !/tools/exiftool/README.md
-/docs/history/
-/docs/final/
 /outputs/
+/.ruff_cache/

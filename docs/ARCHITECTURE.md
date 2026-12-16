@@ -8,8 +8,8 @@
 | core/isolation_forest.py | Hồ sơ, tiền xử lý và chấm Isolation Forest |
 | forensic_support/demo_profile.py | Kiểm tra niêm phong và chuyển kết quả V3.1-FP sang định dạng báo cáo chung |
 | gui/main_window.py | Luồng phân tích nền, năm tab và nút xuất |
-| config/ | Chính sách niêm phong và chỉ số đã tổng hợp từ hai tập đánh giá |
-| scripts/ | Chuẩn bị dữ liệu, huấn luyện và đánh giá phục vụ tái lập kết quả |
+| config/ | Chính sách niêm phong và chỉ số của tập kiểm thử độc lập |
+| scripts/ | Phát lại tập kiểm thử độc lập bằng mô hình đã niêm phong |
 
 Điểm IF và dấu hiệu luật có trường riêng trong bản ghi. GUI dùng cùng bản ghi với CLI. Xuất báo cáo dùng tệp tạm và kiểm tra đường đích khác ảnh nguồn.
 

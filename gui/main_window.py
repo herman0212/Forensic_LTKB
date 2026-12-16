@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtGui import QFont, QFontDatabase, QPixmap
+from PySide6.QtGui import QColor, QFont, QFontDatabase, QPixmap
 from PySide6.QtWidgets import (QApplication, QComboBox, QFileDialog, QHBoxLayout, QHeaderView,
                                QLabel, QLineEdit, QListWidget, QMainWindow, QPushButton, QProgressBar, QSplitter,
                                QStackedWidget, QTabWidget, QTableWidget, QTableWidgetItem, QTextBrowser,
@@ -207,28 +207,44 @@ class MainWindow(QMainWindow):
 
     def experiment_tab(self):
         tab, layout = widget_with_layout()
-        self.experiment_summary = QLabel()
-        self.experiment_summary.setWordWrap(True)
-        self.experiment_table = table(['Tập đánh giá', 'JPEG', 'Precision', 'Recall', 'F1', 'Accuracy', 'FPR',
-                                       'Balanced Accuracy', 'ROC-AUC', 'TP / TN / FP / FN'])
-        layout.addWidget(self.experiment_summary)
-        layout.addWidget(self.experiment_table, 1)
+        heading = QLabel()
+        heading.setWordWrap(True)
+        layout.addWidget(heading)
         try:
-            path = ROOT / 'config/experiments.json'
-            evidence = json.loads(path.read_text(encoding='utf-8'))
-            def results(name, key):
-                cohort = evidence[key]
-                values = cohort['metrics']
-                return (name, cohort['total'], *(f'{values[k]:.2%}' for k in
-                        ('precision', 'recall', 'f1', 'accuracy', 'fpr', 'balanced_accuracy')),
-                        f"{values['roc_auc']:.4f}", ' / '.join(str(values[k]) for k in ('tp','tn','fp','fn')))
-            populate(self.experiment_table, [results('Kiểm thử độc lập', 'independent'),
-                                             results('Hồi quy 97/3', 'regression')])
-            self.experiment_summary.setText(
-                'Kết quả của V3.1-FP kết hợp. Tập độc lập gồm 60 JPEG từ 20 họ VISION. '
-                'Bộ hồi quy 97/3 gồm ba ngoại lệ có kiểm soát.')
+            evidence = json.loads((ROOT / 'config/experiments.json').read_text(encoding='utf-8'))['independent']
+            values = evidence['metrics']
+            heading.setText(
+                f"<b>Kiểm thử độc lập V3.1-FP</b> · {evidence['total']} JPEG VISION "
+                f"thuộc {evidence['families']} họ ảnh")
+            matrix = table(['Nhãn thực tế', 'Dự đoán tham chiếu', 'Dự đoán can thiệp'])
+            populate(matrix, [('Tham chiếu', f"{values['tn']} (TN)", f"{values['fp']} (FP)"),
+                              ('Can thiệp', f"{values['fn']} (FN)", f"{values['tp']} (TP)")])
+            for row in range(2):
+                for col in (1, 2):
+                    shade = '#d9ede8' if row == col - 1 else '#f8e6d7'
+                    matrix.item(row, col).setBackground(QColor(shade))
+            header = matrix.horizontalHeader()
+            header.setStretchLastSection(False)
+            header.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+            matrix.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+            rows_height = sum(matrix.rowHeight(i) for i in range(2))
+            matrix.setFixedHeight(header.sizeHint().height() + rows_height + 16)
+            layout.addWidget(matrix)
+            metrics = table(['Chỉ số', 'Kết quả'])
+            labels = [('precision', 'Precision'), ('recall', 'Recall'), ('f1', 'F1-score'),
+                      ('accuracy', 'Accuracy'), ('fpr', 'FPR'), ('balanced_accuracy', 'Balanced Accuracy')]
+            rows = [(label, f'{values[key]:.2%}'.replace('.', ',')) for key, label in labels]
+            rows.append(('ROC-AUC', f"{values['roc_auc']:.4f}".replace('.', ',')))
+            populate(metrics, rows)
+            layout.addWidget(metrics)
+            note = QLabel(
+                'ROC-AUC dựa trên thứ hạng kết hợp luật và điểm Isolation Forest. '
+                'Recall 50% tương ứng với 10/20 ảnh can thiệp được phát hiện. '
+                'Kết quả hỗ trợ sàng lọc và cần đối chiếu với các bằng chứng khác.')
+            note.setWordWrap(True)
+            layout.addWidget(note)
         except (OSError, ValueError, KeyError, TypeError):
-            self.experiment_summary.setText('Chưa đọc được bảng kết quả thực nghiệm.')
+            heading.setText('Chưa đọc được kết quả kiểm thử độc lập.')
         self.tabs.addTab(tab, 'Thực nghiệm')
 
     def pick_images(self):

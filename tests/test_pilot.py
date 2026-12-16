@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from core import exiftool_reader
-from core.exiftool_reader import ExifToolError, executable_path, read_batch
-from core.format_validator import validate_jpeg
-from core.integrity import sha256_file
-from core.metadata_survey import field, gps_capture_diff, gps_valid, missing_ratio
+from forensic_support import exiftool_reader
+from forensic_support.exiftool_reader import ExifToolError, executable_path, read_batch
+from forensic_support.format_validator import validate_jpeg
+from core.sha256 import sha256_file
+from forensic_support.metadata_survey import field, gps_capture_diff, gps_valid, missing_ratio
 
 FIXTURE = Path(__file__).parent / 'fixtures/minimal.jpg'
 

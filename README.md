@@ -9,7 +9,7 @@ Forensic_LTKB hỗ trợ điều tra số trên ảnh JPEG. Ứng dụng đọc 
 - Chọn một hoặc nhiều JPEG, kiểm tra định dạng và đối chiếu SHA-256 trước và sau phân tích.
 - Xem thiết bị, thời gian, GPS, các nhóm EXIF, XMP, IPTC và các nhóm mà ExifTool thực tế đọc được.
 - Xem điểm thống kê, ngưỡng, các cột đầu vào, dấu hiệu từ luật và kết luận sàng lọc.
-- Đối chiếu kết quả kiểm thử độc lập và hồi quy, rồi xuất báo cáo JSON hoặc PDF.
+- Xem ma trận nhầm lẫn và chỉ số kiểm thử độc lập. Xuất báo cáo phân tích JSON hoặc PDF.
 
 ## Công nghệ sử dụng
 
@@ -76,13 +76,13 @@ V3.1-FP hiển thị riêng điểm Isolation Forest và bằng chứng từ lu�
 
 ## Bộ dữ liệu
 
-Nghiên cứu dùng JPEG VISION của Shullani, Fontani, Iuliani, Al Shaya và Piva. Tập kiểm thử độc lập của V3.1-FP gồm **60 JPEG từ 20 họ mới**. Mỗi họ có một ảnh nguồn, một bản can thiệp và một bản xử lý hợp pháp. Bốn thao tác hợp pháp là thêm chú thích, ghi lại thông tin phần mềm, xuất lại JPEG và xóa GPS vì quyền riêng tư. Tập hồi quy gồm 97 ảnh tham chiếu và ba bản sao can thiệp thời gian, GPS và thiết bị.
+Nghiên cứu dùng JPEG VISION của Shullani, Fontani, Iuliani, Al Shaya và Piva. Tập kiểm thử độc lập của V3.1-FP gồm **60 JPEG từ 20 họ mới**. Mỗi họ có một ảnh nguồn, một bản can thiệp và một bản xử lý hợp pháp. Bốn thao tác hợp pháp là thêm chú thích, ghi lại thông tin phần mềm, xuất lại JPEG và xóa GPS vì quyền riêng tư.
 
 Ảnh cùng nguồn và ảnh dẫn xuất đi cùng một phân vùng. SHA-256, mã nguồn ảnh, quan hệ cha–con và pHash được dùng để kiểm tra chồng lấn. pHash chỉ phục vụ kiểm toán dataset. Điều khoản VISION là CC BY-SA 4.0, ghi công nhóm tác giả và CSP Lab., Đại học Florence. Khi chia sẻ ảnh hoặc bản chuyển thể cần ghi công, nêu thay đổi và tuân thủ điều khoản giấy phép. Dataset, metadata GPS và dự đoán từng ảnh lưu tại kho nghiên cứu cục bộ. [Nguồn và điều khoản VISION](https://lesc.dinfo.unifi.it/VISION/README.txt) · [Bài báo VISION](https://link.springer.com/article/10.1186/s13635-017-0067-2)
 
 ## Kết quả thực nghiệm
 
-Hai bảng đo **V3.1-FP kết hợp** trên hai phép đánh giá riêng.
+Kết quả V3.1-FP kết hợp trên **60 JPEG thuộc 20 họ ảnh VISION độc lập**.
 
 ### Kiểm thử độc lập · 60 JPEG
 
@@ -96,21 +96,12 @@ Hai bảng đo **V3.1-FP kết hợp** trên hai phép đánh giá riêng.
 | Balanced Accuracy | 72,50% |
 | ROC-AUC | 0,8856 |
 
-TP = 10, TN = 38, FP = 2, FN = 10.
+| | Dự đoán tham chiếu | Dự đoán can thiệp |
+| --- | ---: | ---: |
+| Thực tế tham chiếu | 38 (TN) | 2 (FP) |
+| Thực tế can thiệp | 10 (FN) | 10 (TP) |
 
-### Hồi quy có kiểm soát · 97 ảnh tham chiếu và 3 ngoại lệ
-
-| Chỉ số | Kết quả |
-| --- | ---: |
-| Precision | 30,00% |
-| Recall | 100% |
-| F1-score | 46,15% |
-| Accuracy | 93,00% |
-| FPR | 7,22% |
-| Balanced Accuracy | 96,39% |
-| ROC-AUC | 1,0000 |
-
-TP = 3, TN = 90, FP = 7, FN = 0. Recall 100% ở đây tương ứng với 3/3 ngoại lệ đã biết. ROC-AUC của cả hai bảng dựa trên thứ hạng kết hợp quyết định của luật với điểm Isolation Forest. [Phương pháp thực nghiệm](docs/EXPERIMENTS.md) · [Bảng số liệu](config/experiments.json)
+ROC-AUC 0,8856 được tính trên thứ hạng kết hợp. Luật đưa các trường hợp có quyết định cố định lên đầu hoặc xuống cuối thứ hạng, còn các trường hợp phụ thuộc mô hình được xếp theo điểm Isolation Forest. [Phương pháp thực nghiệm](docs/EXPERIMENTS.md) · [Chỉ số đã niêm phong](config/experiments.json)
 
 ## Cấu trúc thư mục
 
@@ -126,6 +117,7 @@ Forensic_LTKB/
 ├── docs/                 Tài liệu trình diễn, kiến trúc và nghiệm thu
 ├── tools/exiftool/       ExifTool và tài liệu cài
 ├── models/               Mô hình cục bộ, cấp qua gói chạy riêng
+├── dataset/independent/  60 JPEG và minh chứng, lưu trong bản bàn giao cục bộ
 ├── demo_samples/         Ảnh trình diễn cục bộ
 ├── outputs/              Báo cáo và minh chứng cục bộ
 └── requirements.txt, pytest.ini, setup.bat, run.bat, .gitignore
@@ -183,7 +175,7 @@ Forensic_LTKB/
 .\.venv\Scripts\python.exe -m pytest -ra -p no:cacheprovider
 ~~~
 
-Bộ kiểm thử vận hành đạt **37/37** trên bản nghiệm thu và bản cài sạch Windows x64 với Python 3.14.3. Lệnh phát lại thực nghiệm chạy riêng từ kho nghiên cứu. Phát lại đã đối chiếu từng nhãn, điểm, quyết định và SHA-256 trên 60 ảnh độc lập và 100 ảnh hồi quy. [Hướng dẫn phát lại](docs/REPRODUCIBILITY.md) · [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
+Bộ kiểm thử vận hành đạt **37/37** trên bản nghiệm thu và bản cài sạch Windows x64 với Python 3.14.3. Lệnh phát lại thực nghiệm chạy riêng từ kho nghiên cứu. Phát lại đã đối chiếu từng nhãn, điểm, quyết định và SHA-256 trên 60 ảnh thuộc 20 họ VISION độc lập. [Hướng dẫn phát lại](docs/REPRODUCIBILITY.md) · [Biên bản nghiệm thu](docs/FINAL_ACCEPTANCE_REPORT.md)
 
 ## Hạn chế
 

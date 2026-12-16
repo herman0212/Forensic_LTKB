@@ -1,11 +1,9 @@
 """Các quy ước đếm trường và đo độ khả dụng trên ảnh đọc thành công."""
 
-import json
 import math
 import re
 from collections import Counter
 from datetime import datetime, timezone
-from statistics import median
 
 FIELD_GROUPS = {
     'File': 'FileSize ImageWidth ImageHeight',
@@ -17,8 +15,6 @@ FIELD_GROUPS = {
     'XMP': 'CreatorTool History HistoryAction HistoryWhen HistorySoftwareAgent HistoryParameters',
 }
 FIELDS = {name: group for group, names in FIELD_GROUPS.items() for name in names.split()}
-GROUPS = ('File', 'EXIF', 'GPS', 'XMP', 'IPTC', 'MakerNotes', 'Composite')
-CODE_FIELDS = {'Orientation', 'ColorSpace', 'Flash', 'WhiteBalance', 'MeteringMode', 'ExposureProgram'}
 
 
 def group_of(key):
@@ -59,18 +55,6 @@ def numeric(value):
     if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
         return value
     return None
-
-
-def summarize(values, range_allowed=True):
-    found = [value for value in values if present(value)]
-    numbers = [numeric(value) for value in found]
-    types = Counter(type(value).__name__ for value in found)
-    return dict(present=len(found), missing=len(values)-len(found),
-                rate=len(found)/len(values) if values else None, types=dict(types),
-                distinct=len({json.dumps(value, sort_keys=True, ensure_ascii=False) for value in found}),
-                min=min(numbers) if found and range_allowed and None not in numbers else None,
-                max=max(numbers) if found and range_allowed and None not in numbers else None,
-                median=median(numbers) if found and range_allowed and None not in numbers else None)
 
 
 def gps_valid(record):

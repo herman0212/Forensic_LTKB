@@ -1,9 +1,24 @@
-# Phương pháp và kết quả thực nghiệm
+# Kiểm thử độc lập V3.1-FP
 
-Mô hình IF-V3.1 dùng ảnh gốc Train. Validation chọn cấu hình phân cấp ưu tiên Recall dưới giới hạn FPR 10%. Manifest, rừng, luật và ngưỡng được niêm phong trước khi mở tập độc lập. Tập cuối dùng 20 họ JPEG VISION mới, mỗi họ gồm ảnh gốc, bản can thiệp và một xử lý hợp pháp. Hồi quy 97/3 chỉ đối chiếu ba ca đã biết.
+Tập kiểm thử gồm 60 JPEG từ 20 họ VISION độc lập với dữ liệu phát triển. Mỗi họ có một ảnh nguồn, một ảnh can thiệp và một ảnh xử lý hợp pháp. Nhóm tham chiếu gồm 40 ảnh nguồn và ảnh xử lý hợp pháp. Manifest, mô hình, luật và ngưỡng được niêm phong trước khi chấm.
 
-Kết quả trên mẫu mới của V3.1-FP có TP 10, TN 38, FP 2 và FN 10. Trên cùng mẫu, V3.1 công bố có TP 11, TN 35, FP 5 và FN 9. Khoảng bootstrap ghép cặp theo họ 95% cho thay đổi Recall là từ −15 đến 0 điểm phần trăm. Bản demo sử dụng cấu hình kết hợp V3.1-FP.
+| Nhãn thực tế | Dự đoán tham chiếu | Dự đoán can thiệp |
+| --- | ---: | ---: |
+| Tham chiếu | 38 (TN) | 2 (FP) |
+| Can thiệp | 10 (FN) | 10 (TP) |
 
-Hồ sơ từng mẫu và các manifest giữ cục bộ ở outputs/v3_1_fp. Phân tích và tái lập lịch sử dùng tag before-v31fp-only-20261216 cùng bản sao dataset, mô hình và outputs đầy đủ. Tập độc lập đã công bố không dùng để chọn lại ngưỡng.
+| Chỉ số | Kết quả |
+| --- | ---: |
+| Precision | 83,33% |
+| Recall | 50,00% |
+| F1-score | 62,50% |
+| Accuracy | 80,00% |
+| FPR | 5,00% |
+| Balanced Accuracy | 72,50% |
+| ROC-AUC | 0,8856 |
 
-[Bảng thực nghiệm](../README.md#kết-quả-thực-nghiệm) · [Dữ liệu tổng hợp](../config/experiments.json)
+ROC-AUC dùng thứ hạng kết hợp. Trường hợp luôn được luật cảnh báo có hạng cao nhất. Trường hợp luôn được luật phân loại âm có hạng thấp nhất. Các trường hợp phụ thuộc điểm được sắp theo điểm Isolation Forest. Kết quả phản ánh cả luật và mô hình trên tập độc lập này.
+
+Có 10 ảnh can thiệp bị bỏ sót. Hiệu quả trên 20 họ ảnh cần được diễn giải trong phạm vi dữ liệu VISION đã kiểm thử. Cảnh báo hỗ trợ sàng lọc và đối chiếu metadata cùng bằng chứng khác.
+
+[Bảng chỉ số](../config/experiments.json) · [Cách phát lại](REPRODUCIBILITY.md)

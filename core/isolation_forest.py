@@ -1,6 +1,5 @@
 """Đặc trưng metadata, tiền xử lý Train và Isolation Forest của scikit-learn."""
 
-import hashlib
 import math
 from collections import Counter
 from pathlib import Path
@@ -8,22 +7,12 @@ from pathlib import Path
 import joblib
 import numpy as np
 import sklearn
-from sklearn.ensemble import IsolationForest
 
 from .exiftool import check_metadata_consistency, field, numeric, timestamp
-from .features import FEATURES
+from forensic_support.features import FEATURES
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_ROOT = ROOT / 'models'
-BASELINE = ('file_size', 'image_width', 'image_height')
-DIRECT = BASELINE + ('orientation', 'color_space', 'lens_make', 'lens_model', 'focal_length', 'focal_length_35mm',
-                     'iso', 'exposure_time', 'f_number', 'exposure_compensation', 'flash', 'white_balance',
-                     'metering_mode', 'exposure_program', 'device_model_frequency', 'gps_altitude', 'gps_direction',
-                     'gps_position_error', 'software_frequency')
-# Loại trước khi nhìn Test. Hai biến kích thước tệp đã nhạy với rewrite-control.
-HOLD = {'file_size', 'bytes_per_pixel', 'software_frequency', 'has_software', 'has_xmp_history',
-        'metadata_count', 'exif_tag_count', 'gps_tag_count', 'xmp_tag_count', 'iptc_tag_count',
-        'makernotes_tag_count'}
 EXTRA = {
     'has_create_time': ('Thời gian', lambda r: int(field(r, 'CreateDate') is not None)),
     'has_modify_time': ('Thời gian', lambda r: int(field(r, 'ModifyDate') is not None)),
@@ -36,19 +25,6 @@ EXTRA = {
     'has_creator_tool': ('Phần mềm xử lý', lambda r: int(field(r, 'CreatorTool') is not None)),
     'has_xmp': ('Phần mềm xử lý', lambda r: int(any(key.startswith('XMP:') for key in r))),
 }
-DEFINITIONS = {f.name: {'group': f.group, 'kind': f.kind, 'source': f.source, 'formula': f.formula,
-                       'meaning': f.meaning, 'limitation': f.limitation} for f in FEATURES}
-for name, (group, _) in EXTRA.items():
-    DEFINITIONS[name] = dict(group=group, kind='nhị phân', source=name, formula='Kiểm tra hiện diện/hợp lệ',
-                             meaning='Mô tả độ phủ metadata.', limitation='Thiết bị có thể không ghi tag.')
-CATEGORICAL = {f.name for f in FEATURES if f.kind == 'phân loại'
-               or f.name in {'device_model_frequency', 'software_frequency'}}
-CONFIGS = {
-    'IF-BASELINE': BASELINE,
-    'IF-METADATA': DIRECT,
-    'IF-ENHANCED': tuple(name for name in DEFINITIONS if name not in HOLD),
-}
-
 
 SEMANTIC = {
     'exposure_iso_normalized': ('exposure_value', 'EV trừ log₂(ISO/100)'),
@@ -56,14 +32,6 @@ SEMANTIC = {
     'capture_modify_abs_log': ('capture_modify_diff', 'log₁₊ trị tuyệt đối độ lệch chụp – sửa'),
     'gps_capture_abs_log': ('gps_capture_diff', 'log₁₊ trị tuyệt đối độ lệch GPS – chụp'),
 }
-for name, (source, formula) in SEMANTIC.items():
-    DEFINITIONS[name] = dict(DEFINITIONS[source], source=DEFINITIONS[source]['source'], formula=formula)
-V2_CONFIGS = {
-    'consistency': ('capture_create_abs_log', 'capture_modify_abs_log', 'gps_capture_abs_log', 'gps_valid'),
-    'physical': ('exposure_iso_normalized', 'exposure_value', 'iso', 'f_number', 'exposure_compensation',
-                 'exposure_time', 'gps_altitude'),
-}
-V2_CONFIGS['combined'] = V2_CONFIGS['consistency'] + V2_CONFIGS['physical']
 
 
 def extract_features(record):
@@ -89,54 +57,6 @@ def category(value):
     return 'Unknown'
 
 
-def fit_preprocessor(rows, names, prune=False, missing_indicators=True, category_encoding='frequency'):
-    """Ước lượng mọi tham số từ ảnh tham chiếu Train."""
-    if len(rows) < 2:
-        raise ValueError('Cần ít nhất hai JPEG tham chiếu.')
-    schema, rejected, numeric_columns = [], {}, {}
-    for name in names:
-        raw = [row.get(name) for row in rows]
-        if name in CATEGORICAL:
-            observed = [category(value) for value in raw]
-            if prune and len(set(observed)) <= 1:
-                rejected[name] = 'hằng trên Train'
-                continue
-            frequency = {key: count / len(raw) for key, count in Counter(observed).items()}
-            schema.append(dict(name=name, kind=category_encoding, frequency=frequency,
-                               categories=sorted(frequency) if category_encoding == 'onehot' else []))
-            continue
-        nums = [numeric(value) for value in raw]
-        found = [value for value in nums if value is not None]
-        if not found:
-            rejected[name] = 'không có giá trị hữu hạn trên Train'
-            continue
-        missing = len(found) != len(nums)
-        median = float(np.median(found))
-        filled = np.asarray([median if value is None else value for value in nums], dtype=float)
-        if prune and not missing and np.ptp(filled) == 0:
-            rejected[name] = 'hằng trên Train'
-            continue
-        redundant = None
-        if prune and not missing and np.ptp(filled):
-            for prior, column in numeric_columns.items():
-                if abs(np.corrcoef(column, filled)[0, 1]) >= .98:
-                    redundant = prior
-                    break
-        if redundant:
-            rejected[name] = f'tương quan Pearson tuyệt đối ≥ 0,98 với {redundant} trên Train'
-            continue
-        if not missing and np.ptp(filled):
-            numeric_columns[name] = filled
-        q1, q3 = map(float, np.quantile(found, [.25, .75]))
-        schema.append(dict(name=name, kind='numeric', median=median, q1=q1, q3=q3, indicator=missing and missing_indicators))
-    if not schema:
-        raise ValueError('Không đủ đặc trưng trên Train.')
-    order = [column for spec in schema for column in
-             ([f"{spec['name']}={key}" for key in spec['categories']] if spec['kind'] == 'onehot' else
-              [spec['name'], f"{spec['name']}__missing"] if spec.get('indicator') else [spec['name']])]
-    return dict(schema=schema, order=order, rejected=rejected)
-
-
 def preprocess_features(rows, preprocessor):
     matrix = []
     for row in rows:
@@ -156,26 +76,7 @@ def preprocess_features(rows, preprocessor):
     return np.asarray(matrix, dtype=float).reshape(len(rows), len(preprocessor['order']))
 
 
-def train_model(rows, names, random_state=42, prune=False, missing_indicators=True,
-                category_encoding='frequency', **parameters):
-    schema = fit_preprocessor(rows, names, prune, missing_indicators, category_encoding)
-    matrix = preprocess_features(rows, schema)
-    settings = dict(n_estimators=100, max_samples='auto', max_features=1.0, contamination='auto',
-                    random_state=random_state, n_jobs=1)
-    settings.update(parameters)
-    model = IsolationForest(**settings).fit(matrix)
-    return dict(estimator=model, preprocessor=schema, parameters=settings, sklearn=sklearn.__version__,
-                train_scores=(-model.score_samples(matrix)).tolist())
-
-
-def calculate_anomaly_score(bundle, rows):
-    return -bundle['estimator'].score_samples(preprocess_features(model_features(bundle, rows), bundle['preprocessor']))
-
-
 def predict_anomaly(bundle, features):
-    profile = bundle.get('reference_profile')
-    support = reference_for(profile, features) if profile else None
-    features = apply_reference_profile(profile, features) if profile else features
     matrix = preprocess_features([features], bundle['preprocessor'])
     estimator = bundle['estimator']
     raw = float(estimator.score_samples(matrix)[0])
@@ -207,17 +108,7 @@ def predict_anomaly(bundle, features):
                 sklearn_predict=int(estimator.predict(matrix)[0]), count=matrix.shape[1],
                 differences=flagged, missing=missing, features=details, model=bundle.get('name', 'Isolation Forest'),
                 train_scores=bundle['train_scores'], validation_fpr=bundle.get('validation', {}).get('fpr'),
-                reference_profile=dict(level=support[0], samples=support[1]['support'],
-                                       version=profile['version']) if support else None,
                 experimental=bundle.get('experimental', False))
-
-
-def save_model(path, bundle):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix('.writing')
-    joblib.dump(bundle, temp, compress=3)
-    temp.replace(path)
 
 
 def load_model(path):
@@ -243,23 +134,6 @@ PROFILE_VARIABLES = (
     'metadata_count', 'missing_metadata_ratio', 'has_makernotes', 'has_gps', 'exposure_iso_normalized',
 )
 PROFILE_CATEGORIES = ('orientation', 'white_balance', 'metering_mode', 'exposure_program', 'flash')
-PROFILE_DEVIATIONS = {f'profile_{key}': key for key in PROFILE_VARIABLES}
-V3_RELATIONS = (
-    'capture_create_abs_log', 'capture_modify_abs_log', 'gps_capture_abs_log', 'create_precedes_capture',
-    'modify_precedes_capture', 'timestamp_valid', 'has_timezone', 'gps_pair_complete', 'gps_valid',
-    'gps_altitude_valid', 'gps_timestamp_valid', 'has_coordinates', 'exposure_iso_normalized', 'exposure_value',
-    'iso_valid', 'exposure_time_valid', 'aperture_valid', 'focal_length_valid', 'orientation_valid',
-    'device_cross_container_conflict', 'software_cross_container_conflict',
-)
-V3_RAW = ('iso', 'exposure_time', 'f_number', 'focal_length', 'gps_altitude', 'orientation', 'white_balance',
-          'metering_mode', 'exposure_program', 'flash', 'aspect_ratio')
-V3_PROFILES = tuple(PROFILE_DEVIATIONS)
-V3_ARTIFACT_SENSITIVE = {'profile_bytes_per_pixel', 'profile_megapixels', 'profile_metadata_count',
-                         'profile_missing_metadata_ratio', 'profile_has_makernotes', 'profile_has_gps'}
-V3_CONFIGS = {
-    'IF-BASELINE': BASELINE, 'IF-RAW': V3_RAW, 'IF-RELATION': V3_RELATIONS, 'IF-PROFILE': V3_PROFILES,
-    'IF-V3': V3_RELATIONS + tuple(name for name in V3_PROFILES if name not in V3_ARTIFACT_SENSITIVE),
-}
 
 
 def _valid_number(value, minimum=0, strict=True):
@@ -343,61 +217,3 @@ def build_reference_profile(rows, families, min_support=8, train_sha256=None):
     return dict(version='3.0', min_support=min_support, train_sha256=train_sha256, field_min=5,
                 fallback=['model', 'make', 'global'], global_profile=_reference_summary(rows, set(families)),
                 makes=supported(makes), models=by_model)
-
-
-def reference_candidates(profile, row):
-    make, model = row.get('_make'), row.get('_model')
-    model_ref = profile['models'].get(make, {}).get(model)
-    make_ref = profile['makes'].get(make)
-    return [(level, stat) for level, stat in (('model', model_ref), ('make', make_ref),
-            ('global', profile['global_profile'])) if stat is not None]
-
-
-def reference_for(profile, row):
-    return reference_candidates(profile, row)[0]
-
-
-def reference_deviation(value, stats):
-    number = numeric(value)
-    if number is None or not stats.get('n'):
-        return None
-    median = stats['median']
-    scale = max(stats['iqr'], 1.4826 * stats['mad'])
-    if scale == 0:
-        return 0.0 if math.isclose(number, median, rel_tol=1e-9, abs_tol=1e-12) else 1.0
-    distance = abs(number - median)
-    return min(12.0, math.log1p(distance / scale))
-
-
-def apply_reference_profile(profile, row):
-    result = dict(row)
-    candidates = reference_candidates(profile, row)
-    for name, source in PROFILE_DEVIATIONS.items():
-        suitable = next((stat['numeric'][source] for _, stat in candidates
-                         if stat['numeric'][source]['n'] >= profile['field_min']), {})
-        result[name] = reference_deviation(row.get(source), suitable)
-    return result
-
-
-def cross_fit_profiles(rows, families, min_support=8, folds=5):
-    """Hash family IDs into deterministic folds. A family never appears in its fitting rows."""
-    if len(rows) != len(families) or len(set(families)) < 2:
-        raise ValueError('Cross-fitting cần ít nhất hai họ độc lập')
-    ordered = sorted(set(families), key=lambda family: hashlib.sha256(str(family).encode()).digest())
-    assignments = {family: i % folds for i, family in enumerate(ordered)}
-    transformed = [None] * len(rows)
-    audit = []
-    for fold in sorted(set(assignments.values())):
-        fitting = [i for i, family in enumerate(families) if assignments[family] != fold]
-        held = [i for i, family in enumerate(families) if assignments[family] == fold]
-        profile = build_reference_profile([rows[i] for i in fitting], [families[i] for i in fitting], min_support)
-        for i in held:
-            transformed[i] = apply_reference_profile(profile, rows[i])
-        audit.append(dict(fold=fold, fitting_families=sorted({families[i] for i in fitting}),
-                          held_families=sorted({families[i] for i in held})))
-    return transformed, audit
-
-
-def model_features(bundle, rows):
-    profile = bundle.get('reference_profile')
-    return [apply_reference_profile(profile, row) for row in rows] if profile else rows
